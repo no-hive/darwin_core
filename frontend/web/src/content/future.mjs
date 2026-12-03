@@ -6,9 +6,10 @@ export const future = {
         'The missing piece may be someone who knows a place well enough to notice what others pass by. Someone like you.'
       ]},
       {heading:'Darwin Core is only the beginning',inlineImage:{src:'/assets/future-hardware-stylized.webp',alt:'Blue circuit board components rendered in an alphanumeric mosaic.'},paragraphs:[
-        'Recording findings is only the beginning. We believe the next generation of exploration will be led by local enthusiasts, supported by AI, robotics, and people who share their curiosity.',
-        'Over the next five to seven years, we imagine networks of small teams running their own models and instruments. You and your supporters would decide what to study, each caring for a local place and a field of expertise.',
-        'Before we look farther into the galaxy, there is still a home planet to understand.'
+        'The reputation score and group structure are universal. They can support any process where collective decision-making becomes a bottleneck.',
+        'Groups can gradually grow beyond science. We need to show how the model works in one concrete setting; once people see it in practice, the idea can spread to many others.',
+        'Our vision is to develop slowly and deliberately. Although Darwin Core Protocol is built on blockchain, it has no token, NFT collection, or other asset designed for speculation.',
+        'The protocol is designed so that data already collected remains usable even if activity around it slows or stops. A future generation can return to that record and continue contributing.'
       ]},
       {heading:'Physical proof',paragraphs:[
         'Our vision is to connect findings to trusted hardware: a kind of black box that records how, where, and when an observation was captured.',
