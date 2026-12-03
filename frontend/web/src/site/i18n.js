@@ -5,6 +5,14 @@
  const disposers=[];
  const listen=(node,type,callback,options)=>{node.addEventListener(type,callback,options);disposers.push(()=>node.removeEventListener(type,callback,options));};
  const nav=document.querySelector('.site-nav'); if(!nav)return;
+ const brand=document.querySelector('.brand-dropdown'),brandToggle=brand?.querySelector('.brand-menu-toggle');
+ if(brand&&brandToggle){
+ const showBrand=open=>{const mark=brand.querySelector('.site-mark');if(mark)brand.style.setProperty('--brand-ink',getComputedStyle(mark).color);const label=mark?.querySelector('span'),menu=brand.querySelector('.brand-menu');if(label&&menu){const rect=brand.getBoundingClientRect(),gap=18,top=label.getBoundingClientRect().bottom-rect.top+gap;menu.style.top=top+'px';brand.style.setProperty('--brand-menu-bridge',Math.max(0,top-rect.height)+1+'px');}brand.classList.toggle('is-open',open);brandToggle.setAttribute('aria-expanded',String(open));};
+ listen(brand,'mouseenter',()=>showBrand(true));listen(brand,'mouseleave',()=>showBrand(false));
+ listen(brand,'focusin',()=>showBrand(true));listen(brand,'focusout',e=>{if(!brand.contains(e.relatedTarget))showBrand(false);});
+ listen(brandToggle,'click',()=>showBrand(brandToggle.getAttribute('aria-expanded')!=='true'));
+ listen(brand,'keydown',e=>{if(e.key==='Escape'){showBrand(false);brandToggle.focus();showBrand(false);}});
+ }
  const languageKey='dwc-language-confirmed-v1';
  let confirmed=false;try{confirmed=!!localStorage.getItem(languageKey);}catch{}
  let external=true;try{external=!document.referrer||new URL(document.referrer).origin!==location.origin;}catch{}
@@ -35,6 +43,21 @@
  let target=frame,timer=null,pinned=startsCollapsed;
  window.DwcNavigationCleanup=()=>{clearTimeout(timer);disposers.forEach(fn=>fn());};
  const closeMenus=()=>nav.querySelectorAll('.is-open').forEach(n=>{n.classList.remove('is-open');n.querySelectorAll('.nav-trigger,.lang-trigger,.nav-submenu-toggle').forEach(control=>control.setAttribute('aria-expanded','false'));});
+ // Scrolling the surrounding page dismisses transient menus, not expanded filter panels.
+ const dismissOnScroll=event=>{
+ const target=event.target;
+ if(target instanceof Element&&target.closest('.mantine-Select-dropdown,.mantine-MultiSelect-dropdown,.mantine-Autocomplete-dropdown,.mantine-Combobox-dropdown,.group-filter-options,.finding-choice-list,.search-suggestion-panel,.nav-menu,.lang-menu,.brand-menu'))return;
+ closeMenus();
+ const launcher=document.querySelector('.brand-dropdown');launcher?.classList.remove('is-open');launcher?.querySelector('.brand-menu-toggle')?.setAttribute('aria-expanded','false');
+ document.querySelectorAll('details.group-filter-dropdown[open]').forEach(details=>details.open=false);
+ const focused=document.activeElement;
+ if(focused?.matches('[aria-expanded="true"][aria-haspopup],input[aria-expanded="true"],input[role="combobox"]'))focused.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true}));
+ // Mantine's outside-click handler closes uncontrolled selectors and menus, including when focus has moved.
+ if(document.querySelector('.mantine-Select-dropdown,.mantine-MultiSelect-dropdown,.mantine-Autocomplete-dropdown,.mantine-Combobox-dropdown,.mantine-Menu-dropdown'))document.body.dispatchEvent(new MouseEvent('mousedown',{bubbles:true}));
+ document.dispatchEvent(new CustomEvent('dwc-dismiss-search-suggestions'));
+ };
+ listen(document,'scroll',dismissOnScroll,{capture:true,passive:true});
+
  function draw(){
    nav.classList.toggle('is-collapsed',frame===tiles.length);
    tiles.forEach((tile,i)=>{tile.classList.toggle('nav-folded',i<frame);tile.classList.toggle('nav-fold-cut',frame>0&&i===frame);tile.inert=i<frame;});

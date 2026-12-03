@@ -1,0 +1,8 @@
+/* Preserve the existing responsive presentation without forbidden important rules. */
+body footer,body[class] footer.site-footer{background:#000;background-image:none}
+@media(max-width:700px){html:root{background:#000}.language-confirmation{display:none}}
+@media(min-width:701px){
+ body.concept-page .scroll-content.about-modular-content{gap:32px}
+ body.concept-page .scroll-section:first-child .scroll-content.about-modular-content{gap:clamp(160px,40svh,480px)}
+ body:is(.concept-page,.community-page,.future-page) .about-section-divider + .scroll-section .scroll-content{padding-top:0}
+}

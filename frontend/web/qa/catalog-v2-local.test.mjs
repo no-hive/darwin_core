@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {transform} from 'esbuild';
+import {readFile} from 'node:fs/promises';
+const source=await readFile(new URL('../../app/src/catalog.ts',import.meta.url),'utf8');
+const {code}=await transform(source,{loader:'ts',format:'esm'});
+const {filterCatalog,DEFAULT_COLUMNS,COLUMN_SETS}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+const records=[{id:'a',entityId:'a',entityType:'records',authorId:'p1',groupIds:['g1'],researchIds:['r1'],eventDate:'2026-01-15',basisOfRecord:'HumanObservation'},{id:'b',entityId:'b',entityType:'records',authorId:'p2',groupIds:['g2'],researchIds:['r2'],eventDate:'2026-05-15',basisOfRecord:'PreservedSpecimen'}];
+const app={records:()=>records,seed:{currentId:'p1'},journal:{verification:r=>({status:r.id==='a'?'verified':'pending_verification'}),rules:id=>({membership:{mode:id==='g1'?'open':'vote'}})}};
+const run=(items,query)=>filterCatalog(app,items,new URLSearchParams(query));
+test('date filters use observation dates with inclusive boundaries',()=>{assert.deepEqual(run(records,'from=2026-01-15&to=2026-01-15').map(r=>r.id),['a']);assert.equal(run(records,'from=2027-01-01').length,0);});
+test('journals match any selected journal',()=>{assert.equal(run(records,'journals=g1,g2').length,2);assert.equal(run(records,'journals=g1')[0].id,'a');});
+test('record filters combine status and evidence',()=>{assert.equal(run(records,'status=verified&evidence=HumanObservation').length,1);assert.equal(run(records,'status=verified&evidence=PreservedSpecimen').length,0);});
+test('profile dates apply to related findings',()=>{const p=[{entityType:'profiles',entityId:'p1',key:'p1',groupIds:['g1']}];assert.equal(run(p,'to=2026-02-01').length,1);assert.equal(run(p,'from=2026-02-01').length,0);assert.equal(run(p,'minFindings=2').length,0);});
+test('group-specific admission and size filters',()=>{const gs=[{entityType:'groups',entityId:'g1',members:['p1'],groupIds:['g1']}];assert.equal(run(gs,'membership=open&minMembers=1').length,1);assert.equal(run(gs,'membership=vote').length,0);assert.equal(run(gs,'minMembers=2').length,0);});
+test('research dates apply to linked findings and participation',()=>{const rs=[{entityType:'research',entityId:'r1',memberIds:['p1'],groupIds:['g1']}];assert.equal(run(rs,'participation=mine&to=2026-02-01').length,1);assert.equal(run(rs,'from=2026-02-01').length,0);});
+test('categories have separate valid column configurations',()=>{assert.notDeepEqual(DEFAULT_COLUMNS.records,DEFAULT_COLUMNS.profiles);for(const [type,columns] of Object.entries(DEFAULT_COLUMNS)){assert.equal(columns[0],'name');assert.ok(columns.every(c=>COLUMN_SETS[type].includes(c)));}});

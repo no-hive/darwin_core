@@ -1,3 +1,4 @@
+import {shortFindingId} from './public-identifiers.mjs';
 import {occurrenceTitle,occurrenceSummary} from './dwc-occurrence.mjs';
 import {renderOccurrenceCard,renderOccurrenceDetail,renderOccurrenceFormFields,DWC_COPY} from './dwc-views.mjs';
 import {text} from './prototype-core.mjs';
@@ -48,7 +49,7 @@ export function renderPrototype(app,route,params=new URLSearchParams(),lang='en'
  }else if(route==='app/records/'){
   title=c.records;const authorId=params.get('author')||'';const scope=authorId||params.get('scope')==='all'?'all':'mine';body=header(title,c.recordsIntro,addLink(params.get('group')||''))+`<nav class="proto-tabs" aria-label="${c.records}">${['mine','all'].map(s=>`<a href="${queryLink(`/${lang}/app/records/`,{scope:s,author:''})}"${scope===s?' aria-current="page"':''}>${s==='mine'?c.mine:c.everyone}</a>`).join('')}</nav>`+searchForm('records',{scope,authorId})+cards(app.search({q:params.get('q')||'',categories:['records'],scope,authorId,lang}));
  }else if(route.startsWith('app/records/')){
-  const id=route==='app/records/view/'?params.get('record'):route.split('/')[2],record=app.records().find(r=>r.id===id);
+  const id=route==='app/records/view/'?params.get('record'):route.split('/')[2],record=app.records().find(r=>r.id===id||shortFindingId(r.id)===id);
   if(record){
    const d=DWC_COPY[lang];body=`<p class="proto-crumb">${a(`/${lang}/app/records/`,c.records)} / ${content(occurrenceTitle(record))}</p>`+renderOccurrenceDetail(record,lang);
    body+=`<section class="proto-section dwc-app-links"><h2>${d.app}</h2><p class="proto-meta">${d.appHint}</p><dl class="proto-facts"><div><dt>${lang==='es'?'Subido por':'Uploaded by'}</dt><dd>${person(record.authorId)}</dd></div><div><dt>${c.group}</dt><dd>${groupLinks(record.groupIds)||c.none}</dd></div></dl><h3>${c.related}</h3>${cards(app.search({categories:['research'],lang}).filter(r=>record.researchIds.includes(r.id)))}</section>`;

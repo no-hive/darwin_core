@@ -1,3 +1,4 @@
+import {shortFindingId,profileHandle} from './public-identifiers.mjs';
 import {asOccurrence,occurrenceErrors,occurrenceTitle,occurrenceSummary,OCCURRENCE_KEYS} from './dwc-occurrence.mjs';
 export const DEFAULT_GROUP_ID='darwin-core-protocol';
 export const STORAGE_KEY='dwc-connected-prototype-v1';
@@ -23,7 +24,7 @@ function validLegacyFinding(input){
 export function createPrototype(seed,raw=null,persist=()=>{}){
  const clone=value=>JSON.parse(JSON.stringify(value));
  const validId=id=>typeof id==='string'&&/^[a-z0-9-]{1,80}$/.test(id);
- const groupExists=id=>seed.groups.some(g=>g.id===id),profileExists=id=>seed.profiles.some(p=>p.key===id);
+ const groupExists=id=>seed.groups.some(g=>g.id===id),profileExists=id=>seed.profiles.some(p=>p.key===id||profileHandle(p)===id);
  const state={memberships:{},records:[],attachments:{},votes:{},profile:null,activity:[]};
  if(raw?.version===seed.version){
   for(const [id,value] of Object.entries(raw.memberships||{}))if(groupExists(id)&&typeof value==='boolean')state.memberships[id]=value;
@@ -46,16 +47,17 @@ export function createPrototype(seed,raw=null,persist=()=>{}){
  let storageAvailable=true;
  const save=()=>{try{persist({...clone(state),version:seed.version});storageAvailable=true;}catch{storageAvailable=false;}};
  const profiles=()=>seed.profiles.map(p=>p.key===seed.currentId&&state.profile?{...p,...state.profile}:p);
- const profile=id=>profiles().find(p=>p.key===id);
+ const profile=id=>profiles().find(p=>p.key===id||profileHandle(p)===id);
  const groups=()=>seed.groups.map(g=>({...g,members:g.defaultMembership?seed.profiles.map(p=>p.key):state.memberships[g.id]===undefined?[...g.members]:state.memberships[g.id]?[...new Set([...g.members,seed.currentId])]:g.members.filter(id=>id!==seed.currentId)}));
  const member=id=>Boolean(groups().find(g=>g.id===id)?.members.includes(seed.currentId));
  const records=()=>[...seed.records,...state.records].map(raw=>{const r=asOccurrence(raw);return {...r,groupIds:[...new Set([...r.groupIds,...(state.attachments[r.id]||[])])]};});
- const link=(type,id,lang='en')=>type==='profiles'?`/${lang}/app/profile/${id===seed.currentId?'':`?profile=${encodeURIComponent(id)}`}`:type==='groups'?`/${lang}/app/groups/${id}/`:type==='research'?`/${lang}/app/research/${id}/`:seed.records.some(r=>r.id===id)?`/${lang}/app/records/${id}/`:`/${lang}/app/records/view/?record=${encodeURIComponent(id)}`;
+ const link=(type,id,lang='en')=>type==='profiles'?`/${lang}/app/profile/?profile=${encodeURIComponent(profileHandle(profile(id)||{key:id}))}`:type==='groups'?`/${lang}/app/groups/${id}/`:type==='research'?`/${lang}/app/research/${id}/`:seed.records.some(r=>r.id===id)?`/${lang}/app/records/${shortFindingId(id)}/`:`/${lang}/app/records/view/?record=${shortFindingId(id)}`;
+
  const proposalLink=(p,lang='en')=>`/${lang}/app/groups/${p.groupId}/proposals/${p.id}/`;
  function search({q='',categories=types,scope='all',groupId='',authorId='',lang='en'}={}){
   const query=normalize(q.trim());const requested=categories.filter(t=>types.includes(t));
   const catalog=[...profiles().map(p=>({...p,entityType:'profiles',entityId:p.key,title:p.name,description:p.job,groupIds:groups().filter(g=>g.members.includes(p.key)).map(g=>g.id)})),...records().map(r=>({...r,title:occurrenceTitle(r),description:r.occurrenceRemarks,entityType:'records',entityId:r.id})),...groups().map(g=>({...g,entityType:'groups',entityId:g.id,title:g.name,groupIds:[g.id]})),...seed.research.map(r=>({...r,entityType:'research',entityId:r.id}))];
-  return catalog.filter(item=>requested.includes(item.entityType)&&(!groupId||item.groupIds.includes(groupId))&&(!authorId||(item.authorId===authorId||item.memberIds?.includes(authorId)))&&(scope!=='mine'||(item.entityType==='groups'?item.members.includes(seed.currentId):item.entityType==='records'?item.authorId===seed.currentId:item.entityType==='profiles'?item.key===seed.currentId:item.memberIds?.includes(seed.currentId)))&&(scope!=='discover'||item.entityType!=='groups'||!item.members.includes(seed.currentId))&&normalize([text(item.title,lang),text(item.description,lang),item.name,item.id,item.scientificName,...(item.entityType==='records'?OCCURRENCE_KEYS.map(key=>item[key]):[]),item.entityType==='records'?profile(item.authorId)?.name:''].join(' ')).includes(query));
+  return catalog.filter(item=>requested.includes(item.entityType)&&(!groupId||item.groupIds.includes(groupId))&&(!authorId||(item.authorId===authorId||item.memberIds?.includes(authorId)))&&(scope!=='mine'||(item.entityType==='groups'?item.members.includes(seed.currentId):item.entityType==='records'?item.authorId===seed.currentId:item.entityType==='profiles'?item.key===seed.currentId:item.memberIds?.includes(seed.currentId)))&&(scope!=='discover'||item.entityType!=='groups'||!item.members.includes(seed.currentId))&&normalize([text(item.title,lang),text(item.description,lang),item.name,item.id,item.entityType==='records'?shortFindingId(item.id):item.entityType==='profiles'?profileHandle(item):'',item.scientificName,...(item.entityType==='records'?OCCURRENCE_KEYS.map(key=>item[key]):[]),item.entityType==='records'?profile(item.authorId)?.name:''].join(' ')).includes(query));
  }
  function join(id){if(!groupExists(id))throw Error('group');state.memberships[id]=true;save();}
  function leave(id){if(!groupExists(id))throw Error('group');if(seed.groups.find(g=>g.id===id)?.defaultMembership)return;state.memberships[id]=false;save();}

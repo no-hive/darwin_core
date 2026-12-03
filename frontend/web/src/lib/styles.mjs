@@ -16,7 +16,8 @@ export const STYLE_LAYERS = [
     'pages/profile-layout.css', 'pages/tools-viewport.css',
     'contracts/responsive.css', 'pages/community-touch.css',
     'components/navigation-responsive.css', 'contracts/cards-footer.css',
-    'pages/about-media.css', 'blog-preview.css', 'concept-mobile.css'
+    'pages/about-media.css', 'blog-preview.css', 'concept-mobile.css',
+    'contracts/final-overrides.css'
   ]]
 ];
 
