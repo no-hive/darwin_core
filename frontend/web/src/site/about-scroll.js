@@ -30,7 +30,8 @@
    to:entry.content.querySelector('[data-about-swap-to]'),
    base:entry.visual.querySelector('[data-about-swap-layer="base"]'),
    next:entry.visual.querySelector('[data-about-swap-layer="next"]'),
-   enabled:false,ready:false,shown:null
+   final:entry.visual.querySelector('[data-about-swap-layer="final"]'),
+   enabled:false,ready:false,finalReady:false,shown:null,finalShown:null
  }));
  let swapFrame=0;
  function syncSwaps(){
@@ -40,11 +41,16 @@
      const block=communitySwap?swap.from:swap.to;
      const target=block.getBoundingClientRect();
      const next=swap.enabled&&swap.ready&&target.top+collapsedHeight(block)/2<=innerHeight*(communitySwap?.5:.618);
-     if(next===swap.shown)continue;
+     const finalTarget=swap.to.getBoundingClientRect();
+     const final=Boolean(swap.final&&swap.enabled&&swap.finalReady&&finalTarget.top+collapsedHeight(swap.to)/2<=innerHeight*.5);
+     if(next===swap.shown&&final===swap.finalShown)continue;
+     swap.finalShown=final;
      swap.shown=next;
      swap.visual.classList.toggle('is-next-visible',next);
-     swap.base.setAttribute('aria-hidden',String(next));
-     swap.next.setAttribute('aria-hidden',String(!next));
+     swap.visual.classList.toggle('is-final-visible',final);
+     swap.base.setAttribute('aria-hidden',String(next||final));
+     swap.next.setAttribute('aria-hidden',String(!next||final));
+     swap.final?.setAttribute('aria-hidden',String(!final));
    }
  }
  function measureSwaps(){
@@ -56,14 +62,17 @@
  }
  function queueSwap(){if(!swapFrame)swapFrame=requestAnimationFrame(syncSwaps);}
  for(const swap of swaps){
-   const image=swap.next.querySelector('img');
+   for(const [layer,key] of [[swap.next,'ready'],[swap.final,'finalReady']]){
+   if(!layer)continue;
+   const image=layer.querySelector('img');
    const ready=()=>{
      if(!image?.naturalWidth)return;
      const decoded=image.decode?image.decode():Promise.resolve();
-     decoded.then(()=>{swap.ready=true;syncSwaps();}).catch(()=>{});
+     decoded.then(()=>{swap[key]=true;syncSwaps();}).catch(()=>{});
    };
    image?.addEventListener('load',ready,{once:true});
    if(image?.complete)ready();
+   }
  }
  if(swaps.length){
    addEventListener('scroll',queueSwap,{passive:true});

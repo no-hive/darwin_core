@@ -102,3 +102,16 @@ body footer,body .site-footer{background:#000000;background-image:none}
 .site-header .brand-menu-item:hover,.site-header .brand-menu-item:focus-visible,
 .site-header .brand-menu-socials :is(a,button):hover,.site-header .brand-menu-socials :is(a,button):focus-visible{color:var(--ink);background:transparent;box-shadow:none;border:0;outline:0}
 .site-header .brand-menu-item:focus-visible{text-decoration:underline;text-underline-offset:4px}
+
+/* Project launcher and primary labels share one type scale. */
+.site-header{--nav-label-size:12px;--nav-label-spacing:.06em;--brand-menu-width:calc(10.834em + 2px)}
+.site-header .site-nav>a,.site-header .site-nav .nav-trigger,.site-header .site-nav .lang-trigger,.site-header .brand-menu-item{font:500 var(--nav-label-size)/1 var(--body);letter-spacing:var(--nav-label-spacing);text-transform:uppercase}
+.site-header .brand-menu{font-size:var(--nav-label-size);width:var(--brand-menu-width);--brand-icon-gap:1.167em;--brand-vertical-gap:1.5em;padding:.5em 1em}
+.site-header .brand-menu-item{height:3.333em;min-height:3.333em;padding:0 1em;gap:var(--brand-icon-gap)}
+.site-header .brand-menu-item svg{width:1.5em;height:1.5em;flex:none}
+.site-header .brand-menu-socials{padding:.833em .5em 0;gap:.167em;font-size:inherit}
+.site-header .brand-menu-socials :is(a,button){font-size:inherit;width:2.5em;height:2.5em;flex-basis:2.5em;padding:.5em}
+.site-header .brand-menu-socials svg{width:1.5em;height:1.5em}
+.site-header .brand-dropdown::after{font-size:var(--nav-label-size);width:var(--brand-menu-width)}
+@media(max-width:600px){.site-header{--nav-label-size:9px;--nav-label-spacing:0}}
+@media(max-width:700px), (max-width:1000px) and (pointer:coarse){body.concept-page .site-header{--nav-label-size:11px;--nav-label-spacing:.04em}}

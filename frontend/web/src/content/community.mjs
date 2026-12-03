@@ -35,7 +35,7 @@ export const community = {
         'So be ready for your voice to be heard.'
       ]}
     ],
-    images:[{src:'/assets/community-birds.webp',alt:'Dark birds in flight, rendered in tiny character cells against a vivid orange background.'},{src:'/assets/community-mushrooms-amber-v2.webp',edgeFade:true,alt:'Four slender mushrooms growing on decaying wood, rendered in an amber alphanumeric mosaic.'},{src:'/assets/community-mountain-researcher-goat.webp',alt:'A researcher taking field notes beside a mountain goat, rendered in an amber alphanumeric mosaic.'}],
+    images:[{src:'/assets/community-birds.webp',alt:'Dark birds in flight, rendered in tiny character cells against a vivid orange background.'},{src:'/assets/community-mushrooms-amber-v2.webp',edgeFade:true,alt:'Four slender mushrooms growing on decaying wood, rendered in an amber alphanumeric mosaic.'},{src:'/assets/community-mountain-researcher-goat.webp',alt:'A researcher taking field notes beside a mountain goat, rendered in an amber alphanumeric mosaic.'},{src:'/assets/community-mountaineers-mosaic.webp',alt:'Two mountaineers ascending a snowy ridge above the clouds, rendered in an amber alphanumeric mosaic.'}],
     appAction:'Try our app',
     futureAction:'Dive Into Future'
   },
@@ -75,7 +75,7 @@ export const community = {
         'Así que prepárate para que tu voz sea escuchada.'
       ]}
     ],
-    images:[{src:'/assets/community-birds.webp',alt:'Aves oscuras en vuelo, representadas con diminutas celdas de caracteres sobre un fondo naranja intenso.'},{src:'/assets/community-mushrooms-amber-v2.webp',edgeFade:true,alt:'Cuatro setas de tallos delgados sobre madera en descomposición, en un mosaico alfanumérico de tonos ámbar.'},{src:'/assets/community-mountain-researcher-goat.webp',alt:'Una persona investigadora toma notas de campo junto a una cabra montés, en un mosaico alfanumérico de tonos ámbar.'}],
+    images:[{src:'/assets/community-birds.webp',alt:'Aves oscuras en vuelo, representadas con diminutas celdas de caracteres sobre un fondo naranja intenso.'},{src:'/assets/community-mushrooms-amber-v2.webp',edgeFade:true,alt:'Cuatro setas de tallos delgados sobre madera en descomposición, en un mosaico alfanumérico de tonos ámbar.'},{src:'/assets/community-mountain-researcher-goat.webp',alt:'Una persona investigadora toma notas de campo junto a una cabra montés, en un mosaico alfanumérico de tonos ámbar.'},{src:'/assets/community-mountaineers-mosaic.webp',alt:'Dos alpinistas ascienden por una cresta nevada sobre las nubes, en un mosaico alfanumérico de tonos ámbar.'}],
     appAction:'Prueba nuestra app',
     futureAction:'Sumérgete en el futuro'
   }

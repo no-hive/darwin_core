@@ -7,9 +7,11 @@ body.about-scroll-page{--about-nav-height:60px;display:flow-root}
 /* Two images occupy the same existing portrait frame; swapping adds no height. */
 .about-scroll-page .about-visual-stage{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);width:100%;height:100%}
 .about-scroll-page .about-swap-layer{display:block;grid-area:1/1;min-width:0;min-height:0;width:100%;height:100%;transition:opacity .4s ease}
-.about-scroll-page [data-about-swap-layer="next"]{opacity:0}
+.about-scroll-page [data-about-swap-layer="next"],.about-scroll-page [data-about-swap-layer="final"]{opacity:0}
 .about-scroll-page .is-next-visible [data-about-swap-layer="base"]{opacity:0}
 .about-scroll-page .is-next-visible [data-about-swap-layer="next"]{opacity:1}
+.about-scroll-page .is-final-visible [data-about-swap-layer="base"],.about-scroll-page .is-final-visible [data-about-swap-layer="next"]{opacity:0}
+.about-scroll-page .is-final-visible [data-about-swap-layer="final"]{opacity:1}
 .about-scroll-page .about-mobile-scene{display:none}
 @media(prefers-reduced-motion:reduce){.about-scroll-page .about-swap-layer{transition:none}}
 @media(max-width:700px), (max-width:1000px) and (pointer:coarse){
@@ -17,7 +19,7 @@ body.about-scroll-page{--about-nav-height:60px;display:flow-root}
   .about-scroll-page [data-about-scene]>.scroll-content{display:contents;min-height:0;padding:0;margin:0}
   .about-scroll-page [data-about-scene]>.scroll-visual{position:static;top:auto;z-index:auto;width:100%;height:auto;padding:0;margin:0;background:transparent}
   .about-scroll-page [data-about-scene] .about-visual-stage,.about-scroll-page [data-about-scene] .about-swap-layer,.about-scroll-page [data-about-scene] .about-image-fade{height:auto}
-  .about-scroll-page [data-about-scene] [data-about-swap-layer="next"]{display:none}
+  .about-scroll-page [data-about-scene] [data-about-swap-layer="next"],.about-scroll-page [data-about-scene] [data-about-swap-layer="final"]{display:none}
   .about-scroll-page [data-about-scene] .scroll-visual img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
   .about-scroll-page [data-about-scene] .about-mobile-scene{display:block;width:100%;margin:0}
   .about-scroll-page .about-mobile-scene img{display:block;width:100%;height:auto;object-fit:contain}

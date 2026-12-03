@@ -1,0 +1,30 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+import {parseHTML} from 'linkedom';
+import {renderCommunity} from '../src/layouts/community.mjs';
+const source=await readFile('src/site/about-scroll.js','utf8');
+for(const locale of ['en','es'])test(`${locale}: retain existing scenes and switch to mountaineers at the final block midpoint`,async()=>{
+ const {document}=parseHTML(`<html><body class="about-scroll-page community-page">${renderCommunity(locale)}</body></html>`);
+ const section=document.querySelector('[data-about-scene]'),visual=section.querySelector('.scroll-visual'),from=section.querySelector('[data-about-swap-from]'),to=section.querySelector('[data-about-swap-to]');
+ assert.ok(to.querySelector('.about-mobile-scene img').src.endsWith('community-mountaineers-mosaic.webp'));
+ assert.equal(to.querySelectorAll('p').length,3,'All original paragraphs remain');
+ assert.ok(to.querySelector('.about-mobile-scene').previousElementSibling.matches('p'));
+ assert.ok(to.querySelector('.about-mobile-scene').nextElementSibling.matches('p'));
+ assert.ok(visual.querySelector('[data-about-swap-layer="next"] img').src.includes('researcher-goat'));
+ for(const node of document.querySelectorAll('*'))node.getBoundingClientRect=()=>({top:600,height:200,width:400});
+ visual.getBoundingClientRect=()=>({top:90,height:600,width:400});
+ let fromTop=600,toTop=700;
+ from.getBoundingClientRect=()=>({top:fromTop,height:200});to.getBoundingClientRect=()=>({top:toTop,height:200});
+ for(const image of visual.querySelectorAll('img')){Object.defineProperty(image,'naturalWidth',{value:941});Object.defineProperty(image,'complete',{value:true});image.decode=()=>Promise.resolve();}
+ const events={},frames=[];
+ vm.runInNewContext(source,{document,innerHeight:1000,getComputedStyle:node=>({position:node.matches('.scroll-visual')?'sticky':'static',display:node.matches('.scroll-section')?'grid':'block'}),addEventListener:(type,fn)=>{events[type]=fn;},requestAnimationFrame:fn=>{frames.push(fn);return frames.length;}});
+ await Promise.resolve();await Promise.resolve();
+ const scroll=()=>{events.scroll();while(frames.length)frames.shift()();};
+ assert.ok(!visual.classList.contains('is-next-visible'));
+ fromTop=350;scroll();assert.ok(visual.classList.contains('is-next-visible'));assert.ok(!visual.classList.contains('is-final-visible'));
+ toTop=400;scroll();assert.ok(visual.classList.contains('is-final-visible'));assert.equal(visual.querySelector('[data-about-swap-layer="final"]').getAttribute('aria-hidden'),'false');assert.equal(visual.querySelector('[data-about-swap-layer="next"]').getAttribute('aria-hidden'),'true');
+ toTop=700;scroll();assert.ok(!visual.classList.contains('is-final-visible'));assert.ok(visual.classList.contains('is-next-visible'));
+ fromTop=600;scroll();assert.ok(!visual.classList.contains('is-next-visible'));
+});
