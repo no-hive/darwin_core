@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "darwin-core",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    "directory": "./dist"
+  }
+}
