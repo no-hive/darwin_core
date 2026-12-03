@@ -26,7 +26,7 @@ Updated 2026-12-03. This document describes the agreed visual prototype integrat
 
 ## Scope and preservation
 
-Changes are confined to App source, shared Web presentation/routing helpers, regression checks and this document. Repository layout, package manifests and lockfiles, CMS, backend, contracts and deployment workflows are retained. Shared navigation and the black footer intentionally affect pages outside App. Existing responsive About spacing is preserved using final cascade rules instead of forbidden important overrides.
+Changes are confined to App source, shared Web presentation/routing helpers, regression checks and this document. Repository layout, package manifests and lockfiles, CMS, backend and contracts are retained. The Web CI workflow now installs Python 3.12 and Pillow 13.0.0, matching the existing Tools workflow, because its responsive-media build otherwise fails on a clean GitHub runner. Shared navigation and the black footer intentionally affect pages outside App. Existing responsive About spacing is preserved using final cascade rules instead of forbidden important overrides.
 
 ## Validation
 
@@ -41,6 +41,7 @@ The full legacy `npm run verify` is not green on the baseline. Its old fixtures 
 Use a Node version supported by `frontend/web/package.json`, then run from `frontend/web`:
 
 ```sh
+python -m pip install Pillow==13.0.0
 npm ci --no-audit --no-fund
 npm run build
 npm run check
