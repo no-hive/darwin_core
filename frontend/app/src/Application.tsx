@@ -5,8 +5,9 @@ import {useAppLocation} from './location';
 import {MantineWorkspace} from './MantineWorkspace';
 import {Profile} from './Profile';
 import {SearchWorkspace} from './SearchWorkspace';
+import {SuccessFeedback} from './SuccessFeedback';
 import type {Bootstrap} from './types';
-const theme=createTheme({fontFamily:'Albert Sans, system-ui, sans-serif',headings:{fontFamily:'Albert Sans, system-ui, sans-serif',fontWeight:'600'},primaryColor:'forest',primaryShade:6,autoContrast:true,luminanceThreshold:0.3,black:'#0d2613',white:'#e8eedb',colors:{forest:['#f4f8df','#e7f0c8','#d9e8ad','#c9dd8d','#b8d36e','#a4c45a','#88b151','#5f8b43','#3e6e35','#1c4f28'],dark:['#e8eedb','#cbd8bc','#a2b48a','#6f925f','#3f6c41','#22622e','#1c4f28','#14351c','#0d2613','#091c0e']},defaultRadius:'xs',components:{Button:{defaultProps:{size:'sm'}},Modal:{defaultProps:{zIndex:400,portalProps:{target:'#mantine-portal-root'}}},Menu:{defaultProps:{withinPortal:false}}}});
+const theme=createTheme({fontFamily:'Albert Sans, system-ui, sans-serif',headings:{fontFamily:'Albert Sans, system-ui, sans-serif',fontWeight:'600'},primaryColor:'forest',primaryShade:6,autoContrast:true,luminanceThreshold:0.3,black:'#0d2613',white:'#e8eedb',colors:{forest:['#f4f8df','#e7f0c8','#d9e8ad','#c9dd8d','#b8d36e','#a4c45a','#88b151','#5f8b43','#3e6e35','#1c4f28'],dark:['#e8eedb','#cbd8bc','#a2b48a','#6f925f','#3f6c41','#22622e','#1c4f28','#14351c','#0d2613','#091c0e']},defaultRadius:'xs',components:{NativeSelect:{defaultProps:{rightSection:<span aria-hidden="true">⌄</span>,rightSectionWidth:28}},Select:{defaultProps:{rightSection:<span aria-hidden="true">⌄</span>,rightSectionWidth:28}},Button:{defaultProps:{size:'sm'}},Modal:{defaultProps:{zIndex:400,portalProps:{target:'#mantine-portal-root'}}},Menu:{defaultProps:{withinPortal:false}}}});
 const paletteVariables=()=>({variables:{},light:{},dark:{'--mantine-color-body':'#0d2613','--mantine-color-text':'#e8eedb','--mantine-color-dimmed':'#a2b48a','--mantine-color-anchor':'#c3da75','--mantine-color-bright':'#e8eedb','--mantine-color-border':'#1c4f28','--mantine-color-default':'#14351c','--mantine-color-default-hover':'#22622e','--mantine-color-default-color':'#e8eedb','--mantine-color-default-border':'#1c4f28','--mantine-color-placeholder':'#a2b48a'}});
 
 export function Application({bootstrap,repository:provided}:{bootstrap:Bootstrap;repository?:AppRepository}){
@@ -32,10 +33,10 @@ export function Application({bootstrap,repository:provided}:{bootstrap:Bootstrap
   const link=(event.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
   if(!link||link.target||link.hasAttribute('download'))return;
   const target=new URL(link.href,window.location.href);if(target.origin!==window.location.origin||!target.pathname.startsWith(`/${locale}/app/`))return;
-  event.preventDefault();navigate(target.pathname+target.search+target.hash);if(target.pathname!==location.pathname)window.scrollTo({top:0,behavior:'instant'});
+  if(target.pathname===location.pathname&&target.search===location.search&&target.hash)return;event.preventDefault();navigate(target.pathname+target.search+target.hash);if(target.pathname!==location.pathname)window.scrollTo({top:0,behavior:'instant'});
  };
  return <MantineProvider theme={theme} forceColorScheme="dark" cssVariablesResolver={paletteVariables} cssVariablesSelector=".mantine-app" deduplicateCssVariables={false} withGlobalClasses={false} getRootElement={()=>typeof document==='undefined'?undefined:document.querySelector<HTMLElement>('[data-app-react]')||undefined}>
-  <div className="mantine-app-content" onClick={click}>
+  <div className="mantine-app-content" onClick={click}><SuccessFeedback locale={locale}/>
    {route==='app/profile/'?<Profile repository={repository} locale={locale} location={location} navigate={navigate} now={now}/>:route==='app/search/'?<SearchWorkspace repository={repository} locale={locale} location={location} navigate={navigate}/>:<MantineWorkspace repository={repository} locale={locale} location={location} navigate={navigate} articles={bootstrap.articles||[]} now={now}/>}
    <div id="mantine-portal-root"/>
 

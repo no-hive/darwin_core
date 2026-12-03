@@ -1,7 +1,7 @@
 import {useEffect,useState} from 'react';
 import {Anchor,Badge,Box,Checkbox,Chip,Divider,Group,Paper,Stack,Text,ThemeIcon} from '@mantine/core';
 import {DEFAULT_GROUP_ID,text} from '../../web/src/site/app/prototype-core.mjs';
-import {feedEvents} from './feed';
+import {feedEvents,type FeedEvent} from './feed';
 import {JournalEntry} from './JournalEntry';
 import {Empty,Heading,Icon,Source,ui} from './ui';
 import type {AppRepository} from './repository';
@@ -17,7 +17,22 @@ export function MainFeed({repository,locale,articles,now}:{repository:AppReposit
  const change=(values:Partial<Preferences>)=>setPreferences(previous=>({...previous,...values}));
  const selected=groups.filter((g:any)=>!preferences.hiddenGroups.includes(g.id)).map((g:any)=>g.id);
  const nowTime=Date.parse(now),cutoff=preferences.period==='all'?-Infinity:nowTime-Number(preferences.period)*86400000;
- const events=feedEvents(app,articles).filter(event=>{
+ const source=feedEvents(app,articles),groupId=groups.find((g:any)=>!g.defaultMembership)?.id||DEFAULT_GROUP_ID;
+ const examples:[FeedEvent['type'],string,string,string,string][]=[
+ ['article','New research article','Nuevo artículo','Read an article shared with your community.','Lee un artículo compartido con tu comunidad.'],
+ ['finding','New finding in your group','Nuevo hallazgo en tu grupo','Review a recently published observation and its supporting material.','Revisa una observación publicada y sus materiales.'],
+ ['voting','Finding awaiting verification','Hallazgo pendiente de verificación','Examine the evidence and take part in verification.','Examina las pruebas y participa en la verificación.'],
+ ['voting','Verification decision recorded','Decisión de verificación registrada','See the outcome and the votes behind a verification decision.','Consulta el resultado y los votos de una verificación.'],
+ ['voting','Proposed change to group rules','Propuesta de cambio de reglas','Compare current and proposed rules before voting.','Compara las reglas actuales y propuestas antes de votar.'],
+ ['voting','Membership request','Solicitud de adhesión','Review a request to join a group.','Revisa una solicitud para entrar en un grupo.'],
+ ['voting','Community decision','Decisión de la comunidad','Review a proposal concerning shared research work.','Revisa una propuesta sobre trabajo de investigación compartido.'],
+ ['voting','Batch of findings awaiting review','Lote de hallazgos pendiente de revisión','Example of a future batch verification request; no batch action is submitted.','Ejemplo de una futura verificación por lotes; no se envía ninguna acción.'],
+ ['voting','Proposed participant role change','Propuesta de cambio de rol','Review a proposed change to a participant’s role.','Revisa un cambio propuesto en el rol de un participante.'],
+ ['news','Group announcement','Anuncio del grupo','Read an update from the group.','Lee una actualización del grupo.'],
+ ['research','Connected research project','Proyecto de investigación vinculado','Explore a research project and the observations connected to it.','Explora un proyecto y las observaciones vinculadas.'],
+ ['finding','Finding shared across groups','Hallazgo compartido entre grupos','Inspect a finding connected to more than one journal.','Examina un hallazgo vinculado a varias revistas.']];
+ const demoEvents:FeedEvent[]=examples.map(([type,en,es,description,descripcion],index)=>{const sample=source.find(e=>e.type===type);return {id:'activity-example-'+index,type,groupIds:[type==='article'?DEFAULT_GROUP_ID:groupId],date:new Date(Date.parse(now)-index*86400000).toISOString(),score:examples.length-index,item:{...(sample?.item||{}),demoTitle:ui(locale,en,es),demoSummary:ui(locale,description,descripcion),demo:true,demoStatus:index===3?ui(locale,'Decision recorded','Decisión registrada'):undefined}};});
+ const events=demoEvents.filter(event=>{
   const inSource=event.groupIds.some(id=>selected.includes(id));
   if(!inSource)return false;
   if(preferences.period==='all')return true;
@@ -31,24 +46,16 @@ export function MainFeed({repository,locale,articles,now}:{repository:AppReposit
   return (knownA&&knownB?(preferences.sort==='oldest'?dateA-dateB:dateB-dateA):0)||a.id.localeCompare(b.id);
  });
 
- return <div className="main-timeline"><Heading title={ui(locale,'Scroll to find where the world needs you','Desplázate para encontrar dónde te necesita el mundo')}/><div className="main-feed-layout">
+ return <div className="main-timeline"><div className="main-feed-layout"><div className="main-reading-area"><Heading title={ui(locale,'Scroll to find where the world needs you','Desplázate para encontrar dónde te necesita el mundo')}/>
   <section className="main-timeline-column" aria-label={ui(locale,'Community feed','Actividad de la comunidad')}>
-   <Group mb="md" justify="space-between"><Text fw={600}>{ui(locale,'From your community','De tu comunidad')}</Text><Badge variant="light" color="gray">{events.length}</Badge></Group>
+   <Group mb="md" justify="space-between"><Text fw={600}>{ui(locale,'Things that require your attention','Cosas que requieren tu atención')}</Text><Badge className="data-count" variant="light" color="gray">{events.length}</Badge></Group>
    <Stack gap="md" className="main-event-list" aria-live="polite">{events.length?events.map(event=><JournalEntry key={event.id} event={event} repository={repository} locale={locale} minimal/>):<Empty>{ui(locale,'No events for these sources and dates.','No hay eventos para estas fuentes y fechas.')}</Empty>}</Stack>
-  </section>
+  </section></div>
   <aside className="main-feed-sidebar" aria-label={ui(locale,'Groups and feed filters','Grupos y filtros de actividad')}>
    <Paper withBorder radius="lg" className="feed-controls-frame">
-    <section className="feed-controls-section" aria-labelledby="feed-groups-heading">
-     <Text component="h2" id="feed-groups-heading" fw={600} mb="lg">{ui(locale,'My groups','Mis grupos')}</Text>
-     <Stack gap="lg">{groups.map((g:any)=><Group key={g.id} gap="sm" wrap="nowrap" className="feed-group-choice">
-      <Checkbox checked={selected.includes(g.id)} onChange={e=>change({hiddenGroups:e.currentTarget.checked?preferences.hiddenGroups.filter(id=>id!==g.id):[...preferences.hiddenGroups,g.id]})} aria-label={`${ui(locale,'Show recommendations from','Mostrar recomendaciones de')} ${g.name}`}/>
-      <Box miw={0}><Anchor href={app.link('groups',g.id,locale)} size="sm" fw={500}><Source>{g.name}</Source></Anchor><Text size="xs" c="dimmed">{g.members.length}{!app.member(g.id)?' · '+ui(locale,'Candidate','Candidato'):''} {ui(locale,'participants','participantes')}</Text></Box>
-     </Group>)}</Stack>
-    </section>
-    <Divider/>
     <section className="feed-controls-section" aria-labelledby="feed-filters-heading">
      <Text component="h2" id="feed-filters-heading" fw={600} mb="lg">{ui(locale,'Filters','Filtros')}</Text>
-     <Stack gap="xl">
+     <Stack gap="xl"><Box component="fieldset" className="feed-filter-set"><legend>{ui(locale,'Groups to show','Grupos que mostrar')}</legend><details className="group-filter-dropdown"><summary>{selected.length} {ui(locale,'selected','seleccionados')}<span aria-hidden="true">⌄</span></summary><div className="group-filter-options">{groups.map((g:any)=><Checkbox key={g.id} checked={selected.includes(g.id)} label={g.name} onChange={e=>change({hiddenGroups:e.currentTarget.checked?preferences.hiddenGroups.filter(id=>id!==g.id):[...preferences.hiddenGroups,g.id]})}/>)}{!groups.length&&<Text size="sm" c="dimmed">{ui(locale,'No groups available.','No hay grupos disponibles.')}</Text>}</div></details></Box>
       <Box component="fieldset" className="feed-filter-set"><legend>{ui(locale,'Sort by','Ordenar por')}</legend>
        <Chip.Group value={preferences.sort} onChange={value=>change({sort:value as Preferences['sort']})}><Group gap={8} className="feed-filter-chips"><Chip value="latest" variant="outline" radius="xl">{ui(locale,'Latest','Más recientes')}</Chip><Chip value="oldest" variant="outline" radius="xl">{ui(locale,'Oldest','Más antiguos')}</Chip><Chip value="popular" variant="outline" radius="xl">{ui(locale,'Most popular','Más populares')}</Chip><Chip value="less-popular" variant="outline" radius="xl">{ui(locale,'Less popular','Menos populares')}</Chip></Group></Chip.Group>
       </Box>

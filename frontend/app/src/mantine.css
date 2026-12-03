@@ -422,3 +422,244 @@
 .mantine-app .search-results-area{display:flow-root;min-height:370px}
 .mantine-app:has(.explorer-banner) .search-idle{display:grid;place-items:center;min-height:370px;padding:0;color:var(--muted)}
 .mantine-app .search-idle svg{opacity:.3}
+
+/* Local scientific workspace, original palette */
+.mantine-app{font-size:16px;max-width:1440px!important;padding:32px!important}.mantine-app h1{font-size:30px}.mantine-app h2{font-size:20px}.mantine-app h3{font-size:17px}
+.mantine-app .work-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:28px;align-items:start}.mantine-app .work-layout>div{min-width:0}
+.mantine-app .work-context{position:sticky;top:110px;border:1px solid #1c4f28;border-radius:10px;background:#14351c;min-width:0}.mantine-app .work-context summary{padding:18px 20px;font-size:16px;font-weight:600;cursor:pointer;border-bottom:1px solid #1c4f28}.mantine-app .work-context-body{padding:20px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 200px);overflow:auto}.mantine-app .work-context-body p{margin:0;color:#a2b48a}.mantine-app .work-context hr{border:0;border-top:1px solid #1c4f28;width:100%;margin:6px 0}.mantine-app .context-stat{display:flex;justify-content:space-between;gap:12px}
+.mantine-app .work-table-scroll{overflow:auto;border:1px solid #1c4f28;border-radius:10px;background:#0d2613}.mantine-app table{font-size:14px;width:100%;border-collapse:collapse}.mantine-app th{color:#a2b48a;font-size:13px;font-weight:500;text-align:left;background:#14351c}.mantine-app th,.mantine-app td{padding:16px 18px!important;border-bottom:1px solid #1c4f28;vertical-align:top;overflow-wrap:anywhere}.mantine-app .work-id{display:block;font-size:12px;color:#a2b48a;margin-top:5px}.mantine-app .catalog-table td:first-child{width:32%}.mantine-app .catalog-table td:nth-child(2){width:140px}.mantine-app .category-strip{margin:24px 0 16px;gap:12px}.mantine-app .category-choice{border-radius:8px;min-height:60px;font-size:15px;padding:16px 18px;justify-content:space-between}.mantine-app .category-choice>svg{display:none}.mantine-app .catalog-context{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:24px}.mantine-app .catalog-start{padding:60px 20px;text-align:center;color:#a2b48a}
+.mantine-app .main-timeline{max-width:none}.mantine-app .main-feed-layout{grid-template-columns:minmax(0,1fr) 310px;gap:28px}.mantine-app .main-event-list{gap:0}.mantine-app .work-event{display:grid;grid-template-columns:90px minmax(0,1fr) 108px;gap:18px;padding:20px 0;border-bottom:1px solid #1c4f28;align-items:start}.mantine-app .work-event:first-child{border-top:1px solid #1c4f28}.mantine-app .work-event-kind{font-size:13px;color:#a2b48a;padding-top:3px}.mantine-app .work-event h2{font-size:16px;line-height:1.5;margin:0}.mantine-app .work-event-summary{font-size:14px;color:#a2b48a;margin:7px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mantine-app .work-event-context{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#a2b48a}.mantine-app .work-event-date{display:flex;flex-direction:column;gap:12px;font-size:12px;color:#a2b48a;align-items:flex-end}.mantine-app .work-event-date a{font-size:14px}.mantine-app .feed-controls-frame{border-radius:10px}.mantine-app .feed-filter-chips .mantine-Chip-label{font-size:13px;border-radius:6px}
+.mantine-app .group-overview-data>table{border:1px solid #1c4f28}.mantine-app .group-overview-data>table th{width:34%}.mantine-app .work-section{margin-top:32px}.mantine-app .work-list-row{padding:16px 0;border-bottom:1px solid #1c4f28}.mantine-app .group-journal-layout{display:block}.mantine-app .group-publish-card{background:transparent;border:0;border-bottom:1px solid #1c4f28;border-radius:0;padding:0 0 20px;display:block}.mantine-app .group-publish-card>.mantine-ThemeIcon-root{display:none}.mantine-app .group-publish-card h2{font-size:18px}
+.mantine-app .rules-read-support{display:none}.mantine-app .rules-control-grid{display:block}.mantine-app .rules-control{display:block;padding:16px 0;border-bottom:1px solid #1c4f28}.mantine-app .rules-control .mantine-InputWrapper-root{display:grid;grid-template-columns:minmax(180px,1fr) minmax(120px,1fr);gap:14px;align-items:center}.mantine-app .rules-mode-cards{display:block}.mantine-app .rules-mode-cards button{width:100%;text-align:left;border-radius:6px;margin:10px 0;padding:14px}
+.mantine-app .profile-findings-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:28px;align-items:start}.mantine-app .profile-summary-aside{grid-column:2;grid-row:1;position:sticky;top:110px;width:auto}.mantine-app .profile-findings-main{grid-column:1;grid-row:1;min-width:0}.mantine-app .profile-summary-card{padding:20px;background:#14351c;border:0;border-radius:10px}.mantine-app .profile-settings-button{position:static;display:flex;margin:0 0 18px auto;font-size:14px}.mantine-app .profile-summary-card .mantine-Avatar-root{width:64px;height:64px;min-width:64px;border-radius:8px}.mantine-app .profile-summary-card h2{font-size:20px}.mantine-app .profile-catalog-links{display:grid;gap:12px;border-top:1px solid #1c4f28;padding-top:20px;font-size:14px}
+.mantine-app .finding-properties{margin:0;border:1px solid #1c4f28;border-radius:6px;overflow:hidden}.mantine-app .finding-properties>div{display:grid;grid-template-columns:minmax(150px,35%) minmax(0,1fr);padding:14px 18px;border-bottom:1px solid #1c4f28;gap:20px}.mantine-app .finding-properties dd{margin:0;overflow-wrap:anywhere}.mantine-app .finding-full-layout .mantine-Paper-root{background:transparent;border-radius:8px}.mantine-app [id^=scientific-]{scroll-margin-top:120px}.mantine-app .finding-preview-placeholder{display:none}.mantine-app .finding-preview-card{border-radius:10px;background:#14351c}.mantine-app .finding-preview-title{font-size:20px}
+.mantine-app .proposal-vote-layout{grid-template-columns:minmax(0,1fr) 310px;gap:28px}.mantine-app .proposal-vote-aside{position:sticky;top:110px}.mantine-app :is(button,a,input,textarea,select):focus-visible{outline:2px solid #c3da75;outline-offset:3px}.mantine-app .mantine-Input-input{font-size:16px}.mantine-app .mantine-InputWrapper-label{font-size:14px}
+@media(max-width:1050px){.mantine-app .work-layout,.mantine-app .main-feed-layout,.mantine-app .profile-findings-layout,.mantine-app .proposal-vote-layout{grid-template-columns:minmax(0,1fr)}.mantine-app .work-context,.mantine-app .profile-summary-aside,.mantine-app .main-feed-sidebar{position:static;grid-column:1;grid-row:auto}.mantine-app .profile-findings-main{grid-column:1;grid-row:auto}.mantine-app .work-context{order:-1}.mantine-app .work-context-body{max-height:none}.mantine-app .profile-summary-aside{grid-row:1}}
+@media(max-width:650px){.mantine-app{padding:20px 16px!important}.mantine-app h1{font-size:26px}.mantine-app .category-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.mantine-app .work-event{grid-template-columns:minmax(0,1fr) 90px;gap:10px}.mantine-app .work-event-kind{grid-column:1/-1}.mantine-app .finding-properties>div{grid-template-columns:1fr;gap:8px}.mantine-app .rules-control .mantine-InputWrapper-root{display:block}.mantine-app .work-table-scroll table{min-width:580px}.mantine-app th,.mantine-app td{padding:12px!important}}
+/* Override marketing-page typography only inside the application. */
+body main.mantine-app :is(h1,h2,h3,h4,.mantine-Title-root){font-family:'Albert Sans',system-ui,sans-serif!important;font-style:normal!important;letter-spacing:normal!important}
+body main.mantine-app h1{font-size:30px!important;line-height:1.25!important;font-weight:600!important;margin-bottom:12px!important}
+body main.mantine-app h2{font-size:20px!important;line-height:1.4!important;font-weight:600!important}
+body main.mantine-app .work-event h2{font-size:16px!important;margin:0!important}.mantine-app .groups-directory table th:first-child{min-width:160px}.mantine-app .groups-directory table th:nth-child(3){min-width:95px}.mantine-app .groups-directory table th:nth-child(4){min-width:120px}.mantine-app .groups-directory table td:nth-child(2){font-size:14px}.mantine-app .groups-directory table{min-width:650px}
+.mantine-app .finding-properties{display:table!important}.mantine-app .finding-properties th{width:35%}.mantine-app .finding-properties td{width:65%}
+body main.mantine-app .app-page-heading{margin-bottom:24px!important;padding-bottom:20px!important}.mantine-app .finding-section-links{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}.mantine-app [id^=finding-section-]{scroll-margin-top:120px}
+body main.mantine-app .finding-full-layout .mantine-Stack-root{gap:20px!important}.mantine-app .profile-add-finding{border-radius:6px!important;padding:12px 18px!important;max-width:280px}
+@media(max-width:650px){.mantine-app .finding-properties{min-width:0!important}body main.mantine-app h1{font-size:26px!important}}
+body main.mantine-app h1 :is(span,a){font:inherit!important}body main.mantine-app .work-event h2 :is(span,a){font:inherit!important}
+.mantine-app .finding-core-layout{grid-template-columns:minmax(0,1fr) 310px!important;gap:28px!important}.mantine-app .finding-live-preview{max-height:calc(100vh - 130px);overflow:auto}
+.mantine-app .finding-section-links a{font-size:14px}.mantine-app .finding-content-facts{display:block!important}.mantine-app .finding-content-facts>div{display:grid;grid-template-columns:35% 1fr;border-bottom:1px solid #1c4f28;padding:10px 0}.mantine-app .vote-result-table th{width:65%}
+@media(max-width:1050px){.mantine-app .finding-core-layout{grid-template-columns:1fr!important}.mantine-app .finding-live-preview{max-height:none;overflow:visible}}
+.mantine-app .work-context .mantine-SimpleGrid-root{display:block!important}.mantine-app .work-context .mantine-SimpleGrid-root>.mantine-Paper-root{padding:14px 0!important;background:transparent;border:0;border-bottom:1px solid #1c4f28;border-radius:0}
+.mantine-app .finding-core-list{overflow:auto}.mantine-app .finding-core-table{min-width:700px}.mantine-app .finding-core-table th{white-space:nowrap;text-transform:none!important}.mantine-app .finding-col-open{min-width:75px}.mantine-app .finding-core-table td:last-child a{white-space:nowrap}
+/* Review adjustments */
+.mantine-app .context-title{padding:18px 20px;font-weight:600;border-bottom:1px solid #1c4f28}
+.mantine-app .table-sort{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;padding:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.mantine-app .table-sort span{opacity:.7;font-size:12px}.mantine-app .data-row-link{cursor:pointer}.mantine-app tbody tr:hover{background:#14351c!important}.mantine-app .data-row-link:focus-visible{outline:2px solid #c3da75;outline-offset:-2px}
+.mantine-app .groups-directory table{min-width:1000px}.mantine-app .groups-directory table th:first-child{width:18%}.mantine-app .groups-directory table td:nth-child(2){max-width:330px}
+.mantine-app .mantine-Combobox-dropdown{background:#14351c!important;border:1px solid #1c4f28!important;color:#e8eedb!important;border-radius:8px!important;padding:6px!important;box-shadow:0 12px 30px #091c0e66}.mantine-app .mantine-Combobox-option{padding:10px 12px!important;border-radius:5px!important;font-size:14px!important}.mantine-app .mantine-Combobox-option:hover,.mantine-app .mantine-Combobox-option[data-combobox-selected]{background:#22622e!important;color:#e8eedb!important}.mantine-app .mantine-NativeSelect-input{appearance:none!important}
+.mantine-app input[type=number]::-webkit-inner-spin-button,.mantine-app input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.mantine-app input[type=number]{appearance:textfield;-moz-appearance:textfield}.mantine-app .mantine-ScrollArea-scrollbar{width:6px!important;min-width:0!important}.mantine-app .mantine-ScrollArea-thumb{background:#3e6e35!important}
+.mantine-app .finding-preview-facts{display:grid!important;grid-template-columns:20px minmax(0,1fr)!important;align-items:center!important;gap:10px!important}.mantine-app .finding-preview-facts svg{position:static!important;margin:0!important;align-self:center}.mantine-app .finding-preview-facts p{margin:0!important}
+.mantine-app .mantine-Select-dropdown,.mantine-app .mantine-MultiSelect-dropdown,.mantine-app .mantine-Autocomplete-dropdown{background:#14351c!important;border:1px solid #1c4f28!important;border-radius:8px!important;padding:6px!important;box-shadow:0 12px 30px #091c0e66!important}
+.mantine-app .mantine-Select-option,.mantine-app .mantine-MultiSelect-option,.mantine-app .mantine-Autocomplete-option{padding:10px 12px!important;border-radius:5px!important;font-size:14px!important;color:#e8eedb!important}.mantine-app .mantine-Select-option:hover,.mantine-app .mantine-Select-option[data-combobox-selected]{background:#22622e!important}
+.mantine-app ::-webkit-scrollbar{width:6px;height:6px}.mantine-app ::-webkit-scrollbar-track{background:#14351c}.mantine-app ::-webkit-scrollbar-thumb{background:#3e6e35;border-radius:4px}.mantine-app ::-webkit-scrollbar-button{display:none;width:0;height:0}.mantine-app .mantine-Select-section svg,.mantine-app .mantine-NativeSelect-section svg{display:none!important}.mantine-app .mantine-Select-section[data-position=right]:after,.mantine-app .mantine-NativeSelect-section[data-position=right]:after{content:'⌄';font-size:16px;color:#a2b48a}
+/* Third review: clearly bounded data surfaces and whole-object links. */
+.mantine-app .work-event{position:relative;transition:background .12s}.mantine-app .work-event:hover{background:#14351c}.mantine-app .event-primary-link:after{content:'';position:absolute;inset:0;z-index:1;cursor:pointer}.mantine-app .work-event-context a,.mantine-app .work-event-date a{position:relative;z-index:2}.mantine-app .event-primary-link:focus-visible:after{outline:2px solid #c3da75;outline-offset:-2px}
+.mantine-app .main-reading-area{min-width:0}.mantine-app .main-feed-sidebar{top:110px}.mantine-app .main-feed-layout{align-items:start}.mantine-app .main-reading-area .app-page-heading{margin-top:0!important;padding-top:0!important}
+body main.mantine-app table{border:1px solid #3e6e35!important;border-radius:0!important;overflow:visible!important}body main.mantine-app th,body main.mantine-app td{border:1px solid #3e6e35!important;border-radius:0!important}body main.mantine-app :is(.work-table-scroll,.finding-core-list,.group-member-table,.finding-list,.rules-diff,.finding-properties){border-radius:0!important}body main.mantine-app .groups-directory :is(.mantine-Paper-root,table){border-radius:0!important}
+.mantine-app .publication-paragraph{font-size:16px;line-height:1.8;margin:0;overflow-wrap:anywhere;color:#e8eedb}.mantine-app .publication-paragraph strong,.mantine-app .publication-paragraph em{color:#c3da75}.mantine-app .publication-actions{display:grid;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid #3e6e35}.mantine-app .publication-actions button{width:100%;min-height:44px}.mantine-app .membership-text{font-size:14px}
+body main.mantine-app :is(.mantine-Select-dropdown,.mantine-MultiSelect-dropdown,.mantine-Autocomplete-dropdown,.finding-choice-list,.finding-selected-taxon,.search-suggestion-panel){background:#1c4f28!important;border:2px solid #c3da75!important;border-radius:6px!important;padding:8px!important;box-shadow:0 12px 32px #091c0ecc!important;isolation:isolate}
+body main.mantine-app :is(.mantine-Select-option,.mantine-MultiSelect-option,.mantine-Autocomplete-option,.finding-choice-list>button,.suggestion-item){border:1px solid #88b151!important;background:#14351c!important;border-radius:4px!important;margin:5px 0!important;padding:12px!important;color:#e8eedb!important}
+body main.mantine-app :is(.mantine-Select-option,.mantine-MultiSelect-option,.mantine-Autocomplete-option):is(:hover,[data-combobox-selected],[data-combobox-active]),body main.mantine-app .finding-choice-list>button:is(:hover,:focus-visible){background:#22622e!important;border-color:#c3da75!important;outline:1px solid #c3da75!important}
+.mantine-app .finding-taxon-control{position:relative}.mantine-app .finding-choice-list{position:relative!important;margin-top:10px!important;max-height:340px;overflow:auto;z-index:20}.mantine-app .finding-choice-list>button{width:100%;display:flex;gap:12px;text-align:left}.mantine-app .finding-choice-list small{display:block;color:#a2b48a}
+.mantine-app .group-filter-dropdown{position:relative}.mantine-app .group-filter-dropdown>summary{display:flex;justify-content:space-between;align-items:center;list-style:none;cursor:pointer;padding:12px 14px;border:1px solid #88b151;background:#0d2613;border-radius:5px;color:#e8eedb;font-size:14px}.mantine-app .group-filter-dropdown>summary::-webkit-details-marker{display:none}.mantine-app .group-filter-dropdown[open]>summary{border-color:#c3da75;outline:1px solid #c3da75}.mantine-app .group-filter-options{position:absolute;top:calc(100% + 6px);left:0;right:0;background:#1c4f28;border:2px solid #c3da75;padding:8px;border-radius:6px;box-shadow:0 12px 28px #091c0ecc;z-index:80;max-height:300px;overflow:auto}.mantine-app .group-filter-options>.mantine-Checkbox-root{padding:12px 10px;border:1px solid #88b151;border-radius:4px;background:#14351c;margin:5px 0}.mantine-app .group-filter-options .mantine-Checkbox-label{font-size:14px;color:#e8eedb;padding-left:10px}.mantine-app .main-feed-sidebar .feed-controls-frame{overflow:visible!important}.mantine-app .main-feed-sidebar .feed-controls-section{padding:20px!important}
+.mantine-app thead .table-sort{white-space:nowrap}.mantine-app .groups-directory table thead th:nth-child(3){min-width:112px}.mantine-app .groups-directory table thead th:nth-child(4){min-width:135px}.mantine-app .groups-directory table thead th:nth-child(6){min-width:100px}.mantine-app .groups-directory table thead th:nth-child(7){min-width:125px}
+/* Table interaction and simplified dropdown chrome. */
+body main.mantine-app tbody tr:hover>td,body main.mantine-app tbody tr:hover>th{background:#22622e!important;transition:background .12s ease}
+body main.mantine-app thead th{background:#1c4f28!important;color:#c3da75!important;font-size:14px!important;font-weight:600!important;text-transform:none!important;letter-spacing:normal!important;border-bottom:2px solid #88b151!important}
+.mantine-app .table-sort{min-height:24px}.mantine-app .sort-triangles{display:inline-flex;align-items:center;flex:none;width:12px;height:18px;opacity:1!important}.mantine-app .sort-triangles svg{width:12px;height:18px;fill:#a2b48a}.mantine-app .sort-triangles path{opacity:.35}.mantine-app .sort-triangles .sort-active{opacity:1;fill:#c3da75}
+body main.mantine-app .catalogue-field-link{height:36px;min-height:36px;background:#0d2613!important;border:1px solid #1c4f28!important;border-radius:4px!important;color:#e8eedb!important;font-size:14px!important;font-weight:400!important;padding:0 12px!important;min-width:190px}.mantine-app .catalogue-field-link:hover{border-color:#c3da75!important}.mantine-app .catalogue-field-link .mantine-Button-inner{justify-content:space-between;gap:24px}
+body main.mantine-app :is(.mantine-Select-dropdown,.mantine-MultiSelect-dropdown,.mantine-Autocomplete-dropdown,.finding-choice-list,.search-suggestion-panel,.group-filter-options){border:0!important;outline:0!important;border-radius:0!important;box-shadow:0 12px 24px #091c0e66!important;padding:6px!important}
+body main.mantine-app :is(.mantine-Select-option,.mantine-MultiSelect-option,.mantine-Autocomplete-option,.finding-choice-list>button,.suggestion-item):is(:hover,[data-combobox-selected],[data-combobox-active],:focus-visible){outline:0!important;border:1px solid #c3da75!important;background:#22622e!important}
+.mantine-app .finding-publish-section:empty{display:none!important}
+
+/* Open canvas keeps content geometry and expands context panels to the previous frame. */
+body main.mantine-app{--canvas-inset:33px;background:transparent!important;border-color:transparent!important;box-shadow:none!important;--radius:0;--mantine-radius-default:0}
+body main.mantine-app,body main.mantine-app *,body main.mantine-app *::before,body main.mantine-app *::after{border-radius:0!important}
+@media(min-width:1051px){
+ body main.mantine-app :is(.main-feed-sidebar,.work-context,.finding-live-preview,.proposal-vote-aside,.context-panel,.profile-summary-aside){margin-top:calc(-1 * var(--canvas-inset));width:calc(100% + var(--canvas-inset));padding-top:var(--canvas-inset);box-sizing:border-box}
+ body main.mantine-app :is(.work-context,.finding-live-preview,.profile-summary-aside){background:#14351c}
+ body main.mantine-app .main-feed-sidebar{padding-top:0}
+ body main.mantine-app .main-feed-sidebar .feed-controls-frame{padding-top:var(--canvas-inset)!important}
+ body main.mantine-app .finding-create-page{display:grid;grid-template-columns:minmax(0,1fr) 310px;column-gap:28px;align-items:start}
+ body main.mantine-app .finding-create-page>.app-page-heading{grid-column:1;grid-row:1}
+ body main.mantine-app .finding-core-layout{display:contents}
+ body main.mantine-app .finding-core-layout>form{grid-column:1;grid-row:2}
+ body main.mantine-app .finding-core-layout>.finding-live-preview{grid-column:2;grid-row:1/span 2}
+ body main.mantine-app .group-workspace{display:grid;grid-template-columns:minmax(0,1fr) 310px;column-gap:28px;align-items:start}
+ body main.mantine-app .group-workspace>.group-back-link{grid-column:1;grid-row:1}
+ body main.mantine-app .group-workspace>.group-page-header{grid-column:1;grid-row:2}
+ body main.mantine-app .group-workspace :is(.group-page-tabs,.group-tab-content,.group-tab-content>.work-layout){display:contents}
+ body main.mantine-app .group-tab-content>.work-layout>div:first-child{grid-column:1;grid-row:3}
+ body main.mantine-app .group-workspace .work-context{grid-column:2;grid-row:1/span 3}
+}
+
+@media(min-width:1051px){body main.mantine-app .research-page-canvas{display:grid;grid-template-columns:minmax(0,1fr) 310px;column-gap:28px;align-items:start}body main.mantine-app .research-page-canvas>.app-page-heading{grid-column:1;grid-row:1}body main.mantine-app .research-page-canvas>.mantine-Group-root:not(.app-page-heading){grid-column:1;grid-row:2}body main.mantine-app .research-workspace{display:contents}body main.mantine-app .research-workspace>div{grid-column:1;grid-row:3}body main.mantine-app .research-workspace>.work-context{grid-column:2;grid-row:1/span 3}}
+
+/* Connected dropdown rows, visible empty checkboxes, and inverted data counters. */
+body main.mantine-app :is(.mantine-Select-dropdown,.mantine-MultiSelect-dropdown,.mantine-Autocomplete-dropdown,.group-filter-options,.finding-choice-list,.search-suggestion-panel){padding:0!important;background:transparent!important;box-shadow:none!important}
+body main.mantine-app .group-filter-options{top:100%;overflow:visible}
+body main.mantine-app :is(.mantine-Select-option,.mantine-MultiSelect-option,.mantine-Autocomplete-option,.group-filter-options>.mantine-Checkbox-root,.finding-choice-list>button,.suggestion-item){margin:-1px 0 0!important;border:1px solid #88b151!important;background:#0d2613!important;position:relative}
+body main.mantine-app :is(.mantine-Select-option,.mantine-MultiSelect-option,.group-filter-options>.mantine-Checkbox-root,.finding-choice-list>button,.suggestion-item):hover{z-index:1;border-color:#c3da75!important;background:#22622e!important}
+body main.mantine-app .mantine-Checkbox-input{appearance:none!important;display:block!important;opacity:1!important;width:20px!important;height:20px!important;border:1px solid #a2b48a!important;background:#0d2613!important}
+body main.mantine-app .mantine-Checkbox-input:checked{background:#88b151!important;border-color:#88b151!important}
+body main.mantine-app .data-count{background:#c3da75!important;color:#020f08!important;border:1px solid #c3da75!important;min-width:28px;height:24px;padding:0 7px!important;font-size:14px!important;font-weight:600}
+body main.mantine-app .data-count *{color:inherit!important}
+body main.mantine-app :is(.category-choice:hover,.category-choice[data-active]) .data-count,body main.mantine-app .data-count:hover{background:#020f08!important;color:#c3da75!important}
+body main.mantine-app .catalog-advanced{border:1px solid #3e6e35;background:#14351c;padding:24px;margin:20px 0 28px}
+.mantine-app .catalog-advanced h2{margin:0 0 20px!important}.mantine-app .catalog-advanced-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px}.mantine-app .catalog-advanced fieldset{min-width:0;margin:0;padding:0;border:0}.mantine-app .catalog-advanced legend{font-weight:600;margin-bottom:14px}.mantine-app .catalog-advanced .mantine-Checkbox-root{margin:10px 0}.mantine-app .catalog-advanced .mantine-InputWrapper-root+.mantine-InputWrapper-root{margin-top:12px}.mantine-app .catalog-export-bar{display:flex;justify-content:flex-end;padding:24px;border:1px solid #3e6e35;background:#14351c;margin-top:32px}.mantine-app .catalog-export-bar button:disabled{opacity:.65;color:#c3da75;background:#0d2613;border:1px solid #88b151}
+@media(max-width:950px){.mantine-app .catalog-advanced-grid{grid-template-columns:1fr;gap:20px}}
+
+/* One navigation language and one sticky baseline for all context panels. */
+body main.mantine-app :is(.main-feed-sidebar,.work-context,.finding-live-preview,.proposal-vote-aside,.context-panel,.profile-summary-aside){position:sticky!important;top:calc(var(--nav-edge) + 60px)!important;align-self:start!important;max-height:calc(100dvh - var(--nav-edge) - 60px);overflow:auto!important;scrollbar-gutter:stable}
+body main.mantine-app :is(.work-context,.feed-controls-frame,.finding-preview-card,.profile-summary-card){background:#020f08!important;border:1px solid color-mix(in srgb,#c3da75 42%,#1c4f28)!important;box-shadow:none!important}
+body main.mantine-app .work-context{padding-top:0!important}
+body main.mantine-app .work-context-body{padding:0!important;gap:0;max-height:none;overflow:visible}
+body main.mantine-app :is(.context-title,.context-section-title){padding:18px 20px!important;margin:0!important;font:600 16px/1.4 'Albert Sans',sans-serif!important;background:#020f08;color:#e8eedb;border:0;border-bottom:1px solid color-mix(in srgb,#c3da75 42%,#1c4f28)}
+body main.mantine-app .work-context-body>a{display:flex;align-items:center;min-height:48px;padding:14px 20px;margin-top:-1px;border:1px solid color-mix(in srgb,#c3da75 42%,#1c4f28);border-left:0;border-right:0;background:#020f08;color:#a2b48a;text-decoration:none;font-size:14px}
+body main.mantine-app .work-context-body>a:is(:hover,:focus-visible,[aria-current=page]){position:relative;z-index:1;color:#e8eedb;background:#14351c;border-color:#c3da75;box-shadow:inset 3px 0 #c3da75}
+body main.mantine-app .group-workspace>.group-page-header{grid-row:1}
+body main.mantine-app .group-tab-content>.work-layout>div:first-child{grid-row:2}
+body main.mantine-app .finding-live-preview{padding-top:0}
+body main.mantine-app .profile-summary-card{border:0!important}
+
+/* App content uses two navigation-control widths at each horizontal edge. */
+body main.mantine-app{width:calc(100% - 4 * var(--nav-control-size))!important;max-width:none!important;padding:32px 0!important;border:0!important;box-sizing:border-box}
+@media(min-width:1051px){body main.mantine-app :is(.main-feed-sidebar,.work-context,.finding-live-preview,.proposal-vote-aside,.context-panel,.profile-summary-aside){width:100%;margin-top:-32px}}
+body main.mantine-app .catalog-advanced{padding:0;background:#020f08;margin:20px 0 28px}
+body main.mantine-app .catalog-advanced>summary{display:flex;align-items:center;justify-content:space-between;list-style:none;cursor:pointer;padding:18px 20px;color:#e8eedb;font-weight:600}
+body main.mantine-app .catalog-advanced>summary::-webkit-details-marker{display:none}
+body main.mantine-app .catalog-advanced>summary:hover{background:#14351c}
+body main.mantine-app .catalog-advanced>summary span{transition:transform .15s ease}
+body main.mantine-app .catalog-advanced[open]>summary{border-bottom:1px solid #3e6e35}
+body main.mantine-app .catalog-advanced[open]>summary span{transform:rotate(180deg)}
+body main.mantine-app .catalog-advanced-grid{padding:24px}
+body main.mantine-app .catalog-advanced:not([open])>.catalog-advanced-grid{display:none}
+
+/* Main: compact, consistent activity records with an explicit reading order. */
+body main.mantine-app .main-event-list{gap:0!important;border:1px solid #3e6e35}
+body main.mantine-app .main-activity-record{display:block;padding:22px 24px;background:transparent;border:0;border-bottom:1px solid #3e6e35}
+body main.mantine-app .main-activity-record:last-child{border-bottom:0}
+body main.mantine-app .main-activity-record:hover{background:#14351c}
+.mantine-app .activity-record-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;font-size:14px;line-height:1.4;color:#a2b48a}
+.mantine-app .activity-record-type{font-weight:600;color:#c3da75}
+.mantine-app .activity-record-heading time{font-variant-numeric:tabular-nums;white-space:nowrap}
+body main.mantine-app .main-activity-record h2{font-size:19px!important;line-height:1.4!important;margin:0!important}
+body main.mantine-app .main-activity-record h2 a{color:#e8eedb!important}
+body main.mantine-app .main-activity-record .work-event-summary{font-size:15px;line-height:1.6;margin:8px 0 0;max-width:72ch;-webkit-line-clamp:2}
+.mantine-app .activity-record-footer{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-top:20px}
+.mantine-app .activity-record-facts{display:flex;flex-wrap:wrap;gap:14px 28px;margin:0;min-width:0}
+.mantine-app .activity-record-facts div{min-width:0}
+.mantine-app .activity-record-facts dt{color:#a2b48a;font-size:13px;line-height:1.4;margin-bottom:4px}
+.mantine-app .activity-record-facts dd{margin:0;color:#e8eedb;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.mantine-app .activity-record-facts a{position:relative;z-index:2;color:#e8eedb;text-decoration:underline;text-decoration-color:#3e6e35;text-underline-offset:3px}
+.mantine-app .activity-record-action{position:relative;z-index:2;flex:none;display:block;padding:10px 14px;border:1px solid #88b151;color:#c3da75;font-size:14px;font-weight:600;text-decoration:none;min-width:135px;text-align:center}
+.mantine-app .activity-record-action:hover{background:#c3da75;color:#020f08;border-color:#c3da75}
+@media(max-width:850px){.mantine-app .activity-record-footer{align-items:flex-start;flex-direction:column;gap:16px}body main.mantine-app .main-activity-record{padding:20px}}
+
+/* Evidence attachment section: clear hierarchy, aligned actions, quieter helper text. */
+body main.mantine-app .finding-materials{padding:0;background:#0d2613;border:1px solid #3e6e35!important}
+.mantine-app .materials-section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-bottom:1px solid #3e6e35;background:#14351c}
+body main.mantine-app .materials-section-heading h2{font-size:16px!important;line-height:1.4!important;margin:0!important}
+.mantine-app .materials-file-count{font-size:14px;color:#a2b48a;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mantine-app .materials-upload-area{display:grid;gap:20px;padding:24px 20px}
+.mantine-app .materials-upload-title{font-size:16px;font-weight:500;margin:0 0 6px;color:#e8eedb}
+.mantine-app .materials-upload-hint{font-size:14px;line-height:1.5;margin:0;color:#a2b48a}
+.mantine-app .materials-actions{display:flex;gap:12px;flex-wrap:wrap}
+body main.mantine-app .materials-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px;margin:0;font:500 14px/1.4 'Albert Sans',sans-serif;cursor:pointer;border:1px solid #88b151}
+body main.mantine-app .materials-actions .finding-upload-primary{background:#c3da75;color:#020f08;border-color:#c3da75}
+body main.mantine-app .materials-actions .finding-upload-link{background:transparent;color:#c3da75}
+body main.mantine-app .materials-actions button:hover{background:#22622e;color:#e8eedb;border-color:#c3da75}
+.mantine-app .materials-local-note{padding:14px 20px;margin:0;border-top:1px solid #1c4f28;font-size:13px;line-height:1.5;color:#a2b48a}
+body main.mantine-app .finding-material-list:not(:empty),body main.mantine-app .finding-link-entry{margin:0 20px;padding:16px 0;border-top:1px solid #3e6e35}
+body main.mantine-app .finding-materials[data-dragging]{background:#14351c;outline:2px solid #c3da75;outline-offset:-2px}
+body main.mantine-app .catalog-export-bar button{width:auto!important;min-width:160px!important;min-height:44px;padding:12px 24px!important;flex-shrink:0;height:auto!important}
+body main.mantine-app .catalog-export-bar .mantine-Button-label{white-space:nowrap;overflow:visible;text-overflow:clip;line-height:1.4}
+
+/* Shared app edge equals the collapsed navigation control's left edge. */
+body main.mantine-app{--app-edge:calc(var(--nav-edge) + var(--nav-control-size));width:calc(100% - 2 * var(--app-edge))!important;margin-left:var(--app-edge)!important;margin-right:var(--app-edge)!important}
+body main.mantine-app :is(.main-feed-sidebar,.work-context,.finding-live-preview,.proposal-vote-aside,.context-panel,.profile-summary-aside){scrollbar-gutter:auto}
+body main.mantine-app :is(.mantine-app-content,.main-timeline,.groups-directory,.search-results-area,.profile-findings-layout,.group-workspace,.finding-create-page,.research-page-canvas){min-width:0;max-width:100%;box-sizing:border-box}
+body main.mantine-app .main-feed-sidebar>.feed-controls-frame{width:100%;box-sizing:border-box}
+body main.mantine-app .profile-summary-card>.mantine-Group-root{padding-right:0;align-items:center;gap:12px;flex-wrap:nowrap}
+body main.mantine-app .profile-summary-card #profile-name{flex:1;min-width:0;font-size:20px;overflow-wrap:anywhere}
+body main.mantine-app .profile-summary-card .profile-settings-button{position:static!important;display:inline-flex;margin:0!important;flex:0 0 36px;width:36px;height:36px;min-width:36px;padding:7px!important;color:#c3da75;border:1px solid #3e6e35;align-items:center;justify-content:center}
+body main.mantine-app .profile-settings-button:hover{background:#14351c;border-color:#c3da75}
+
+/* Shared data workbench: fixed identity column, aligned values and explicit pagination. */
+body main.mantine-app .data-table-shell{min-width:0;width:100%}
+body main.mantine-app .data-table-scroll{width:100%;max-width:100%;overflow:auto;position:relative}
+body main.mantine-app .data-table-scroll table{margin:0!important}
+body main.mantine-app .data-table-scroll :is(th,td):first-child{position:sticky;left:0;z-index:2;background:#0d2613;min-width:170px;max-width:380px}
+body main.mantine-app .data-table-scroll thead th:first-child{z-index:3;background:#1c4f28}
+body main.mantine-app .data-table-scroll tbody tr:hover>:first-child{background:#22622e!important}
+body main.mantine-app .data-table-scroll .numeric-cell{text-align:right;font-variant-numeric:tabular-nums}
+body main.mantine-app .data-table-scroll .numeric-cell .table-sort{justify-content:flex-end}
+body main.mantine-app .date-cell{font-variant-numeric:tabular-nums;white-space:nowrap}
+body main.mantine-app .work-table-scroll,body main.mantine-app .finding-core-list,body main.mantine-app .group-member-table{overflow:visible;min-width:0}
+.mantine-app .table-pagination{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:14px;padding:14px;border:1px solid #3e6e35;border-top:0;background:#14351c;font-size:14px}
+.mantine-app .table-pagination>span:first-child{margin-right:auto}.mantine-app .table-pagination :is(button,select){padding:7px 12px;border:1px solid #88b151;background:#0d2613;color:#e8eedb;font:inherit}.mantine-app .table-pagination button:disabled{opacity:.45;cursor:default}
+.mantine-app .copy-id{display:flex;align-items:baseline;gap:8px;margin-top:5px;max-width:100%;font-size:12px;color:#a2b48a}.mantine-app .copy-id code{overflow-wrap:anywhere;white-space:normal;font:inherit;min-width:0}.mantine-app .copy-id button,.mantine-app .expandable-description button{flex:none;padding:0;border:0;background:transparent;color:#c3da75;text-decoration:underline;font:inherit;cursor:pointer}.mantine-app .copy-id button{font-size:12px}
+.mantine-app .text-two-lines{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mantine-app .expandable-description{min-width:180px;max-width:70ch}.mantine-app .expandable-description button{display:block;margin-top:5px;font-size:13px}
+.mantine-app .catalog-selection-summary{padding:14px 0;border-bottom:1px solid #3e6e35;font-size:14px;color:#a2b48a;overflow-wrap:anywhere}
+.mantine-app .advanced-active-count{margin-left:auto;font-size:14px;color:#c3da75}.mantine-app .catalog-advanced>summary{gap:20px}.mantine-app .filter-help{font-size:13px;line-height:1.5;color:#a2b48a;margin:0 0 12px}.mantine-app .catalog-advanced .filter-help:last-child{margin-top:10px}.mantine-app .filter-list-actions{display:flex;gap:12px;padding:10px;background:#0d2613}.mantine-app .filter-list-actions button{border:0;padding:0;background:transparent;color:#c3da75;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
+body main.mantine-app .catalog-advanced .group-filter-options{max-height:330px;overflow:auto}.mantine-app .catalog-advanced .column-settings{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 24px}.mantine-app .catalog-advanced .column-settings legend{display:block;float:left;flex-basis:100%;width:100%}.mantine-app .advanced-apply-bar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 24px;border-top:1px solid #3e6e35}.mantine-app .advanced-apply-bar p{margin:0;color:#a2b48a;font-size:13px}.mantine-app .advanced-apply-bar [role=alert]{color:#e8eedb;border-left:3px solid #c3da75;padding-left:12px}.mantine-app .advanced-apply-bar button{flex:none;min-width:160px}
+.mantine-app .finding-summary-notes{padding:18px 0}.mantine-app :is(.finding-provenance,.finding-journal-decisions,.finding-scientific-sections,.proposal-summary)>h3,.mantine-app .proposal-summary>h2{margin-bottom:16px!important}.mantine-app .proposal-summary{margin:24px 0 32px}.mantine-app .rules-diff-toolbar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px;background:#14351c;font-size:14px}.mantine-app .rules-diff [data-rule-changed] td:last-child{font-weight:600;color:#c3da75;background:#14351c}
+
+/* Semantic colors: a single green vocabulary for data, interaction and feedback. */
+body main.mantine-app{--ui-canvas:#020f08;--ui-surface:#0d2613;--ui-panel:#14351c;--ui-hover:#1c4f28;--ui-selected:#22622e;--ui-accent:#c3da75;--ui-ink:#e8eedb;--ui-muted:#a2b48a;--ui-line:#3e6e35;--ui-control-line:#88b151;--ui-focus:#c3da75}
+body main.mantine-app table{background:var(--ui-surface);border-color:var(--ui-line)!important}
+body main.mantine-app :is(th,td){border-color:var(--ui-line)!important;color:var(--ui-ink)}
+body main.mantine-app thead th{background:var(--ui-panel)!important;color:var(--ui-accent)!important;border-bottom-color:var(--ui-control-line)!important}
+body main.mantine-app tbody tr{cursor:default!important}
+body main.mantine-app tbody tr>td,body main.mantine-app tbody tr>th{background:var(--ui-surface)!important}
+body main.mantine-app tbody tr:hover>td,body main.mantine-app tbody tr:hover>th{background:var(--ui-hover)!important}
+body main.mantine-app tbody tr[data-selected]>td,body main.mantine-app tbody tr[data-selected]>th{background:var(--ui-selected)!important}
+body main.mantine-app :is(a,button,input,textarea,select,summary):focus-visible{outline:2px solid var(--ui-focus)!important;outline-offset:3px!important}
+body main.mantine-app .table-open-cell{width:44px!important;min-width:44px!important;max-width:44px!important;padding:8px!important;box-sizing:border-box;text-align:center;vertical-align:middle!important}
+body main.mantine-app .table-open-link{display:inline-flex;align-items:center;justify-content:center;width:28px;height:32px;color:var(--ui-accent);border:1px solid transparent}
+body main.mantine-app .table-open-link:hover{color:var(--ui-canvas);background:var(--ui-accent);border-color:var(--ui-accent)}
+body main.mantine-app table[data-open-links] :is(td,th):nth-child(2){position:sticky;left:44px;z-index:2;background:var(--ui-surface);min-width:170px}
+body main.mantine-app table[data-open-links] thead th:nth-child(2){z-index:3;background:var(--ui-panel)!important}
+body main.mantine-app .groups-directory table[data-open-links] th:first-child{width:44px!important;min-width:44px!important}
+body main.mantine-app .groups-directory table[data-open-links] th:nth-child(2){width:18%;min-width:170px}
+body main.mantine-app table[data-open-links] thead .table-open-cell{z-index:4}
+body main.mantine-app .data-count{background:var(--ui-accent)!important;color:var(--ui-canvas)!important;border-color:var(--ui-accent)!important}
+body main.mantine-app :is(.category-choice:hover,.category-choice[data-active]) .data-count,body main.mantine-app .data-count:hover{background:var(--ui-canvas)!important;color:var(--ui-accent)!important}
+body main.mantine-app .copy-id-wrap{display:block;margin-top:6px;max-width:100%}
+body main.mantine-app button.copy-id{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:30px;margin:0;padding:5px 8px;background:var(--ui-accent)!important;color:var(--ui-canvas)!important;border:1px solid var(--ui-accent)!important;font:500 12px/1.4 'Albert Sans',sans-serif;text-align:left;text-decoration:none;cursor:pointer}
+body main.mantine-app button.copy-id code{color:inherit!important;overflow-wrap:anywhere;white-space:normal;min-width:0;font:inherit;user-select:text}
+body main.mantine-app button.copy-id svg{flex:none;color:inherit}
+body main.mantine-app button.copy-id:hover{background:var(--ui-canvas)!important;color:var(--ui-accent)!important}
+body main.mantine-app .copy-id-feedback{display:block;color:var(--ui-muted);font-size:12px;line-height:1.4;margin-top:3px}
+body main.mantine-app .copy-id-feedback:empty{display:none}
+body main.mantine-app .success-feedback{position:fixed;z-index:350;right:var(--app-edge,80px);bottom:24px;display:flex;align-items:flex-start;gap:20px;width:min(430px,calc(100vw - 2 * var(--app-edge,80px)));padding:18px 20px;border:1px solid var(--ui-accent);border-left-width:4px;background:var(--ui-panel);color:var(--ui-ink);box-shadow:0 8px 24px #020f0866}
+.mantine-app .success-feedback strong{font-size:15px;line-height:1.5;font-weight:600}.mantine-app .success-feedback a{display:block;margin-top:8px;color:var(--ui-accent);font-size:14px;text-decoration:underline}.mantine-app .success-feedback>button{margin-left:auto;flex:none;border:0;background:transparent;color:var(--ui-accent);font-size:24px;line-height:1;cursor:pointer}
+body main.mantine-app :is(.mantine-Select-option,.mantine-MultiSelect-option,.mantine-Autocomplete-option,.finding-choice-list>button,.suggestion-item){background:var(--ui-surface)!important;color:var(--ui-ink)!important;border-color:var(--ui-control-line)!important}
+body main.mantine-app :is(.mantine-Select-option,.mantine-MultiSelect-option,.mantine-Autocomplete-option,.finding-choice-list>button,.suggestion-item):hover{background:var(--ui-hover)!important}
+body main.mantine-app :is(.mantine-Select-option,.mantine-MultiSelect-option,.mantine-Autocomplete-option):is([data-combobox-selected],[data-combobox-active]){background:var(--ui-selected)!important;border-color:var(--ui-accent)!important}
+/* Secondary text remains readable in hover; selected rows use the main text color. */
+body main.mantine-app{--ui-hover:#14351c}
+body main.mantine-app tbody tr[data-selected] :is(.mantine-Text-root,.copy-id-feedback){color:var(--ui-ink)!important}
+body main.mantine-app :is(.mantine-Select-option,.mantine-MultiSelect-option,.mantine-Autocomplete-option):is([data-combobox-selected],[data-combobox-active]) .mantine-Text-root{color:var(--ui-ink)!important}
+
+/* The researcher's reading area and side panel share the navigation-control spacing unit. */
+@media(min-width:1051px){
+ body main.mantine-app .main-feed-layout,
+ body main.mantine-app .finding-create-page,
+ body main.mantine-app .profile-findings-layout{column-gap:var(--nav-control-size)!important}
+}
+
+/* One-pixel overlap with the collapsed navigation control; the left edge is unchanged. */
+body main.mantine-app{width:calc(100% - 2 * var(--app-edge) + 1px)!important;margin-right:calc(var(--app-edge) - 1px)!important}
+body main.mantine-app .section-count-heading{width:100%;align-items:center;gap:16px}
+body main.mantine-app .section-count-heading h2{margin:0!important}
+body main.mantine-app .section-count-heading .data-count{flex-shrink:0;margin-left:auto}
