@@ -32,11 +32,13 @@ export function configureAboutSwap(section,from,to,image){
 }
 
 function story(section,attributes='',midpointImage){
+  const processStep=/^(I{1,3}|IV) — (.+)$/.exec(section.heading);
+  const heading=processStep?`<span class="concept-step-marker"><span>${esc(processStep[1])}</span></span><span class="concept-step-title">${esc(processStep[2])}</span>`:esc(section.heading);
   const hints=section.explainers||(section.explainer?[section.explainer]:[]);
   const renderedHints=hints.map(hint=>`<details class="concept-explainer"${hint.open?' open':''}><summary><span>${esc(hint.summary)}</span><i aria-hidden="true">+</i></summary><div class="concept-explainer-body" tabindex="0">${paragraphs(hint.paragraphs)}</div></details>`).join('');
   const explanation=hints.length>1?`<div class="story-explainers">${renderedHints}</div>`:renderedHints;
   const followup=section.afterParagraphs?.length?`<div class="about-story-followup" data-about-followup>${paragraphs(section.afterParagraphs)}</div>`:'';
-  return `<article class="scroll-copy${followup?' has-followup':''}" data-about-story ${section.majorBreak?'data-about-major-break':''} ${section.step?'data-about-step':''} ${attributes}><h2>${esc(section.heading)}</h2>${midpointImage?paragraphs((section.paragraphs||[section.text]).slice(0,Math.ceil((section.paragraphs||[section.text]).length/2)))+mobileVisual(midpointImage)+paragraphs((section.paragraphs||[section.text]).slice(Math.ceil((section.paragraphs||[section.text]).length/2))):paragraphs(section.paragraphs||[section.text])}${explanation}${followup}</article>`;
+  return `<article class="scroll-copy${followup?' has-followup':''}" data-about-story ${section.majorBreak?'data-about-major-break':''} ${section.step||processStep?'data-about-step':''} ${attributes}><h2>${heading}</h2>${midpointImage?paragraphs((section.paragraphs||[section.text]).slice(0,Math.ceil((section.paragraphs||[section.text]).length/2)))+mobileVisual(midpointImage)+paragraphs((section.paragraphs||[section.text]).slice(Math.ceil((section.paragraphs||[section.text]).length/2))):paragraphs(section.paragraphs||[section.text])}${explanation}${followup}</article>`;
 }
 
 /** Shared Community/Future layout; each swap includes its mobile flow image. */

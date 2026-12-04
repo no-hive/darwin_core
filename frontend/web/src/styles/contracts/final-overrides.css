@@ -6,3 +6,12 @@ body footer,body[class] footer.site-footer{background:#000;background-image:none
  body.concept-page .scroll-section:first-child .scroll-content.about-modular-content{gap:clamp(160px,40svh,480px)}
  body:is(.concept-page,.community-page,.future-page) .about-section-divider + .scroll-section .scroll-content{padding-top:0}
 }
+
+/* Process markers remain separate from editable Concept copy. */
+.concept-page [data-about-step]{--step-axis:20px;position:relative;padding-left:64px}
+.concept-page [data-about-step] h2{position:relative}
+.concept-page .concept-step-marker{position:absolute;left:-58px;top:2px;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--accent);transform:rotate(45deg);background:var(--bg)}
+.concept-page .concept-step-marker>span{transform:rotate(-45deg);font:500 14px/1 var(--body);letter-spacing:0}
+.concept-page [data-about-step]::before{content:'';position:absolute;left:var(--step-axis);top:42px;bottom:0;border-left:1px solid var(--line)}
+/* Include nested labels in the shared navigation typography contract. */
+.site-header .brand-menu-item>span{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}
