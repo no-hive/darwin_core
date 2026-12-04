@@ -14,6 +14,7 @@ Connect `no-hive/darwin_core` in the existing `darwin-core` Worker's Settings > 
 
 Repository configuration does not create the Git integration or its build triggers.
 Keep that connection configured in Cloudflare Workers Builds.
+After changing build settings, push a change under `frontend/web` to test the configured trigger.
 Sanity articles are fetched during the build. Changes in Sanity alone require a separate build trigger.
 
 To validate locally after building, run `npx wrangler deploy --dry-run`.
