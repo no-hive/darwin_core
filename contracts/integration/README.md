@@ -1,9 +1,9 @@
 # Contract integration architecture
 
 This Foundry package will exercise Darwin Core Protocol, Darwin Score Module,
-Score Storage as a Service (SSAAS), and the Agora Governor together. The files
-in `test` and `script` are placeholders: they describe intended behavior but
-do not yet execute integration tests or deploy a system.
+Score Storage as a Service (SSAAS), and the Agora Governor together. The
+observation flow tests run against the three actual contracts. Other test files
+and the deployment script are placeholders.
 
 ## Planned layout
 
@@ -22,10 +22,10 @@ are available. A separate network deployment workflow can be designed when
 deployment parameters, permissions, and target networks are defined.
 
 The integration compiler and EVM settings must be checked against every
-component before the contracts are connected. Main Protocol currently uses
+component before deploying. Main Protocol currently uses
 Solidity 0.8.39; the retained Agora Governor uses 0.8.29 and targets Cancun.
 The package's compiler setting is provisional and does not establish
 cross-contract compatibility or choose a production EVM target.
 
-Run `forge build` to check the placeholders. `forge test` cannot validate
-integration behavior until actual tests are implemented.
+Run `forge test` for the implemented observation flow. The other scenarios
+remain to be implemented.

@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.39;
 
+interface IDarwinScoreModule {
+    function recordCreated(bytes8 journalId, address owner) external;
+}
+
 contract DarwinCoreProtocol {
     ///////////////////////////////////////////
     // EVENTS
@@ -49,6 +53,11 @@ contract DarwinCoreProtocol {
     // forgefmt: disable-next-item
     event AdministratorInitialized(
         address indexed administrator
+    );
+    // forgefmt: disable-next-item
+    event JournalScoreModuleUpdated(
+        bytes8 indexed journalId,
+        address indexed scoreModule
     );
 
     ///////////////////////////////////////////
@@ -114,6 +123,9 @@ contract DarwinCoreProtocol {
     // Each journal has its own list of verifiers.
     mapping(bytes8 => mapping(address => bool)) public journalRoles;
 
+    // Each journal uses its own score module.
+    mapping(bytes8 => address) public journalScoreModule;
+
     ///////////////////////////////////////////
     // CONSTRUCTOR
     ///////////////////////////////////////////
@@ -142,6 +154,7 @@ contract DarwinCoreProtocol {
         bool verified
     ) external {
         require(!verified, "New records cannot be verified");
+        address scoreModule = journalScoreModule[journalId];
         uint256 ticker = ++personalTicker[msg.sender];
 
         records[msg.sender][ticker] = Record({
@@ -174,6 +187,10 @@ contract DarwinCoreProtocol {
             method,
             verified
         );
+
+        if (scoreModule != address(0)) {
+            IDarwinScoreModule(scoreModule).recordCreated(journalId, msg.sender);
+        }
     }
 
     // Verify a record if the caller has the journal role.
@@ -207,6 +224,13 @@ contract DarwinCoreProtocol {
         require(msg.sender == administrator || msg.sender == journalExecutor[journalId], "Not authorized");
         journalExecutor[journalId] = newJournalExecutor;
         emit JournalExecutorUpdated(journalId, newJournalExecutor);
+    }
+
+    // Assign the journal score module.
+    function updateJournalScoreModule(bytes8 journalId, address scoreModule) external onlyJournalExecutor(journalId) {
+        require(scoreModule == address(0) || scoreModule.code.length != 0, "Score module is not a contract");
+        journalScoreModule[journalId] = scoreModule;
+        emit JournalScoreModuleUpdated(journalId, scoreModule);
     }
 
     // Cancel verification through the journal executor.

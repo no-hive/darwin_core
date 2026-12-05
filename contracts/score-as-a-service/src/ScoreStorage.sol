@@ -252,6 +252,10 @@ contract ScoreStorage {
         return _score(daoId, participant, clock(), path, 0);
     }
 
+    function getDaoExecutor(bytes8 daoId) external view existingDao(daoId) returns (address) {
+        return daos[daoId].daoExecutor;
+    }
+
     function delegates(bytes8 daoId, address participant)
         external
         view

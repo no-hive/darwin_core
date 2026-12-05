@@ -4,8 +4,21 @@ pragma solidity ^0.8.39;
 import {Test} from "forge-std/Test.sol";
 import {DarwinCoreProtocol} from "../src/DarwinCoreProtocol.sol";
 
+contract MockScoreModule {
+    bool public shouldRevert;
+
+    function setShouldRevert(bool value) external {
+        shouldRevert = value;
+    }
+
+    function recordCreated(bytes8, address) external view {
+        require(!shouldRevert, "Score update failed");
+    }
+}
+
 contract DarwinCoreProtocolTest is Test {
     DarwinCoreProtocol internal protocol;
+    MockScoreModule internal scoreModule;
 
     event RecordUpdated(
         address indexed owner,
@@ -25,6 +38,37 @@ contract DarwinCoreProtocolTest is Test {
 
     function setUp() public {
         protocol = new DarwinCoreProtocol();
+        scoreModule = new MockScoreModule();
+        address journalExecutor = makeAddr("setupExecutor");
+        protocol.updateJournalExecutor(bytes8("bird"), journalExecutor);
+        vm.prank(journalExecutor);
+        protocol.updateJournalScoreModule(bytes8("bird"), address(scoreModule));
+    }
+
+    function test_ScoreModuleFailureRevertsRecordCreation() public {
+        scoreModule.setShouldRevert(true);
+        vm.expectRevert("Score update failed");
+        _update();
+        scoreModule.setShouldRevert(false);
+        _expectRecord(address(this), 1);
+        _update();
+    }
+
+    function test_OnlyJournalExecutorCanSetScoreModule() public {
+        vm.expectRevert("Not the journal executor");
+        protocol.updateJournalScoreModule(bytes8("bird"), address(scoreModule));
+    }
+
+    function test_RecordCanBeCreatedWithoutScoreModule() public {
+        protocol.updateRecord(bytes8("fish"), "Salmo salar", true, 2, "ipfs://record", 123456, 1, 2, 3, 4, false);
+    }
+
+    function test_ExecutorCanDisconnectScoreModule() public {
+        vm.prank(makeAddr("setupExecutor"));
+        protocol.updateJournalScoreModule(bytes8("bird"), address(0));
+        scoreModule.setShouldRevert(true);
+        _update();
+        assertEq(protocol.journalScoreModule(bytes8("bird")), address(0));
     }
 
     function test_AdministratorInitializationEvent() public {

@@ -1,3 +1,10 @@
+## Journal score modules
+
+Journal executors may connect or disconnect a score module for their journal.
+Record creation works without one. When connected, the module is called in the
+record creation transaction; a failed callback reverts the record. The journal
+executor can disconnect or replace a failing module.
+
 ## Foundry
 
 **Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
