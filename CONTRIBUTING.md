@@ -21,6 +21,24 @@ git config --local commit.template .gitmessage
 
 See [local development](frontend/web/README-LOCAL.md) for the site build. Published blog articles are managed in Sanity, not in the repository.
 
+## Continuous integration
+
+The `CI` workflow selects frontend and contract checks from changed paths. It
+also runs integration checks when a contract they depend on changes. Manual
+runs check every component; the weekly scheduled run focuses on contracts.
+
+Contract checks run in stages: formatting and unit/build checks, integration
+tests, and then fuzz tests and invariants. Agora's upstream parameterized tests
+do not consistently use a `testFuzz` prefix, so the first stage runs them once
+and the fuzz stage runs the full Agora suite with more inputs. The scheduled
+run increases fuzz and invariant settings. Agora formatting is not enforced
+because its retained upstream files use a different format.
+
+Configure the stable `CI result` check as required in branch protection. It
+accepts intentionally skipped component jobs and fails if change detection or
+an applicable job fails. Retire any required checks from the old standalone
+frontend workflows when updating branch protection.
+
 ## Licensing
 
 Code is distributed under the [MIT License](LICENSE). Original project images are subject to the separate [image license](IMAGE-LICENSE.md). Third-party dependencies and assets retain their own licenses.

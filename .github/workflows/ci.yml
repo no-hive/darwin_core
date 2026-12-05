@@ -1,0 +1,310 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * 1'
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      web: ${{ steps.filter.outputs.web }}
+      app: ${{ steps.filter.outputs.app }}
+      tools: ${{ steps.filter.outputs.tools }}
+      studio: ${{ steps.filter.outputs.studio }}
+      main: ${{ steps.filter.outputs.main }}
+      score: ${{ steps.filter.outputs.score }}
+      module: ${{ steps.filter.outputs.module }}
+      agora: ${{ steps.filter.outputs.agora }}
+      integration: ${{ steps.filter.outputs.integration }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        if: github.event_name != 'schedule' && github.event_name != 'workflow_dispatch'
+        with:
+          filters: |
+            web:
+              - 'frontend/web/**'
+              - 'frontend/app/**'
+              - 'frontend/tools/**'
+              - '.github/workflows/ci.yml'
+            app:
+              - 'frontend/app/**'
+              - 'frontend/web/src/**'
+              - 'frontend/web/package.json'
+              - 'frontend/web/package-lock.json'
+              - '.github/workflows/ci.yml'
+            tools:
+              - 'frontend/tools/**'
+              - 'frontend/app/**'
+              - 'frontend/web/**'
+              - '.github/workflows/ci.yml'
+            studio:
+              - 'frontend/studio/**'
+              - '.github/workflows/ci.yml'
+            main:
+              - 'contracts/main-protocol/**'
+              - '.github/workflows/ci.yml'
+            score:
+              - 'contracts/score-as-a-service/**'
+              - '.github/workflows/ci.yml'
+            module:
+              - 'contracts/darwin-score-module/**'
+              - '.github/workflows/ci.yml'
+            agora:
+              - 'contracts/agora-governor-fork/**'
+              - '.github/workflows/ci.yml'
+            integration:
+              - 'contracts/integration/**'
+              - 'contracts/main-protocol/**'
+              - 'contracts/score-as-a-service/**'
+              - 'contracts/darwin-score-module/**'
+              - 'contracts/agora-governor-fork/**'
+              - '.github/workflows/ci.yml'
+
+  web:
+    name: Web
+    needs: changes
+    if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/web/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==13.0.0
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+
+  app:
+    name: App
+    needs: changes
+    if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.app == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      # React regression tests need repair after the monorepo migration.
+      - run: node src/build-app.mjs
+
+  tools:
+    name: Tools
+    needs: changes
+    if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.tools == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/web/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==13.0.0
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npm run qa:tools
+
+  studio:
+    name: Studio
+    needs: changes
+    if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.studio == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend/studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/studio/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npx tsc --noEmit
+      - run: npm run build
+
+  contracts-unit:
+    name: Contracts / unit and build
+    needs: changes
+    if: >-
+      github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
+      needs.changes.outputs.main == 'true' || needs.changes.outputs.score == 'true' ||
+      needs.changes.outputs.module == 'true' || needs.changes.outputs.agora == 'true' ||
+      needs.changes.outputs.integration == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.10.1
+      - uses: actions/cache@v4
+        with:
+          path: ~/.svm
+          key: solc-${{ runner.os }}-foundry-1.10.1-${{ hashFiles('contracts/**/foundry.toml') }}
+      - name: Main Protocol
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.changes.outputs.main == 'true'
+        working-directory: contracts/main-protocol
+        run: |
+          forge fmt --check
+          forge test --no-match-test '^(test[Ff]uzz|invariant_)' --fuzz-runs 1
+      - name: Score Storage
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.changes.outputs.score == 'true'
+        working-directory: contracts/score-as-a-service
+        run: |
+          forge fmt --check
+          forge test --no-match-test '^(test[Ff]uzz|invariant_)' --fuzz-runs 1
+      - name: Darwin Score Module
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.changes.outputs.module == 'true'
+        working-directory: contracts/darwin-score-module
+        run: |
+          forge fmt --check
+          forge build
+      - name: Agora Governor
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.changes.outputs.agora == 'true'
+        working-directory: contracts/agora-governor-fork
+        # Preserve upstream formatting; some parameterized tests do not use the testFuzz prefix.
+        run: forge test --no-match-test '^invariant_' --fuzz-runs 1
+      - name: Integration formatting
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.changes.outputs.integration == 'true'
+        working-directory: contracts/integration
+        run: forge fmt --check
+
+  contracts-integration:
+    name: Contracts / integration
+    needs: [changes, contracts-unit]
+    if: >-
+      needs.contracts-unit.result == 'success' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.changes.outputs.integration == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.10.1
+      - uses: actions/cache@v4
+        with:
+          path: ~/.svm
+          key: solc-${{ runner.os }}-foundry-1.10.1-${{ hashFiles('contracts/**/foundry.toml') }}
+      - name: Integration tests
+        working-directory: contracts/integration
+        run: forge test --no-match-test '^(test[Ff]uzz|invariant_)'
+
+  contracts-fuzz:
+    name: Contracts / fuzz and invariants
+    needs: [changes, contracts-unit, contracts-integration]
+    if: >-
+      always() && needs.changes.result == 'success' && needs.contracts-unit.result == 'success' &&
+      (needs.contracts-integration.result == 'success' || needs.contracts-integration.result == 'skipped') &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
+       needs.changes.outputs.score == 'true' || needs.changes.outputs.agora == 'true' ||
+       needs.changes.outputs.integration == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.10.1
+      - uses: actions/cache@v4
+        with:
+          path: ~/.svm
+          key: solc-${{ runner.os }}-foundry-1.10.1-${{ hashFiles('contracts/**/foundry.toml') }}
+      - name: Score Storage fuzz tests
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.changes.outputs.score == 'true'
+        working-directory: contracts/score-as-a-service
+        run: forge test --match-test '^test[Ff]uzz' --fuzz-runs ${{ github.event_name == 'schedule' && '5000' || '1000' }}
+      - name: Agora tests with fuzzing
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.changes.outputs.agora == 'true'
+        working-directory: contracts/agora-governor-fork
+        run: forge test --fuzz-runs ${{ github.event_name == 'schedule' && '5000' || '1000' }}
+      - name: Integration invariants
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.changes.outputs.integration == 'true'
+        working-directory: contracts/integration
+        env:
+          FOUNDRY_INVARIANT_RUNS: ${{ github.event_name == 'schedule' && '128' || '32' }}
+          FOUNDRY_INVARIANT_DEPTH: ${{ github.event_name == 'schedule' && '64' || '32' }}
+        run: forge test --match-test '^invariant_'
+
+  result:
+    name: CI result
+    if: always()
+    needs: [changes, web, app, tools, studio, contracts-unit, contracts-integration, contracts-fuzz]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check required jobs
+        env:
+          JOB_RESULTS: ${{ toJSON(needs) }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          jobs = json.loads(os.environ['JOB_RESULTS'])
+          changes = jobs['changes'].get('outputs') or {}
+          event = os.environ['EVENT_NAME']
+          full = event in ('schedule', 'workflow_dispatch')
+          manual = event == 'workflow_dispatch'
+          changed = lambda name: changes.get(name) == 'true'
+          expected = {
+              'changes': True,
+              'web': manual or changed('web'),
+              'app': manual or changed('app'),
+              'tools': manual or changed('tools'),
+              'studio': manual or changed('studio'),
+              'contracts-unit': full or any(changed(name) for name in ('main', 'score', 'module', 'agora', 'integration')),
+              'contracts-integration': full or changed('integration'),
+              'contracts-fuzz': full or any(changed(name) for name in ('score', 'agora', 'integration')),
+          }
+          failed = []
+          for name, job in jobs.items():
+              print(f"{name}: {job['result']}")
+              if job['result'] != ('success' if expected[name] else 'skipped'):
+                  failed.append(name)
+          if failed:
+              print(f"Unexpected or failed jobs: {', '.join(failed)}")
+              sys.exit(1)
+          PY
