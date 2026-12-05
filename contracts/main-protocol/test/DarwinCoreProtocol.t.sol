@@ -10,7 +10,7 @@ contract DarwinCoreProtocolTest is Test {
     event RecordUpdated(
         address indexed owner,
         uint256 ticker,
-        bytes4 indexed journalId,
+        bytes8 indexed journalId,
         string indexed name,
         bool confidence,
         uint8 recordType,
@@ -35,7 +35,7 @@ contract DarwinCoreProtocolTest is Test {
     }
 
     function test_JournalManagementEvents() public {
-        bytes4 journalId = bytes4("bird");
+        bytes8 journalId = bytes8("bird");
         address journalExecutor = makeAddr("journalExecutor");
         address verifier = makeAddr("verifier");
 
@@ -73,7 +73,7 @@ contract DarwinCoreProtocolTest is Test {
 
     function test_NewRecordCannotBeCreatedVerified() public {
         vm.expectRevert("New records cannot be verified");
-        protocol.updateRecord(bytes4("bird"), "Corvus corax", true, 2, "ipfs://record", 123456, -123, 456, 3, 4, true);
+        protocol.updateRecord(bytes8("bird"), "Corvus corax", true, 2, "ipfs://record", 123456, -123, 456, 3, 4, true);
     }
 
     function test_UnknownRecordCannotBeVerifiedOrCancelled() public {
@@ -85,7 +85,7 @@ contract DarwinCoreProtocolTest is Test {
 
     function test_OnlyJournalExecutorCanUpdateRoles() public {
         vm.expectRevert("Not the journal executor");
-        protocol.updateJournalRoles(bytes4("bird"), address(this), true);
+        protocol.updateJournalRoles(bytes8("bird"), address(this), true);
     }
 
     function test_OnlyVerifierCanVerify() public {
@@ -95,7 +95,7 @@ contract DarwinCoreProtocolTest is Test {
     }
 
     function test_VerificationAndCancellation() public {
-        bytes4 journalId = bytes4("bird");
+        bytes8 journalId = bytes8("bird");
         address journalExecutor = makeAddr("journalExecutor");
         address verifier = makeAddr("verifier");
         address outsider = makeAddr("outsider");
@@ -132,7 +132,7 @@ contract DarwinCoreProtocolTest is Test {
     }
 
     function test_JournalExecutorAssignmentAndTransfer() public {
-        bytes4 journalId = bytes4("bird");
+        bytes8 journalId = bytes8("bird");
         address journalExecutor = makeAddr("journalExecutor");
         address nextJournalExecutor = makeAddr("nextJournalExecutor");
         vm.prank(journalExecutor);
@@ -156,7 +156,7 @@ contract DarwinCoreProtocolTest is Test {
     }
 
     function test_ZeroAddressesAreRejected() public {
-        bytes4 journalId = bytes4("bird");
+        bytes8 journalId = bytes8("bird");
         protocol.updateJournalExecutor(journalId, address(this));
         vm.expectRevert("Invalid address");
         protocol.updateJournalRoles(journalId, address(0), true);
@@ -166,12 +166,24 @@ contract DarwinCoreProtocolTest is Test {
         protocol.cancelVerification(address(0), 1);
     }
 
+    function test_JournalIdsUseAllEightBytes() public {
+        bytes8 firstJournal = 0x0123456789abcdef;
+        bytes8 secondJournal = 0x0123456700000001;
+        address firstExecutor = makeAddr("firstExecutor");
+        address secondExecutor = makeAddr("secondExecutor");
+
+        protocol.updateJournalExecutor(firstJournal, firstExecutor);
+        protocol.updateJournalExecutor(secondJournal, secondExecutor);
+        assertEq(protocol.journalExecutor(firstJournal), firstExecutor);
+        assertEq(protocol.journalExecutor(secondJournal), secondExecutor);
+    }
+
     function test_VerifierRoleIsScopedToJournal() public {
         address journalExecutor = makeAddr("journalExecutor");
         address verifier = makeAddr("verifier");
-        protocol.updateJournalExecutor(bytes4("fish"), journalExecutor);
+        protocol.updateJournalExecutor(bytes8("fish"), journalExecutor);
         vm.prank(journalExecutor);
-        protocol.updateJournalRoles(bytes4("fish"), verifier, true);
+        protocol.updateJournalRoles(bytes8("fish"), verifier, true);
         _update();
         vm.prank(verifier);
         vm.expectRevert("Not a verifier");
@@ -182,14 +194,14 @@ contract DarwinCoreProtocolTest is Test {
     event RecordVerified(
         address indexed owner,
         uint256 indexed ticker,
-        bytes4 indexed journalId,
+        bytes8 indexed journalId,
         address verifier
     );
     // forgefmt: disable-next-item
     event VerificationCancelled(
         address indexed owner,
         uint256 indexed ticker,
-        bytes4 indexed journalId
+        bytes8 indexed journalId
     );
     // forgefmt: disable-next-item
     event AdministratorInitialized(
@@ -197,12 +209,12 @@ contract DarwinCoreProtocolTest is Test {
     );
     // forgefmt: disable-next-item
     event JournalExecutorUpdated(
-        bytes4 indexed journalId,
+        bytes8 indexed journalId,
         address indexed journalExecutor
     );
     // forgefmt: disable-next-item
     event JournalRoleUpdated(
-        bytes4 indexed journalId,
+        bytes8 indexed journalId,
         address indexed verifier,
         bool allowed
     );
@@ -210,11 +222,11 @@ contract DarwinCoreProtocolTest is Test {
     function _expectRecord(address owner, uint256 ticker) internal {
         vm.expectEmit(true, true, true, true, address(protocol));
         emit RecordUpdated(
-            owner, ticker, bytes4("bird"), "Corvus corax", true, 2, "ipfs://record", 123456, -123, 456, 3, 4, false
+            owner, ticker, bytes8("bird"), "Corvus corax", true, 2, "ipfs://record", 123456, -123, 456, 3, 4, false
         );
     }
 
     function _update() internal {
-        protocol.updateRecord(bytes4("bird"), "Corvus corax", true, 2, "ipfs://record", 123456, -123, 456, 3, 4, false);
+        protocol.updateRecord(bytes8("bird"), "Corvus corax", true, 2, "ipfs://record", 123456, -123, 456, 3, 4, false);
     }
 }

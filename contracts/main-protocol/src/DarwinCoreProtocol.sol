@@ -9,7 +9,7 @@ contract DarwinCoreProtocol {
     event RecordUpdated(
         address indexed owner,
         uint256 ticker,
-        bytes4 indexed journalId,
+        bytes8 indexed journalId,
         string indexed name,
         bool confidence,
         uint8 recordType,
@@ -26,24 +26,24 @@ contract DarwinCoreProtocol {
     event RecordVerified(
         address indexed owner,
         uint256 indexed ticker,
-        bytes4 indexed journalId,
+        bytes8 indexed journalId,
         address verifier
     );
     // forgefmt: disable-next-item
     event VerificationCancelled(
         address indexed owner,
         uint256 indexed ticker,
-        bytes4 indexed journalId
+        bytes8 indexed journalId
     );
     // forgefmt: disable-next-item
     event JournalRoleUpdated(
-        bytes4 indexed journalId,
+        bytes8 indexed journalId,
         address indexed verifier,
         bool allowed
     );
     // forgefmt: disable-next-item
     event JournalExecutorUpdated(
-        bytes4 indexed journalId,
+        bytes8 indexed journalId,
         address indexed journalExecutor
     );
     // forgefmt: disable-next-item
@@ -63,7 +63,7 @@ contract DarwinCoreProtocol {
         address owner;
 
         // Journal
-        bytes4 journalId;
+        bytes8 journalId;
 
         // Observation date and time
         uint64 dateAndTime;
@@ -109,10 +109,10 @@ contract DarwinCoreProtocol {
     address public immutable administrator;
 
     // The journal executor is the DAO contract of the specific journal.
-    mapping(bytes4 => address) public journalExecutor;
+    mapping(bytes8 => address) public journalExecutor;
 
     // Each journal has its own list of verifiers.
-    mapping(bytes4 => mapping(address => bool)) public journalRoles;
+    mapping(bytes8 => mapping(address => bool)) public journalRoles;
 
     ///////////////////////////////////////////
     // CONSTRUCTOR
@@ -129,7 +129,7 @@ contract DarwinCoreProtocol {
 
     // the function to create a new Record.
     function updateRecord(
-        bytes4 journalId,
+        bytes8 journalId,
         string calldata name,
         bool confidence,
         uint8 recordType,
@@ -190,7 +190,7 @@ contract DarwinCoreProtocol {
     ///////////////////////////////////////////
 
     // Update the journal roles through its journal executor.
-    function updateJournalRoles(bytes4 journalId, address verifier, bool allowed)
+    function updateJournalRoles(bytes8 journalId, address verifier, bool allowed)
         external
         validAddress(verifier)
         onlyJournalExecutor(journalId)
@@ -200,7 +200,7 @@ contract DarwinCoreProtocol {
     }
 
     // Assign or update the journal executor.
-    function updateJournalExecutor(bytes4 journalId, address newJournalExecutor)
+    function updateJournalExecutor(bytes8 journalId, address newJournalExecutor)
         external
         validAddress(newJournalExecutor)
     {
@@ -236,7 +236,7 @@ contract DarwinCoreProtocol {
         _;
     }
 
-    modifier onlyJournalExecutor(bytes4 journalId) {
+    modifier onlyJournalExecutor(bytes8 journalId) {
         require(msg.sender == journalExecutor[journalId], "Not the journal executor");
         _;
     }
