@@ -10,7 +10,13 @@ optimizer_runs = 200
 via_ir = true
 allow_paths = [".."]
 remappings = [
+    "forge-std/=../main-protocol/lib/forge-std/src/",
     "main-protocol/=../main-protocol/src/",
     "darwin-score-module/=../darwin-score-module/src/",
     "score-as-a-service/=../score-as-a-service/src/"
 ]
+
+[invariant]
+runs = 32
+depth = 32
+fail_on_revert = true

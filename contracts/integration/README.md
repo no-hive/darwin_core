@@ -2,13 +2,13 @@
 
 This Foundry package will exercise Darwin Core Protocol, Darwin Score Module,
 Score Storage as a Service (SSAAS), and the Agora Governor together. The
-observation flow tests run against the three actual contracts. Other test files
-and the deployment script are placeholders.
+tests run against the actual protocol, score module, and Score Storage. The
+deployment script remains a placeholder.
 
 ## Planned layout
 
 - `test/ObservationFlow.t.sol`: observation, verification, and score updates.
-- `test/GovernanceFlow.t.sol`: proposals, snapshots, voting, and timelock execution.
+- `test/GovernanceFlow.t.sol`: historical voting power preparation from observations.
 - `test/DaoRecognition.t.sol`: recognition paths, cycles, weights, and snapshots.
 - `test/DaoFork.t.sol`: forked scores, configuration, and independent branches.
 - `test/Security.t.sol`: access control and cross-contract abuse scenarios.
@@ -27,5 +27,8 @@ Solidity 0.8.39; the retained Agora Governor uses 0.8.29 and targets Cancun.
 The package's compiler setting is provisional and does not establish
 cross-contract compatibility or choose a production EVM target.
 
-Run `forge test` for the implemented observation flow. The other scenarios
-remain to be implemented.
+Run `forge test` for the implemented scenarios, including stateful invariant
+testing. The governance test covers snapshot preparation only: an end-to-end
+proposal, vote, and timelock execution test remains blocked on integrating
+Agora Governor with Score Storage. `test/GasBenchmarks.t.sol` logs a snapshot
+batch measurement for ten participants; it is not a production gas assessment.
