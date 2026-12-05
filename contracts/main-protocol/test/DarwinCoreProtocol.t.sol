@@ -27,6 +27,33 @@ contract DarwinCoreProtocolTest is Test {
         protocol = new DarwinCoreProtocol();
     }
 
+    function test_AdministratorInitializationEvent() public {
+        vm.expectEmit(true, false, false, true);
+        emit AdministratorInitialized(address(this));
+        DarwinCoreProtocol deployed = new DarwinCoreProtocol();
+        assertEq(deployed.administrator(), address(this));
+    }
+
+    function test_JournalManagementEvents() public {
+        bytes4 journalId = bytes4("bird");
+        address journalExecutor = makeAddr("journalExecutor");
+        address verifier = makeAddr("verifier");
+
+        vm.expectEmit(true, true, false, true, address(protocol));
+        emit JournalExecutorUpdated(journalId, journalExecutor);
+        protocol.updateJournalExecutor(journalId, journalExecutor);
+
+        vm.expectEmit(true, true, false, true, address(protocol));
+        emit JournalRoleUpdated(journalId, verifier, true);
+        vm.prank(journalExecutor);
+        protocol.updateJournalRoles(journalId, verifier, true);
+
+        vm.expectEmit(true, true, false, true, address(protocol));
+        emit JournalRoleUpdated(journalId, verifier, false);
+        vm.prank(journalExecutor);
+        protocol.updateJournalRoles(journalId, verifier, false);
+    }
+
     function test_RecordEventAndPersonalTickers() public {
         address alice = makeAddr("alice");
         address bob = makeAddr("bob");
@@ -151,12 +178,40 @@ contract DarwinCoreProtocolTest is Test {
         protocol.verify(address(this), 1);
     }
 
-    event RecordVerified(address indexed owner, uint256 indexed ticker, bytes4 indexed journalId, address verifier);
-    event VerificationCancelled(address indexed owner, uint256 indexed ticker, bytes4 indexed journalId);
+    // forgefmt: disable-next-item
+    event RecordVerified(
+        address indexed owner,
+        uint256 indexed ticker,
+        bytes4 indexed journalId,
+        address verifier
+    );
+    // forgefmt: disable-next-item
+    event VerificationCancelled(
+        address indexed owner,
+        uint256 indexed ticker,
+        bytes4 indexed journalId
+    );
+    // forgefmt: disable-next-item
+    event AdministratorInitialized(
+        address indexed administrator
+    );
+    // forgefmt: disable-next-item
+    event JournalExecutorUpdated(
+        bytes4 indexed journalId,
+        address indexed journalExecutor
+    );
+    // forgefmt: disable-next-item
+    event JournalRoleUpdated(
+        bytes4 indexed journalId,
+        address indexed verifier,
+        bool allowed
+    );
 
     function _expectRecord(address owner, uint256 ticker) internal {
         vm.expectEmit(true, true, true, true, address(protocol));
-        emit RecordUpdated(owner, ticker, bytes4("bird"), "Corvus corax", true, 2, "ipfs://record", 123456, -123, 456, 3, 4, false);
+        emit RecordUpdated(
+            owner, ticker, bytes4("bird"), "Corvus corax", true, 2, "ipfs://record", 123456, -123, 456, 3, 4, false
+        );
     }
 
     function _update() internal {

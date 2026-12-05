@@ -2,10 +2,9 @@
 pragma solidity ^0.8.13;
 
 contract DarwinCoreProtocol {
-
-///////////////////////////////////////////
-// EVENTS
-///////////////////////////////////////////
+    ///////////////////////////////////////////
+    // EVENTS
+    ///////////////////////////////////////////
 
     event RecordUpdated(
         address indexed owner,
@@ -23,18 +22,42 @@ contract DarwinCoreProtocol {
         bool verified
     );
 
-    event RecordVerified(address indexed owner, uint256 indexed ticker, bytes4 indexed journalId, address verifier);
-    event VerificationCancelled(address indexed owner, uint256 indexed ticker, bytes4 indexed journalId);
-    event JournalRoleUpdated(bytes4 indexed journalId, address indexed verifier, bool allowed);
-    event JournalExecutorUpdated(bytes4 indexed journalId, address indexed journalExecutor);
+    // forgefmt: disable-next-item
+    event RecordVerified(
+        address indexed owner,
+        uint256 indexed ticker,
+        bytes4 indexed journalId,
+        address verifier
+    );
+    // forgefmt: disable-next-item
+    event VerificationCancelled(
+        address indexed owner,
+        uint256 indexed ticker,
+        bytes4 indexed journalId
+    );
+    // forgefmt: disable-next-item
+    event JournalRoleUpdated(
+        bytes4 indexed journalId,
+        address indexed verifier,
+        bool allowed
+    );
+    // forgefmt: disable-next-item
+    event JournalExecutorUpdated(
+        bytes4 indexed journalId,
+        address indexed journalExecutor
+    );
+    // forgefmt: disable-next-item
+    event AdministratorInitialized(
+        address indexed administrator
+    );
 
-///////////////////////////////////////////
-// RECORDS STORAGE
-///////////////////////////////////////////
-
+    ///////////////////////////////////////////
+    // RECORDS STORAGE
+    ///////////////////////////////////////////
 
     // The core struct to keep the data organized.
     struct Record {
+
 
         // Owner
         address owner;
@@ -77,10 +100,9 @@ contract DarwinCoreProtocol {
     mapping(address => mapping(uint256 => Record)) records;
     mapping(address => uint256) personalTicker;
 
-
-///////////////////////////////////////////
-// ROLES STORAGE
-///////////////////////////////////////////
+    ///////////////////////////////////////////
+    // ROLES STORAGE
+    ///////////////////////////////////////////
 
     // The administrator is the main Darwin Core Protocol DAO contract.
     // The DAO contract must deploy this contract to become administrator.
@@ -92,23 +114,18 @@ contract DarwinCoreProtocol {
     // Each journal has its own list of verifiers.
     mapping(bytes4 => mapping(address => bool)) public journalRoles;
 
+    ///////////////////////////////////////////
+    // CONSTRUCTOR
+    ///////////////////////////////////////////
+
     constructor() {
         administrator = msg.sender;
+        emit AdministratorInitialized(msg.sender);
     }
 
-///////////////////////////////////////////
-// MODIFIERS
-///////////////////////////////////////////
-
-    modifier validAddress(address account) {
-        require(account != address(0), "Invalid address");
-        _;
-    }
-
-
-///////////////////////////////////////////
-// MAIN FUNCTIONS
-///////////////////////////////////////////
+    ///////////////////////////////////////////
+    // MAIN FUNCTIONS
+    ///////////////////////////////////////////
 
     // the function to create a new Record.
     function updateRecord(
@@ -159,45 +176,68 @@ contract DarwinCoreProtocol {
         );
     }
 
-
     // Verify a record if the caller has the journal role.
-    function verify(address owner, uint256 ticker) external validAddress(owner) {
+    function verify(address owner, uint256 ticker) external validAddress(owner) existingRecord(owner, ticker) {
         Record storage record = records[owner][ticker];
-        require(record.owner != address(0), "Record does not exist");
         require(journalRoles[record.journalId][msg.sender], "Not a verifier");
         require(!record.verified, "Record already verified");
         record.verified = true;
         emit RecordVerified(owner, ticker, record.journalId, msg.sender);
     }
 
-
-///////////////////////////////////////////
-// SERVICE FUNCTIONS
-///////////////////////////////////////////
-
+    ///////////////////////////////////////////
+    // SERVICE FUNCTIONS
+    ///////////////////////////////////////////
 
     // Update the journal roles through its journal executor.
-    function updateJournalRoles(bytes4 journalId, address verifier, bool allowed) external validAddress(verifier) {
-        require(msg.sender == journalExecutor[journalId], "Not the journal executor");
+    function updateJournalRoles(bytes4 journalId, address verifier, bool allowed)
+        external
+        validAddress(verifier)
+        onlyJournalExecutor(journalId)
+    {
         journalRoles[journalId][verifier] = allowed;
         emit JournalRoleUpdated(journalId, verifier, allowed);
     }
 
     // Assign or update the journal executor.
-    function updateJournalExecutor(bytes4 journalId, address newJournalExecutor) external validAddress(newJournalExecutor) {
+    function updateJournalExecutor(bytes4 journalId, address newJournalExecutor)
+        external
+        validAddress(newJournalExecutor)
+    {
         require(msg.sender == administrator || msg.sender == journalExecutor[journalId], "Not authorized");
         journalExecutor[journalId] = newJournalExecutor;
         emit JournalExecutorUpdated(journalId, newJournalExecutor);
     }
 
     // Cancel verification through the journal executor.
-    function cancelVerification(address owner, uint256 ticker) external validAddress(owner) {
+    function cancelVerification(address owner, uint256 ticker)
+        external
+        validAddress(owner)
+        existingRecord(owner, ticker)
+        onlyJournalExecutor(records[owner][ticker].journalId)
+    {
         Record storage record = records[owner][ticker];
-        require(record.owner != address(0), "Record does not exist");
-        require(msg.sender == journalExecutor[record.journalId], "Not the journal executor");
         require(record.verified, "Record is not verified");
         record.verified = false;
         emit VerificationCancelled(owner, ticker, record.journalId);
     }
 
+    ///////////////////////////////////////////
+    // MODIFIERS
+    ///////////////////////////////////////////
+
+    modifier validAddress(address account) {
+        require(account != address(0), "Invalid address");
+        _;
+    }
+
+    modifier existingRecord(address owner, uint256 ticker) {
+        require(records[owner][ticker].owner != address(0), "Record does not exist");
+        _;
+    }
+
+    modifier onlyJournalExecutor(bytes4 journalId) {
+        require(msg.sender == journalExecutor[journalId], "Not the journal executor");
+        _;
+    }
 }
