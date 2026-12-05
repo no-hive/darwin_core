@@ -11,7 +11,6 @@ import {IHooks} from "src/interfaces/IHooks.sol";
 import {Hooks} from "src/libraries/Hooks.sol";
 import {AgoraGovernor} from "src/AgoraGovernor.sol";
 import {AgoraGovernorMock} from "test/mocks/AgoraGovernorMock.sol";
-import {Middleware} from "src/Middleware.sol";
 
 import {MockToken} from "test/mocks/MockToken.sol";
 import {Deployers} from "test/utils/Deployers.sol";
@@ -19,32 +18,13 @@ import {Deployers} from "test/utils/Deployers.sol";
 contract AgoraGovernorTest is Test, Deployers {
     // Variables
     uint256 counter;
-    Middleware middleware;
 
     /*//////////////////////////////////////////////////////////////
                                  SETUP
     //////////////////////////////////////////////////////////////*/
 
     function setUp() public virtual {
-        middleware = Middleware(
-            address(
-                uint160(
-                    Hooks.BEFORE_VOTE_SUCCEEDED_FLAG | Hooks.AFTER_VOTE_SUCCEEDED_FLAG
-                        | Hooks.BEFORE_QUORUM_CALCULATION_FLAG | Hooks.AFTER_QUORUM_CALCULATION_FLAG
-                        | Hooks.BEFORE_VOTE_FLAG | Hooks.AFTER_VOTE_FLAG | Hooks.BEFORE_PROPOSE_FLAG
-                        | Hooks.AFTER_PROPOSE_FLAG | Hooks.BEFORE_CANCEL_FLAG | Hooks.AFTER_CANCEL_FLAG
-                        | Hooks.BEFORE_QUEUE_FLAG | Hooks.AFTER_QUEUE_FLAG | Hooks.BEFORE_EXECUTE_FLAG
-                        | Hooks.AFTER_EXECUTE_FLAG
-                )
-            )
-        );
-
-        deployGovernor(address(middleware));
-        deployCodeTo("src/Middleware.sol:Middleware", abi.encode(address(governor)), address(middleware));
-        vm.startPrank(address(admin));
-        middleware.setProposalType(0, 0, 0, "Default", "Lorem Ipsum", address(0));
-        middleware.setProposalType(1, 0, 0, "Default", "Lorem Ipsum", address(0));
-        vm.stopPrank();
+        deployGovernor(address(0));
     }
 
     function executeCallback() public payable virtual {
@@ -206,7 +186,6 @@ contract Propose is AgoraGovernorTest {
 contract Queue is AgoraGovernorTest {
     function test_queue_validInput_succeeds(address _actor) public {
         vm.assume(_actor != proxyAdmin);
-        vm.assume(_actor != address(middleware));
         _mintAndDelegate(_actor, 1e30);
 
         vm.roll(block.number + 1);
@@ -254,33 +233,6 @@ contract Queue is AgoraGovernorTest {
         assertEq(uint256(governor.state(proposalId)), uint256(IGovernor.ProposalState.Succeeded));
         governor.queue(targets, values, calldatas, keccak256("Test#proposalTypeId=1"));
         assertEq(uint256(governor.state(proposalId)), uint256(IGovernor.ProposalState.Queued));
-    }
-
-    function test_queue_modifiedExecution_updates(address _actor) public {
-        vm.assume(_actor != proxyAdmin);
-        vm.assume(_actor != address(middleware));
-        _mintAndDelegate(_actor, 1e30);
-
-        vm.roll(block.number + 1);
-
-        address[] memory targets = new address[](1);
-        targets[0] = address(this);
-        uint256[] memory values = new uint256[](1);
-        bytes[] memory calldatas = new bytes[](1);
-        calldatas[0] = abi.encodeWithSelector(this.executeCallback.selector);
-
-        vm.startPrank(_actor);
-        uint256 proposalId = governor.propose(targets, values, calldatas, "Test#proposalTypeId=1");
-        bytes memory modExecution = abi.encode(targets, values, calldatas);
-
-        vm.roll(block.number + 2);
-
-        governor.castVote(proposalId, uint8(GovernorCountingSimple.VoteType.For));
-
-        vm.roll(block.number + 14);
-
-        governor.queue(targets, values, calldatas, keccak256("Test#proposalTypeId=1"));
-        assertEq(modExecution, governor.modifiedExecutions(proposalId));
     }
 
     function test_queue_notSucceeded_reverts() public {
@@ -353,7 +305,6 @@ contract Execute is AgoraGovernorTest {
     function test_execute_validInput_succeeds(address _actor, uint256 _elapsedAfterQueuing) public virtual {
         _elapsedAfterQueuing = bound(_elapsedAfterQueuing, timelockDelay, type(uint208).max);
         vm.assume(_actor != proxyAdmin);
-        vm.assume(_actor != address(middleware));
         vm.prank(minter);
         token.mint(address(this), 1e30);
         token.delegate(address(this));
@@ -692,42 +643,6 @@ contract Cancel is AgoraGovernorTest {
         vm.prank(_adminOrTimelock(_actorSeed));
         governor.cancel(targets, values, calldatas, keccak256("Test#proposalTypeId=1"));
         assertEq(uint256(governor.state(proposalId)), uint256(IGovernor.ProposalState.Canceled));
-    }
-
-    function test_cancel_modifiedExecution_deletes(uint256 _elapsedAfterQueuing, uint256 _actorSeed) public {
-        _elapsedAfterQueuing = bound(_elapsedAfterQueuing, timelockDelay, type(uint208).max);
-        vm.prank(minter);
-        token.mint(address(this), 1e30);
-        token.delegate(address(this));
-        vm.deal(address(manager), 100 ether);
-
-        address[] memory targets = new address[](1);
-        targets[0] = address(this);
-        uint256[] memory values = new uint256[](1);
-        bytes[] memory calldatas = new bytes[](1);
-        calldatas[0] = abi.encodeWithSelector(this.executeCallback.selector);
-
-        vm.startPrank(admin);
-        governor.setVotingDelay(0);
-        governor.setVotingPeriod(14);
-
-        vm.stopPrank();
-        vm.prank(manager);
-        uint256 proposalId = governor.propose(targets, values, calldatas, "Test#proposalTypeId=1");
-
-        vm.roll(block.number + 1);
-        governor.castVote(proposalId, 1);
-        vm.roll(block.number + 14);
-
-        vm.prank(manager);
-        governor.queue(targets, values, calldatas, keccak256("Test#proposalTypeId=1"));
-        vm.warp(block.timestamp + _elapsedAfterQueuing);
-
-        vm.prank(_adminOrTimelock(_actorSeed));
-        governor.cancel(targets, values, calldatas, keccak256("Test#proposalTypeId=1"));
-
-        bytes memory modExecution = new bytes(0);
-        assertEq(modExecution, governor.modifiedExecutions(proposalId));
     }
 
     function test_cancel_beforeVoteEnd_succeeds(uint256 _actorSeed) public virtual {

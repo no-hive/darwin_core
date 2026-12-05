@@ -1,66 +1,12 @@
-## Foundry
+# Agora Governor MVP
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+This directory contains the Agora Governor core, its hook interface and
+library, and the OpenZeppelin contracts needed by the governor and its tests.
+The source governor is unchanged; the tests use a zero-address hook and a
+mock voting token. Middleware and optional voting modules are not included.
 
-Foundry consists of:
+The governor uses an `IVotes` voting source and a `TimelockController`.
+Score Storage integration and its voting adapter are not implemented yet.
+See [UPSTREAM.md](UPSTREAM.md) for provenance and dependency revisions.
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
-
-## Documentation
-
-https://book.getfoundry.sh/
-
-## Usage
-
-### Build
-
-```shell
-$ forge build
-```
-
-### Test
-
-```shell
-$ forge test
-```
-
-### Format
-
-```shell
-$ forge fmt
-```
-
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+Run the tests with `forge test` from this directory.
