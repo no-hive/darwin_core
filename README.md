@@ -1,4 +1,6 @@
-# Darwin Core
+<img width="1600" height="400" alt="Darwin_Core_GitHub_Header" src="https://github.com/user-attachments/assets/dd169540-a84b-46b5-92aa-618a56fe789d" />
+
+# Darwin Core Protocol
 
 Darwin Core is a monorepo for the Darwin Core Protocol website, application,
 tools, content studio, and smart-contract modules.
