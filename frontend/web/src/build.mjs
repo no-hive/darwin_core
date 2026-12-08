@@ -44,7 +44,7 @@ function resolveURL(value,relative,lang){
 async function render(html,relative,lang,localized){
  const route=routeOf(relative),{document}=parseHTML(html);
  const currentArticle=localized.find(article=>route===`blog/${article.slug}/`);
- const availableLocales=currentArticle?.availableLocales||locales;
+ const availableLocales=(currentArticle?.availableLocales||locales).filter(locale=>locales.includes(locale));
  document.documentElement.lang=lang;
  document.querySelectorAll('link[rel="icon"],link[rel="shortcut icon"],link[rel="apple-touch-icon"]').forEach(n=>n.remove());
  document.head.insertAdjacentHTML('beforeend',faviconLinks);
@@ -86,7 +86,7 @@ async function render(html,relative,lang,localized){
 }
 await rm(output,{recursive:true,force:true});
 // Source font masters stay in Git; only the WOFF2 assets belong in the deployment.
-await cp(source,output,{recursive:true,filter:file=>! /\.(?:ttf|otf)$/.test(file)&&! /\/blog\/[^/]+\/index\.html$/.test(file)});
+await cp(source,output,{recursive:true,filter:file=>{const relative=path.relative(source,file);const first=relative.split(path.sep)[0];return !(['en','es'].includes(first)&&!locales.includes(first))&&! /\.(?:ttf|otf)$/.test(file)&&! /\/blog\/[^/]+\/index\.html$/.test(file);}});
 for(const name of [tools.runtime,tools.coreName,'processing-worker.js',...Object.keys(tools.scripts)])await cp(path.join(root,'.migration/tools',name),path.join(output,'assets',name));
 if(selectedAppRenderer==='react')await cp(path.join(root,'.migration/app/assets'),path.join(output,'assets/app'),{recursive:true});
 if(selectedArticleRenderer==='astro'){

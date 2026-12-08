@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
+import {SITE} from '../config/site.mjs';
 let cachedSnapshot;
 function snapshot() {
   if (!cachedSnapshot) {
@@ -15,5 +16,5 @@ export const contentTags = () => snapshot().tags;
 export function localizedArticles(locale) {
   if (!['en','es'].includes(locale)) throw Error(`Unsupported article locale: ${locale}`);
   const catalogs = snapshot().catalogs;
-  return catalogs[locale].map(article => ({...article, availableLocales:['en','es'].filter(lang => catalogs[lang].some(candidate => candidate.id === article.id && candidate.slug === article.slug))}));
+  return catalogs[locale].map(article => ({...article, availableLocales:SITE.locales.filter(lang => catalogs[lang].some(candidate => candidate.id === article.id && candidate.slug === article.slug))}));
 }
