@@ -1,41 +1,39 @@
 name: Changelog
 
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - docs/changelog.mdx
-  workflow_dispatch:
+  release:
+    types: [published]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: changelog-${{ github.ref }}
+  group: changelog-${{ github.event.release.tag_name }}
   cancel-in-progress: false
 
 jobs:
   update:
+    if: ${{ !github.event.release.prerelease && !github.event.release.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Generate changelog
-        run: git log --no-merges --date=short --format="%H%x09%cs%x09%s" | node scripts/update-changelog.mjs
-      - name: Commit changelog update
-        run: |
-          if git diff --quiet -- docs/changelog.mdx; then
-            echo "Changelog is already up to date."
-            exit 0
-          fi
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/changelog.mdx
-          git commit -m "docs(docs): update module changelog [skip changelog]"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Add release to changelog
+        run: node scripts/update-changelog.mjs
+      # A fine-grained PAT is required so the
+      # resulting pull request starts CI; GITHUB_TOKEN cannot trigger that CI.
+      - name: Create pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.CHANGELOG_PR_TOKEN }}
+          branch: changelog/release-${{ github.event.release.id }}
+          base: main
+          add-paths: docs/changelog.mdx
+          commit-message: 'docs(docs): record release changelog'
+          title: 'docs: update changelog for ${{ github.event.release.tag_name }}'
+          body: 'Adds the published release to the documentation changelog. Review the release notes and required CI checks before merging.'

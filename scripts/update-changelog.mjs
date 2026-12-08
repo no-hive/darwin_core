@@ -1,114 +1,38 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 
-const outputPath = resolve('docs/changelog.mdx');
-const scopes = ['web', 'app', 'tools', 'studio', 'protocols', 'docs', 'repo'];
-const labels = {
-  web: 'Web',
-  app: 'App',
-  tools: 'Tools',
-  studio: 'Studio',
-  protocols: 'Protocols',
-  docs: 'Docs',
-  repo: 'Repository',
-};
+const modules = new Map([
+  ['web', 'Web'], ['app', 'App'], ['tools', 'Tools'], ['studio', 'Studio'],
+  ['main-protocol', 'Main Protocol'], ['score-as-a-service', 'Score as a Service'],
+  ['darwin-score-module', 'Darwin Score Module'], ['agora-governor-fork', 'Agora Governor Fork'],
+  ['integration', 'Integration'], ['docs', 'Docs'], ['packages', 'Packages'], ['repo', 'Repository'],
+]);
 
-function escapeMdxText(value) {
-  return value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('|', '&#124;')
-    .replaceAll('[', '&#91;')
-    .replaceAll(']', '&#93;')
-    .replaceAll('`', '&#96;')
-    .replaceAll('*', '&#42;')
-    .replaceAll('_', '&#95;');
+const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+const release = event.release;
+if (!release || release.draft || release.prerelease) throw new Error('A published, non-prerelease GitHub Release is required.');
+const match = release.tag_name?.match(/^([a-z-]+)\/v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/);
+if (!match || !modules.has(match[1])) throw new Error('Invalid release tag. Use <module>/vMAJOR.MINOR.PATCH with a supported module.');
+const [, module, major, minor, patch] = match;
+const date = release.published_at?.slice(0, 10);
+if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? '')) throw new Error('Release publication date is missing.');
+const lines = (release.body ?? '').trim().split(/\r?\n/).filter(line => line.trim());
+if (!lines.length || lines.some(line => !/^-\s+\S/.test(line))) {
+  throw new Error('Release notes must contain one or more plain-text bullet points beginning with "- ".');
 }
-
-function repositoryUrl() {
-  const repository = process.env.GITHUB_REPOSITORY;
-  return repository ? `https://github.com/${repository}` : null;
+const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+  .replaceAll('{', '&#123;').replaceAll('}', '&#125;').replaceAll('[', '&#91;').replaceAll(']', '&#93;')
+  .replaceAll('*', '&#42;').replaceAll('_', '&#95;').replaceAll('`', '&#96;').replaceAll('|', '&#124;');
+const version = `v${major}.${minor}.${patch}`;
+const marker = `<!-- release:${module}/${version} -->`;
+const path = 'docs/changelog.mdx';
+let content = readFileSync(path, 'utf8');
+if (content.includes(marker)) {
+  console.log(`Release ${module}/${version} already recorded.`);
+} else {
+  const tab = `<Tab title="${modules.get(module)}">\n`;
+  if (!content.includes(tab)) throw new Error(`Missing tab for ${module}.`);
+  const entry = `${marker}\n## ${version} — ${date}\n\n${lines.map(line => `- ${escape(line.replace(/^-\s+/, ''))}`).join('\n')}\n\n`;
+  content = content.replace(tab, tab + entry).replace(`${tab}${entry}No releases yet.\n`, tab + entry);
+  writeFileSync(path, content);
+  console.log(`Added ${module}/${version}.`);
 }
-
-function normalizeTitle(value) {
-  const title = value.trim();
-  return title ? title[0].toLocaleUpperCase('en-US') + title.slice(1) : title;
-}
-
-function parseCommit(line, baseUrl) {
-  const [sha, date, ...subjectParts] = line.split('\t');
-  const subject = subjectParts.join('\t').trim();
-
-  if (!sha || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !subject) return null;
-  if (subject.includes('[skip changelog]')) return null;
-
-  const conventional = subject.match(/^([a-z]+)\(([^)]+)\)(!)?: (.+)$/);
-  const scope = conventional?.[2];
-  const module = scopes.includes(scope) ? scope : 'repo';
-  const description = conventional?.[4] ?? subject;
-  const breaking = conventional?.[3] ? ' (breaking change)' : '';
-  const href = baseUrl ? `${baseUrl}/commit/${sha}` : null;
-  const title = escapeMdxText(`${normalizeTitle(description)}${breaking}`);
-
-  return {
-    module,
-    date,
-    sha,
-    entry: href ? `- **${date}** — [${title}](${href})` : `- **${date}** — ${title}`,
-  };
-}
-
-function monthHeading(date) {
-  return new Date(`${date}T00:00:00.000Z`).toLocaleDateString('en-US', {
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-}
-
-function renderTab(scope, commits) {
-  const entries = commits.filter((commit) => commit.module === scope);
-  const groups = new Map();
-
-  for (const commit of entries) {
-    const heading = monthHeading(commit.date);
-    if (!groups.has(heading)) groups.set(heading, []);
-    groups.get(heading).push(commit.entry);
-  }
-
-  const content = groups.size
-    ? [...groups].map(([heading, rows]) => `## ${heading}\n\n${rows.join('\n')}`).join('\n\n')
-    : `No recorded commits for ${labels[scope]} yet.`;
-
-  return `<Tab title="${labels[scope]}">\n${content}\n</Tab>`;
-}
-
-const log = readFileSync(0, 'utf8').trimEnd();
-const baseUrl = repositoryUrl();
-const commits = log.split('\n').map((line) => parseCommit(line, baseUrl)).filter(Boolean);
-
-const markdown = [
-  '---',
-  'title: "Changelog"',
-  'description: "Repository changes grouped by module and commit date."',
-  '---',
-  '',
-  'Select a module to browse its commit history. Entries are generated automatically from commit messages on `main`.',
-  '',
-  '<Tabs sync={false}>',
-  ...scopes.map((scope) => renderTab(scope, commits)),
-  '</Tabs>',
-  '',
-].join('\n');
-
-let current = '';
-try {
-  current = readFileSync(outputPath, 'utf8');
-} catch {
-  // The first run can create the page when it does not exist yet.
-}
-
-if (current !== markdown) writeFileSync(outputPath, markdown);
-
-console.log(`Rendered ${commits.length} commit entries into ${outputPath}`);
