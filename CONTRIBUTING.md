@@ -42,3 +42,28 @@ frontend workflows when updating branch protection.
 ## Licensing
 
 Code is distributed under the [MIT License](LICENSE). Original project images are subject to the separate [image license](IMAGE-LICENSE.md). Third-party dependencies and assets retain their own licenses.
+
+## Releases and changelog
+
+Publish a GitHub Release for each module separately. Use a tag in the form
+`<module>/vMAJOR.MINOR.PATCH`, for example `app/v1.2.0`. Supported modules are
+`web`, `app`, `tools`, `studio`, `main-protocol`, `score-as-a-service`,
+`darwin-score-module`, `agora-governor-fork`, `integration`, `docs`, `packages`,
+and `repo`. Versions belong to their respective modules.
+
+Write the release description in English as one or more plain-text bullet points,
+with each point on one line starting with `- `. Describe the changes relevant to
+users; this text appears in the documentation. Drafts and prereleases do not
+update the changelog. On publication, the workflow opens a pull request against
+`main`; review and merge it after the required checks pass. The changelog is not
+updated for ordinary commits. If a release is published with an invalid tag or
+notes, correct the release and republish it to generate a new publication event;
+rerunning the original workflow uses its original event data. Editing a release does not update an existing
+entry automatically. Resolve conflicts between simultaneous changelog pull
+requests before merging.
+
+The repository secret `CHANGELOG_PR_TOKEN` must contain a fine-grained personal
+access token with repository Contents and Pull
+requests read/write permissions. The identity must be allowed to create pull
+requests, and repository Actions settings must allow it. Use an identity whose
+pull requests trigger the required CI; the default `GITHUB_TOKEN` cannot do so.

@@ -37,7 +37,7 @@ export function pageMetadata({locale, route, article, fallbackTitle = '', descri
     publisher: {'@type': 'Organization', name: SITE.name, url: SITE.origin},
     inLanguage: locale,
   });
-  const availableLocales = article?.availableLocales || SITE.locales;
+  const availableLocales = (article?.availableLocales || SITE.locales).filter(lang => SITE.locales.includes(lang));
   const defaultLocale = availableLocales.includes(SITE.defaultLocale) ? SITE.defaultLocale : availableLocales[0];
   const alternates = [...availableLocales.map(lang => ({lang, href: canonicalURL(lang, route)})), {lang: 'x-default', href: canonicalURL(defaultLocale, route)}];
   return {pageTitle, title, description, url, spec, openGraph, twitter, structured, alternates,paint:initialPaint(route,classes)};

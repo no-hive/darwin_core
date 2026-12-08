@@ -32,6 +32,8 @@ jobs:
       integration: ${{ steps.filter.outputs.integration }}
     steps:
       - uses: actions/checkout@v4
+      - name: Test release changelog
+        run: node --test scripts/update-changelog.test.mjs
       - uses: dorny/paths-filter@v3
         id: filter
         if: github.event_name != 'schedule' && github.event_name != 'workflow_dispatch'
