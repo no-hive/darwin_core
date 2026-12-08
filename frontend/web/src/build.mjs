@@ -61,7 +61,7 @@ async function render(html,relative,lang,localized){
  document.body.insertAdjacentHTML('beforeend','<script defer src="/i18n.js"></script>');
  if(document.body.classList.contains('about-scroll-page'))document.body.insertAdjacentHTML('beforeend','<script defer src="/about-scroll.js"></script>');
  localize(document,lang);preparePage(document,lang,route,localized);
- document.querySelector('.site-footer').insertAdjacentHTML('afterbegin',newsletter(lang,'footer'));
+ document.querySelector('.site-footer .footer-app-column').insertAdjacentHTML('afterend',newsletter(lang,'footer'));
  if(currentArticle)document.querySelector('.article-related')?.insertAdjacentHTML('beforebegin',newsletter(lang));
  if(['community/','future/'].includes(route))document.body.insertAdjacentHTML('beforeend',`<dialog class="newsletter-dialog" aria-label="Newsletter"><button class="newsletter-dialog-close" aria-label="Close">×</button>${newsletter(lang,'modal')}</dialog>`);
  document.body.insertAdjacentHTML('beforeend','<script defer src="/newsletter.js"></script>');
@@ -117,7 +117,7 @@ for(const lang of locales){
      const html=await readFile(path.join(root,'.migration/astro',lang,relative),'utf8');
      const {document}=parseHTML(html);
      document.querySelector('.article-related')?.insertAdjacentHTML('beforebegin',newsletter(lang));
-     document.querySelector('.site-footer')?.insertAdjacentHTML('afterbegin',newsletter(lang,'footer'));
+     document.querySelector('.site-footer .footer-app-column')?.insertAdjacentHTML('afterend',newsletter(lang,'footer'));
      await writeFile(target,'<!doctype html>\n'+document.documentElement.outerHTML);
      const model=pageMetadata({locale:lang,route:routeOf(relative),article,classes:['article-page']});
      urls.push(model.url);ogImages.push(model.spec);
