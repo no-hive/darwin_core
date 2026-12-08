@@ -14,6 +14,7 @@ import {prepareReactApp} from './layouts/react-app.mjs';
 import {pageMetadata} from './lib/page-metadata.mjs';
 import {renderArticle} from './layouts/article.mjs';
 import {renderHeader,renderFooter} from './layouts/chrome.mjs';
+import {newsletter} from './layouts/newsletter.mjs';
 import {localize,preparePage} from './layouts/localize.mjs';
 import {SITE} from './config/site.mjs';
 import {renderOgImages} from './lib/og-images.mjs';
@@ -60,6 +61,10 @@ async function render(html,relative,lang,localized){
  document.body.insertAdjacentHTML('beforeend','<script defer src="/i18n.js"></script>');
  if(document.body.classList.contains('about-scroll-page'))document.body.insertAdjacentHTML('beforeend','<script defer src="/about-scroll.js"></script>');
  localize(document,lang);preparePage(document,lang,route,localized);
+ document.querySelector('.site-footer').insertAdjacentHTML('afterbegin',newsletter(lang,'footer'));
+ if(currentArticle)document.querySelector('.article-related')?.insertAdjacentHTML('beforebegin',newsletter(lang));
+ if(['community/','future/'].includes(route))document.body.insertAdjacentHTML('beforeend',`<dialog class="newsletter-dialog" aria-label="Newsletter"><button class="newsletter-dialog-close" aria-label="Close">×</button>${newsletter(lang,'modal')}</dialog>`);
+ document.body.insertAdjacentHTML('beforeend','<script defer src="/newsletter.js"></script>');
  const tool=document.getElementById('tool-app');
  if(tool){tool.dataset.workerSrc='/assets/processing-worker.js?v='+tools.workerHash;document.querySelectorAll('script[src]').forEach(script=>{const src=script.getAttribute('src').split('?')[0],name=src.split('/').at(-1);if(src.endsWith('/vendor/jszip.min.js')){script.remove();return;}if(tools.scripts[name])script.setAttribute('src','/assets/'+name+'?v='+tools.scripts[name]);});}
  if(selectedAppRenderer==='react'&&route.startsWith('app/'))await prepareReactApp(document,lang,route);
@@ -109,7 +114,11 @@ for(const lang of locales){
    if(selectedArticleRenderer==='astro'){
      const target=path.join(output,lang,relative);
      await mkdir(path.dirname(target),{recursive:true});
-     await cp(path.join(root,'.migration/astro',lang,relative),target);
+     const html=await readFile(path.join(root,'.migration/astro',lang,relative),'utf8');
+     const {document}=parseHTML(html);
+     document.querySelector('.article-related')?.insertAdjacentHTML('beforebegin',newsletter(lang));
+     document.querySelector('.site-footer')?.insertAdjacentHTML('afterbegin',newsletter(lang,'footer'));
+     await writeFile(target,'<!doctype html>\n'+document.documentElement.outerHTML);
      const model=pageMetadata({locale:lang,route:routeOf(relative),article,classes:['article-page']});
      urls.push(model.url);ogImages.push(model.spec);
    }else urls.push(await render(renderArticle(article,localized,lang),relative,lang,localized));
