@@ -1,0 +1,7 @@
+# Architecture placeholder; this is not a deployable manifest.
+# Configure exactly one data source for the deployed DarwinCoreProtocol contract.
+# Supply the confirmed network, address, deployment startBlock, ABI and chain ID
+# context. Generate event signatures and bindings from that deployment's ABI.
+# Map RecordUpdated, RecordVerified and VerificationCancelled as appropriate;
+# confirm signatures and behavior against the deployed contract before indexing.
+# Do not include auxiliary contracts, templates, credentials or an invented URL.
