@@ -47,7 +47,8 @@
         "pages": [
           "graph",
           "graphql-api",
-          "typescript-sdk"
+          "typescript-sdk",
+          "sdk-plans"
         ]
       },
       {

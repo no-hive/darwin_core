@@ -1,0 +1,73 @@
+---
+title: "SDK Plans"
+description: "How we plan to take the read-only SDK from a testnet deployment to an npm package with a built-in network configuration."
+---
+
+Our goal is to let developers install the SDK, select a network and read their first observation without cloning the repository or looking up a contract address.
+
+<Note>
+  Today, follow the [TypeScript SDK guide](/typescript-sdk) to build from source and supply your own deployment settings. The npm package name, Sepolia preset and installation examples below are proposals.
+</Note>
+
+## 1. Record the testnet deployment
+
+After deploying DarwinCoreProtocol, we will verify its event signatures against the ABI generated from the deployed source revision. We will use the [deployment template](https://github.com/no-hive/darwin_core/blob/staging/deployments/testnet.example.json) to record the chain ID, Graph network name, contract address, deployment block and versions of the contract, schema and Subgraph.
+
+The deployment block matters because verification events only describe changes. The index needs the original creation event to reconstruct each observation.
+
+## 2. Deploy and synchronize the Subgraph
+
+We will generate the manifest from the testnet configuration, build and test the mappings, then deploy a versioned Subgraph to Subgraph Studio. We will check the deployment identifier, indexed block and indexing errors through the [GraphQL API](/graphql-api).
+
+Before sharing the endpoint, we will confirm that the index has reached the blocks containing our test transactions. Studio is a test service and may have usage limits.
+
+## 3. Verify the SDK against real records
+
+We will use contract tooling to create a finding, verify it and cancel verification. A second author will create a finding with the same personal ticker. These transactions happen outside the read-only SDK.
+
+| Check | Expected result |
+| --- | --- |
+| Identity | Each author has a distinct finding ID. |
+| History | The first finding has three snapshots with verification states of false, true and false. |
+| Provenance | Transaction hashes, log indexes and block details match the receipts and blocks. |
+| Queries | Filters and cursors return the expected findings. A missing ID returns null on a healthy index. |
+| Citation | The citation identifies the selected snapshot even after the current state changes. |
+
+With the deployment variables set, we will run `npm run smoke` from the SDK directory. This exercises all six methods and compares a snapshot with a direct GraphQL response. We will check the full event sequence separately against the test transactions.
+
+## 4. Publish connection details
+
+We will publish the verified deployment configuration, a sample finding ID and a version ID that developers can query. The guide will include a public query URL where available, or instructions for obtaining access and supplying a personal endpoint. Deployment keys and private query credentials will stay out of the repository and package.
+
+## 5. Release the SDK on npm
+
+We will confirm the package name and scope, test the packaged JavaScript and TypeScript declarations in a clean project, then publish a versioned 0.x release. The proposed installation command is shown below.
+
+```bash
+npm install @darwin-core/sdk
+```
+
+We will verify that a fresh installation can read the sample finding using the published settings.
+
+## 6. Add a built-in network configuration
+
+The proposed Sepolia preset will supply the chain ID and contract address. If a public endpoint is available without a secret, the preset will also supply the query URL.
+
+```ts
+import { DarwinCore } from "@darwin-core/sdk"
+
+const client = new DarwinCore({ network: "sepolia" })
+const page = await client.getFindings({ limit: 1 })
+console.log(page.data[0]?.id)
+```
+
+For restricted endpoints, developers will be able to keep the network settings and supply their own URL on the server.
+
+```ts
+const client = new DarwinCore({
+  network: "sepolia",
+  endpoint: process.env.DARWIN_GRAPH_URL!
+})
+```
+
+We will keep the existing explicit configuration for independent deployments. Before releasing the preset, we will verify that both configurations return the same finding and version IDs for the same deployment.
