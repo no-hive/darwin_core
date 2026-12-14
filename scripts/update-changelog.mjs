@@ -4,7 +4,7 @@ const modules = new Map([
   ['web', 'Web'], ['app', 'App'], ['tools', 'Tools'], ['studio', 'Studio'],
   ['main-protocol', 'Main Protocol'], ['score-as-a-service', 'Score as a Service'],
   ['darwin-score-module', 'Darwin Score Module'], ['agora-governor-fork', 'Agora Governor Fork'],
-  ['integration', 'Integration'], ['docs', 'Docs'], ['packages', 'Packages'], ['repo', 'Repository'],
+  ['integration', 'Integration'], ['subgraph', 'Subgraph'], ['sdk', 'SDK'], ['docs', 'Docs'], ['packages', 'Packages'], ['repo', 'Repository'],
 ]);
 
 const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));

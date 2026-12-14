@@ -26,8 +26,12 @@ test('records releases in their module, preserves history and rejects invalid no
     assert.equal(readFileSync(page, 'utf8'), first);
     assert.equal(run('app/v1.1.0', '- Improved search').status, 0);
     assert.equal(run('main-protocol/v1.0.0', '- Added records').status, 0);
+    assert.equal(run('subgraph/v0.1.0', '- Added index').status, 0);
+    assert.equal(run('sdk/v0.1.0', '- Added client').status, 0);
     const result = readFileSync(page, 'utf8');
     assert.ok(result.indexOf('release:app/v1.1.0') < result.indexOf('release:app/v1.0.0'));
+    assert.match(result, /<Tab title="SDK">\n<!-- release:sdk\/v0\.1\.0 -->/);
+    assert.match(result, /<Tab title="Subgraph">\n<!-- release:subgraph\/v0\.1\.0 -->/);
     assert.match(result, /<Tab title="Main Protocol">\n<!-- release:main-protocol\/v1\.0\.0 -->/);
     assert.notEqual(run('app/v2.0.0', '## Notes\n- Invalid').status, 0);
     assert.notEqual(run('unknown/v1.0.0').status, 0);

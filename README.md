@@ -26,6 +26,14 @@ Independent Foundry projects live in [`contracts/`](contracts/).
 - [`agora-governor-fork/`](contracts/agora-governor-fork/) — the Agora Governor core and its dependencies for DAO proposals, voting, and timelock execution.
 - [`integration/`](contracts/integration/) — planned cross-contract test scenarios and local deployment; currently placeholders.
 
+### Read-only data access (planned)
+
+- [`subgraph/`](subgraph/) — planned main-contract indexing and GraphQL API.
+- [`sdk/`](sdk/) — planned read-only TypeScript client for the Subgraph.
+- [`deployments/`](deployments/) — public configuration templates for test deployments.
+
+These directories are architecture scaffolds; there is no deployed API or usable SDK yet.
+
 ### Documentation
 
 - [`docs/`](docs/) — project documentation.

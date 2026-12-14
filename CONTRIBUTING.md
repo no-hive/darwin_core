@@ -8,7 +8,7 @@ Use the format `type(scope): description`, with an imperative description and a 
 
 Supported types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, and `revert`. Use `!` after the scope for breaking changes and explain them in the commit body.
 
-Each commit covers one scope: `web`, `app`, `tools`, `studio`, `score-as-a-service`, `main-protocol`, `agora-governor-fork`, `docs`, or `repo` for repository-wide configuration. Split work touching multiple scopes into separate commits. Review the staged changes to verify the scope: the message hook validates the format, not the meaning of the changes.
+Each commit covers one scope: `web`, `app`, `tools`, `studio`, `score-as-a-service`, `main-protocol`, `agora-governor-fork`, `subgraph`, `sdk`, `docs`, or `repo` for repository-wide configuration. Use `repo` for shared deployment configuration in `deployments/`. Split work touching multiple scopes into separate commits. Review the staged changes to verify the scope: the message hook validates the format, not the meaning of the changes.
 
 Enable the local commit hook and template after cloning:
 
@@ -23,7 +23,7 @@ See [local development](frontend/web/README-LOCAL.md) for the site build. Publis
 
 ## Continuous integration
 
-The `CI` workflow selects frontend and contract checks from changed paths. It
+The `CI` workflow selects frontend, data-access scaffold, and contract checks from changed paths. The data-access check currently validates the public deployment template only; add Subgraph and SDK builds and tests when those modules are implemented. It
 also runs integration checks when a contract they depend on changes. Manual
 runs check every component; the weekly scheduled run focuses on contracts.
 
@@ -48,7 +48,7 @@ Code is distributed under the [MIT License](LICENSE). Original project images ar
 Publish a GitHub Release for each module separately. Use a tag in the form
 `<module>/vMAJOR.MINOR.PATCH`, for example `app/v1.2.0`. Supported modules are
 `web`, `app`, `tools`, `studio`, `main-protocol`, `score-as-a-service`,
-`darwin-score-module`, `agora-governor-fork`, `integration`, `docs`, `packages`,
+`darwin-score-module`, `agora-governor-fork`, `integration`, `subgraph`, `sdk`, `docs`, `packages`,
 and `repo`. Versions belong to their respective modules.
 
 Write the release description in English as one or more plain-text bullet points,

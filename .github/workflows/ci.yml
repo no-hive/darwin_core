@@ -30,6 +30,7 @@ jobs:
       module: ${{ steps.filter.outputs.module }}
       agora: ${{ steps.filter.outputs.agora }}
       integration: ${{ steps.filter.outputs.integration }}
+      data_access: ${{ steps.filter.outputs.data_access }}
     steps:
       - uses: actions/checkout@v4
       - name: Test release changelog
@@ -69,6 +70,12 @@ jobs:
               - '.github/workflows/ci.yml'
             agora:
               - 'contracts/agora-governor-fork/**'
+              - '.github/workflows/ci.yml'
+            data_access:
+              - 'subgraph/**'
+              - 'sdk/**'
+              - 'deployments/**'
+              - 'contracts/main-protocol/**'
               - '.github/workflows/ci.yml'
             integration:
               - 'contracts/integration/**'
@@ -164,6 +171,18 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npx tsc --noEmit
       - run: npm run build
+
+  data-access:
+    name: Data access / scaffold
+    needs: changes
+    if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.data_access == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      # The modules have no build or tests yet. Extend this job when implemented.
+      - name: Validate public deployment template
+        run: python3 -m json.tool deployments/testnet.example.json > /dev/null
 
   contracts-unit:
     name: Contracts / unit and build
@@ -272,7 +291,7 @@ jobs:
   result:
     name: CI result
     if: always()
-    needs: [changes, web, app, tools, studio, contracts-unit, contracts-integration, contracts-fuzz]
+    needs: [changes, web, app, tools, studio, data-access, contracts-unit, contracts-integration, contracts-fuzz]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -297,6 +316,7 @@ jobs:
               'app': manual or changed('app'),
               'tools': manual or changed('tools'),
               'studio': manual or changed('studio'),
+              'data-access': manual or changed('data_access'),
               'contracts-unit': full or any(changed(name) for name in ('main', 'score', 'module', 'agora', 'integration')),
               'contracts-integration': full or changed('integration'),
               'contracts-fuzz': full or any(changed(name) for name in ('score', 'agora', 'integration')),

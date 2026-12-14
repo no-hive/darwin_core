@@ -1,0 +1,10 @@
+{
+  "chainId": "<decimal chain id>",
+  "network": "<graph network name>",
+  "contractAddress": "<main contract address>",
+  "startBlock": "<deployment block>",
+  "contractVersion": "<contract version>",
+  "schemaVersion": "<schema version>",
+  "subgraphVersion": "<subgraph version>",
+  "subgraphEndpoint": "<public URL without secrets>"
+}
