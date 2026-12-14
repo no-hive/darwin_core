@@ -1,9 +1,112 @@
-// Architecture placeholder: implement with generated graph-ts contract types.
-// RecordUpdated currently creates a complete initial record snapshot. Build its
-// canonical ID from chain ID, event.address, owner and ticker; use transaction
-// hash plus log index for the version ID. Preserve block and transaction context.
-// RecordVerified and VerificationCancelled are partial changes: load the prior
-// finding, retain unchanged fields and create a new snapshot in canonical order.
-// Define behavior for missing prior state explicitly; never invent historical data
-// or query another contract. Graph Node rolls changes back during chain reorganizations.
-// Verify these assumptions against the deployed ABI and source before implementation.
+import {
+  Address,
+  BigInt,
+  Bytes,
+  dataSource,
+  ethereum,
+} from "@graphprotocol/graph-ts";
+import {
+  RecordUpdated,
+  RecordVerified,
+  VerificationCancelled,
+} from "../generated/DarwinCoreProtocol/DarwinCoreProtocol";
+import { Finding, FindingVersion } from "../generated/schema";
+
+function findingId(
+  event: ethereum.Event,
+  owner: Address,
+  ticker: BigInt,
+): string {
+  return (
+    "dc:" +
+    dataSource.context().getString("chainId") +
+    ":" +
+    event.address.toHexString() +
+    ":" +
+    owner.toHexString() +
+    ":" +
+    ticker.toString()
+  );
+}
+
+function saveSnapshot(record: Finding, event: ethereum.Event): void {
+  const id =
+    record.id +
+    ":" +
+    event.transaction.hash.toHexString() +
+    ":" +
+    event.logIndex.toString();
+  const snapshot = new FindingVersion(id);
+  snapshot.finding = record.id;
+  snapshot.version = record.version;
+  snapshot.journalId = record.journalId;
+  snapshot.name = record.name;
+  snapshot.confidence = record.confidence;
+  snapshot.recordType = record.recordType;
+  snapshot.ipfsLink = record.ipfsLink;
+  snapshot.observedAt = record.observedAt;
+  snapshot.latitudeE6 = record.latitudeE6;
+  snapshot.longitudeE6 = record.longitudeE6;
+  snapshot.quantity = record.quantity;
+  snapshot.method = record.method;
+  snapshot.verified = record.verified;
+  snapshot.transactionHash = event.transaction.hash;
+  snapshot.logIndex = event.logIndex;
+  snapshot.blockNumber = event.block.number;
+  snapshot.blockHash = event.block.hash;
+  snapshot.timestamp = event.block.timestamp;
+  record.latestVersion = id;
+  record.updatedAt = event.block.timestamp;
+  record.save();
+  snapshot.save();
+}
+
+export function handleRecordUpdated(event: RecordUpdated): void {
+  const p = event.params;
+  const id = findingId(event, p.owner, p.ticker);
+  assert(Finding.load(id) == null, "Duplicate creation");
+  const record = new Finding(id);
+  record.author = p.owner;
+  record.recordId = p.ticker;
+  record.version = 1;
+  record.createdAt = event.block.timestamp;
+  record.journalId = p.journalId;
+  record.name = p.name;
+  record.confidence = p.confidence;
+  record.recordType = p.recordType;
+  record.ipfsLink = p.IPFSLink;
+  record.observedAt = p.dateAndTime;
+  record.latitudeE6 = p.latitudeE6;
+  record.longitudeE6 = p.longitudeE6;
+  record.quantity = p.quantity;
+  record.method = p.method;
+  record.verified = p.verified;
+  saveSnapshot(record, event);
+}
+
+function changeVerification(
+  event: ethereum.Event,
+  owner: Address,
+  ticker: BigInt,
+  journal: Bytes,
+  verified: boolean,
+): void {
+  const record = Finding.load(findingId(event, owner, ticker));
+  if (!record) throw new Error("Missing creation event. Check startBlock.");
+  assert(record.journalId.equals(journal), "Unexpected journal");
+  record.verified = verified;
+  record.version += 1;
+  saveSnapshot(record, event);
+}
+
+export function handleRecordVerified(event: RecordVerified): void {
+  const p = event.params;
+  changeVerification(event, p.owner, p.ticker, p.journalId, true);
+}
+
+export function handleVerificationCancelled(
+  event: VerificationCancelled,
+): void {
+  const p = event.params;
+  changeVerification(event, p.owner, p.ticker, p.journalId, false);
+}
