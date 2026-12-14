@@ -18,3 +18,6 @@ body footer.site-footer>section:nth-child(6){grid-column:2;grid-row:2}
 .newsletter-action label{display:block}
 .newsletter-action input{height:48px;padding:0 52px 0 14px}
 .newsletter-action button,.newsletter-card--footer .newsletter-action button{position:absolute;right:0;top:0;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;background:transparent;color:inherit;font-size:22px;line-height:1}
+
+body footer.site-footer>section:nth-child(7){grid-column:3;grid-row:2}
+@media(max-width:900px){body footer.site-footer>section:nth-child(7){grid-column:1;grid-row:5}}
