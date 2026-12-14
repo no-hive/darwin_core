@@ -1,4 +1,4 @@
-<img width="1600" height="400" alt="Darwin_Core_GitHub_Header" src="https://github.com/user-attachments/assets/dd169540-a84b-46b5-92aa-618a56fe789d" />
+<img width="1600" height="400" alt="Darwin_Core_GitHub_Header" src="https://github.com/user-attachments/assets/f9829944-6a15-40d1-9e8b-89f4d3385b4c" />
 
 # Darwin Core Protocol
 
