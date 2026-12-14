@@ -29,7 +29,7 @@ See [local development](frontend/web/README-LOCAL.md) for the site build. Publis
 
 ## Continuous integration
 
-The `CI` workflow runs on pushes to `staging`, pull requests including `staging` to `main`, and other configured events; it selects frontend, data-access scaffold, and contract checks from changed paths. The data-access check currently validates the public deployment template only; add Subgraph and SDK builds and tests when those modules are implemented. It
+The `CI` workflow runs on pushes to `staging`, pull requests including `staging` to `main`, and other configured events; it selects frontend, data-access, and contract checks from changed paths. The data-access job validates the public deployment template and builds and tests the Subgraph and SDK. It
 also runs integration checks when a contract they depend on changes. Manual
 runs check every component; the weekly scheduled run focuses on contracts.
 

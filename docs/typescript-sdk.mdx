@@ -1,0 +1,78 @@
+---
+title: "TypeScript SDK"
+description: "Build the ESM client, page through observations and cite an immutable snapshot."
+---
+
+## Build from source
+
+Use Node 24. In the [SDK directory](https://github.com/no-hive/darwin_core/tree/staging/sdk), run `npm ci` and `npm test`. This creates ESM output and TypeScript declarations under `dist/`. In your application, install the local build with `npm install /absolute/path/to/sdk`. The name below refers to that local dependency.
+
+## Read and cite an observation
+
+Set the three environment variables using the [deployment settings](/graph). Keep credentials server-side.
+
+```ts
+import { DarwinCore } from "darwin-core-sdk"
+
+const client = new DarwinCore({
+  endpoint: process.env.DARWIN_GRAPH_URL!,
+  chainId: process.env.DARWIN_CHAIN_ID!,
+  contractAddress: process.env.DARWIN_CONTRACT_ADDRESS!,
+  timeoutMs: 10000
+})
+
+const status = await client.getStatus()
+if (status.hasIndexingErrors) throw new Error("Index needs attention")
+
+const filters = { name: "Bombus", limit: 20 }
+const page = await client.getFindings(filters)
+if (page.nextCursor) {
+  const next = await client.getFindings({ ...filters, cursor: page.nextCursor })
+  console.log(next.data.length)
+}
+
+const first = page.data[0]
+if (first) {
+  const current = await client.getFinding(first.id)
+  const history = await client.getVersions(first.id, { limit: 5 })
+  console.log(current?.version, history.data.map(item => item.id))
+  const entry = history.data[0]
+  if (entry) {
+    const snapshot = await client.getVersion(entry.id)
+    if (snapshot) console.log(client.getCitation(snapshot))
+  }
+}
+```
+
+## Method reference
+
+| Method | Result |
+| --- | --- |
+| `getStatus()` | Deployment, indexing error flag and indexed block number, hash and UTC timestamp |
+| `getFindings(filters?)` | Page ordered by ID. Combine name fragment, author, journalId, recordType and verified |
+| `getFinding(id)` | Current Finding with latestVersion provenance, or null |
+| `getVersions(id, options?)` | Page of FindingVersion snapshots in ascending sequence |
+| `getVersion(versionId)` | One snapshot with its parent ID and author, or null |
+| `getCitation(snapshot)` | Local, synchronous object with id and text. No DOI is issued |
+
+Both list methods return `{ data, nextCursor }`. Pass `limit` from 1 to 100 (default 20) and reuse the returned cursor with the same filters or parent. A null cursor ends the list. Pages follow the advancing index.
+
+Use `findingId(context, author, recordId)` and `versionId(id, transactionHash, logIndex)` to build [canonical IDs](/graph). Context contains chainId and contractAddress. Pass context as the optional second argument to `parseFindingId` or `parseVersionId` to reject IDs from another deployment.
+
+## Values and errors
+
+Identifiers, record numbers, block numbers and log indexes use strings. The SDK divides E6 coordinates by one million and checks latitude and longitude ranges. The coordinate reference system is unspecified. Block times become RFC 3339 UTC strings. The SDK preserves `observedAt` as a decimal string because the contract does not enforce a time unit. Method and record type remain numeric. IPFS links are returned without fetching content.
+
+Catch `DarwinCoreError` and inspect its `code`. The client does not retry automatically.
+
+| Code | Meaning |
+| --- | --- |
+| INVALID_INPUT | Invalid configuration, ID, filter or page option |
+| NETWORK_ERROR | Transport failed |
+| TIMEOUT | Deadline exceeded, default 10 seconds |
+| HTTP_ERROR | Unsuccessful HTTP status |
+| GRAPHQL_ERROR | GraphQL reported errors, including partial results |
+| INVALID_RESPONSE | Invalid JSON, missing fields or inconsistent values |
+| INDEXING_ERROR | Indexing failure reported while reading data |
+
+For a populated deployment, run `npm run smoke` in the SDK directory with the environment variables exported. The example compares a snapshot with a direct [GraphQL query](/graphql-api).

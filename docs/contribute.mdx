@@ -20,7 +20,7 @@ git config --local core.hooksPath .githooks
 git config --local commit.template .gitmessage
 ```
 
-The shared CI workflow selects checks based on changed paths. The Subgraph and SDK are architecture scaffolds; their CI check currently validates the public deployment template, not an implementation or deployment. For local website setup, see the [web development guide](https://github.com/no-hive/darwin_core/blob/main/frontend/web/README-LOCAL.md).
+The shared CI workflow selects checks based on changed paths. The data access job checks the deployment template, rebuilds the local manifest, and builds and tests the Subgraph and SDK. For local website setup, see the [web development guide](https://github.com/no-hive/darwin_core/blob/main/frontend/web/README-LOCAL.md).
 
 Code is distributed under the [MIT License](https://github.com/no-hive/darwin_core/blob/main/LICENSE). Original project images use a separate [image license](https://github.com/no-hive/darwin_core/blob/main/IMAGE-LICENSE.md); third-party assets retain their own licenses.
 
@@ -28,4 +28,4 @@ Code is distributed under the [MIT License](https://github.com/no-hive/darwin_co
 
 Sharing the project on social media is welcome. Public article submissions are not open yet. The existing project blog is managed by the project team in Sanity; article content is not stored in this repository.
 
-You can also help by reporting issues or suggesting free tools. Do not include private keys or personal data in public reports. See [Security](/security) for the project's current security status.
+You can also help by reporting issues or suggesting free tools. Do not include private keys or personal data in public reports. See [Project state](/project-state) for the project's current security status.
