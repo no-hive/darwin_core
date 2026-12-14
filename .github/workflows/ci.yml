@@ -173,14 +173,33 @@ jobs:
       - run: npm run build
 
   data-access:
-    name: Data access / scaffold
+    name: Data access / GraphQL and SDK
     needs: changes
     if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.data_access == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      # The modules have no build or tests yet. Extend this job when implemented.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            sdk/package-lock.json
+            subgraph/package-lock.json
+      - name: Build and test Subgraph
+        working-directory: subgraph
+        run: |
+          npm ci
+          npm run configure
+          git diff --exit-code -- subgraph.yaml
+          npm run build
+          npm test
+      - name: Build and test SDK
+        working-directory: sdk
+        run: |
+          npm ci
+          npm test
       - name: Validate public deployment template
         run: python3 -m json.tool deployments/testnet.example.json > /dev/null
 

@@ -1,0 +1,19 @@
+{
+  "name": "darwin-core-sdk",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node tests/client.test.ts",
+    "smoke": "npm run build && node example.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

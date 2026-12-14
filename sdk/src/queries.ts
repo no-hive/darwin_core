@@ -1,5 +1,16 @@
-// Store read-only GraphQL operations for finding, filtered pages, history, a
-// specific version and _meta status. Use variables, never interpolate input.
-// Use stable ID cursors for finding pages, default 20, maximum 100; request one
-// extra item to determine the next cursor. Pagination is not block-pinned in MVP.
-// Confirm every operation and filter against the deployed generated schema.
+const meta =
+  "_meta { deployment hasIndexingErrors block { number hash timestamp } }";
+const observation =
+  "id version journalId name confidence recordType ipfsLink observedAt latitudeE6 longitudeE6 quantity method verified";
+const provenance = "transactionHash logIndex blockNumber blockHash timestamp";
+const current = `${observation} author recordId createdAt updatedAt latestVersion { id ${provenance} }`;
+const snapshot = `${observation} finding { id author } ${provenance}`;
+export const status = `query Status { ${meta} }`;
+export const finding = `query Finding($id: ID!) { ${meta} finding(id:$id) { ${current} } }`;
+export const version = `query Version($id: ID!) { ${meta} findingVersion(id:$id) { ${snapshot} } }`;
+export const findings = `query Findings($where: Finding_filter!, $first: Int!) {
+ ${meta} findings(where:$where, first:$first, orderBy:id, orderDirection:asc) { ${current} }
+}`;
+export const history = `query History($where: FindingVersion_filter!, $first: Int!) {
+ ${meta} findingVersions(where:$where, first:$first, orderBy:version, orderDirection:asc) { ${snapshot} }
+}`;
