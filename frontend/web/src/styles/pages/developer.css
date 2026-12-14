@@ -1,4 +1,4 @@
-.developer-page{background:#080d09;color:#eff2e8}
+.developer-page{--bg:#080d09;background:var(--bg);color:#eff2e8}
 .developer-main{width:min(1280px,90%);margin:0 auto;padding:100px 0 20px;min-height:45vh}
 .developer-intro{max-width:760px;margin-bottom:70px}
 .developer-kicker,.developer-number,.developer-code-label,.developer-tag,.developer-docs-note,.developer-notice{font:500 11px/1.5 var(--body);letter-spacing:.1em;text-transform:uppercase}
@@ -27,3 +27,11 @@
 .developer-docs-button span{font-size:24px}
 .developer-docs-note{margin:12px 0 0!important;color:#a9b3a8!important;font-size:10px!important}
 @media(max-width:800px){.developer-main{padding-top:65px}.developer-intro{margin-bottom:45px}.developer-grid{grid-template-columns:1fr}.developer-card{padding:24px}.developer-card-heading{margin-bottom:40px}}
+
+.developer-section+.developer-section{margin-top:100px}
+.developer-section-heading{margin-bottom:32px}
+.developer-section-heading .developer-kicker{margin-bottom:16px}
+.developer-section-heading h2{font:400 clamp(38px,4.5vw,60px)/1.05 var(--headline);letter-spacing:-.035em;margin:0 0 16px}
+.developer-section-heading h2 span{color:#c7ff00}
+.developer-section-heading>p:last-child:not(.developer-kicker){color:#a9b3a8;font:400 16px/1.65 var(--body);margin:0}
+@media(max-width:800px){.developer-section+.developer-section{margin-top:72px}}

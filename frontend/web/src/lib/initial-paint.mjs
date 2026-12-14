@@ -5,6 +5,7 @@ export function initialPaint(route='',classes=[]){
  const has=name=>classes.includes(name);
  let background='#08150d',foreground='#e3e6d5',scheme='dark';
  if(route.startsWith('app/')||has('app-page')){background='#020f08';foreground='#efffe8';}
+ else if(route==='developers/'||has('developer-page')){background='#080d09';foreground='#eff2e8';}
  else if(route==='brand-assets/'||has('brand-assets-page')){background='#101114';foreground='#f2f4ed';scheme='dark';}
  else if(route==='tools/'||has('tools-page')){background='#fefbf0';foreground='#1d282d';scheme='light';}
  else if(route.startsWith('tools/')||has('tool-detail-page')){background='#f2f0e9';foreground='#292827';scheme='light';}

@@ -14,8 +14,8 @@ export const SITE = Object.freeze({
 
 /** @type {Record<string, Record<string, string>>} */
 export const PAGE_TITLES = {
-  en: {'brand-assets/':'Brand Kit','concept/':'Concept','community/':'Community','future/':'Future','tools/':'Tools','app/':'Main','app/records/':'Findings','app/records/new/':'Add a finding','app/records/view/':'Finding','app/search/':'Search','blog/':'Blog','support/':'Donate','app/groups/':'Groups','app/profile/':'Profile'},
-  es: {'brand-assets/':'Kit de marca','concept/':'Concepto','community/':'Comunidad','future/':'Futuro','tools/':'Herramientas','app/':'Inicio','app/records/':'Hallazgos','app/records/new/':'Añadir un hallazgo','app/records/view/':'Hallazgo','app/search/':'Buscar','blog/':'Blog','support/':'Donar','app/groups/':'Grupos','app/profile/':'Perfil'}
+  en: {'developers/':'Developers','brand-assets/':'Brand Kit','concept/':'Concept','community/':'Community','future/':'Future','tools/':'Tools','app/':'Main','app/records/':'Findings','app/records/new/':'Add a finding','app/records/view/':'Finding','app/search/':'Search','blog/':'Blog','support/':'Donate','app/groups/':'Groups','app/profile/':'Profile'},
+  es: {'developers/':'Desarrolladores','brand-assets/':'Kit de marca','concept/':'Concepto','community/':'Comunidad','future/':'Futuro','tools/':'Herramientas','app/':'Inicio','app/records/':'Hallazgos','app/records/new/':'Añadir un hallazgo','app/records/view/':'Hallazgo','app/search/':'Buscar','blog/':'Blog','support/':'Donar','app/groups/':'Grupos','app/profile/':'Perfil'}
 };
 
 export const PAGE_DESCRIPTIONS = {
