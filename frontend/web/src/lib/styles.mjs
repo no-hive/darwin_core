@@ -9,7 +9,7 @@ export const STYLE_LAYERS = [
   ['base', ['base.css']],
   ['layout', ['layout.css']],
   ['components', ['components.css']],
-  ['pages', ['pages.css', 'prototype.css', 'darwinscan.css', 'profile-directory.css', 'pages/brand-assets.css', 'pages/donate.css']],
+  ['pages', ['pages.css', 'prototype.css', 'darwinscan.css', 'profile-directory.css', 'pages/brand-assets.css', 'pages/donate.css', 'pages/developer.css']],
   ['utilities', [
     'contracts/visual.css', 'components/navigation-final.css',
     'components/footer-status.css', 'pages/about-layout.css',
@@ -17,7 +17,7 @@ export const STYLE_LAYERS = [
     'contracts/responsive.css', 'pages/community-touch.css',
     'components/navigation-responsive.css', 'contracts/cards-footer.css',
     'pages/about-media.css', 'blog-preview.css', 'concept-mobile.css',
-    'contracts/final-overrides.css'
+    'contracts/final-overrides.css', 'components/newsletter.css'
   ]]
 ];
 

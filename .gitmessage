@@ -3,5 +3,5 @@
 # Explain what changed and why when additional context is useful.
 #
 # Types: feat fix docs style refactor perf test build ci chore revert
-# Scopes: web app tools studio protocols docs repo
+# Scopes: web app tools studio score-as-a-service main-protocol agora-governor-fork subgraph sdk docs repo
 # Each commit covers one scope; see CONTRIBUTING.md.

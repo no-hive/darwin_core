@@ -24,7 +24,7 @@ contract DarwinCoreProtocolTest is Test {
         address indexed owner,
         uint256 ticker,
         bytes8 indexed journalId,
-        string indexed name,
+        string name,
         bool confidence,
         uint8 recordType,
         string IPFSLink,
@@ -264,7 +264,7 @@ contract DarwinCoreProtocolTest is Test {
     );
 
     function _expectRecord(address owner, uint256 ticker) internal {
-        vm.expectEmit(true, true, true, true, address(protocol));
+        vm.expectEmit(true, true, false, true, address(protocol));
         emit RecordUpdated(
             owner, ticker, bytes8("bird"), "Corvus corax", true, 2, "ipfs://record", 123456, -123, 456, 3, 4, false
         );

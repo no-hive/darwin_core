@@ -14,7 +14,7 @@ contract DarwinCoreProtocol {
         address indexed owner,
         uint256 ticker,
         bytes8 indexed journalId,
-        string indexed name,
+        string name,
         bool confidence,
         uint8 recordType,
         string IPFSLink,

@@ -2,7 +2,8 @@
 export const SITE = Object.freeze({
   name: 'Darwin Core Protocol',
   origin: 'https://forest-light-study.ustyakin2004.chatgpt.site',
-  locales: ['en', 'es'],
+  // Add 'es' here to publish Spanish pages again. Source translations remain intact.
+  locales: ['en'],
   defaultLocale: 'en',
   // This static deployment has no collection API. Enable only with a real endpoint.
   metricsEndpoint: null,

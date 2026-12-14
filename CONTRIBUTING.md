@@ -8,7 +8,7 @@ Use the format `type(scope): description`, with an imperative description and a 
 
 Supported types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, and `revert`. Use `!` after the scope for breaking changes and explain them in the commit body.
 
-Each commit covers one scope: `web`, `app`, `tools`, `studio`, `score-as-a-service`, `main-protocol`, `agora-governor-fork`, `docs`, or `repo` for repository-wide configuration. Split work touching multiple scopes into separate commits. Review the staged changes to verify the scope: the message hook validates the format, not the meaning of the changes.
+Each commit covers one scope: `web`, `app`, `tools`, `studio`, `score-as-a-service`, `main-protocol`, `agora-governor-fork`, `subgraph`, `sdk`, `docs`, or `repo` for repository-wide configuration. Use `repo` for shared deployment configuration in `deployments/`. Split work touching multiple scopes into separate commits. Review the staged changes to verify the scope: the message hook validates the format, not the meaning of the changes.
 
 Enable the local commit hook and template after cloning:
 
@@ -23,7 +23,7 @@ See [local development](frontend/web/README-LOCAL.md) for the site build. Publis
 
 ## Continuous integration
 
-The `CI` workflow selects frontend and contract checks from changed paths. It
+The `CI` workflow selects frontend, data-access scaffold, and contract checks from changed paths. The data-access check currently validates the public deployment template only; add Subgraph and SDK builds and tests when those modules are implemented. It
 also runs integration checks when a contract they depend on changes. Manual
 runs check every component; the weekly scheduled run focuses on contracts.
 
@@ -42,3 +42,28 @@ frontend workflows when updating branch protection.
 ## Licensing
 
 Code is distributed under the [MIT License](LICENSE). Original project images are subject to the separate [image license](IMAGE-LICENSE.md). Third-party dependencies and assets retain their own licenses.
+
+## Releases and changelog
+
+Publish a GitHub Release for each module separately. Use a tag in the form
+`<module>/vMAJOR.MINOR.PATCH`, for example `app/v1.2.0`. Supported modules are
+`web`, `app`, `tools`, `studio`, `main-protocol`, `score-as-a-service`,
+`darwin-score-module`, `agora-governor-fork`, `integration`, `subgraph`, `sdk`, `docs`, `packages`,
+and `repo`. Versions belong to their respective modules.
+
+Write the release description in English as one or more plain-text bullet points,
+with each point on one line starting with `- `. Describe the changes relevant to
+users; this text appears in the documentation. Drafts and prereleases do not
+update the changelog. On publication, the workflow opens a pull request against
+`main`; review and merge it after the required checks pass. The changelog is not
+updated for ordinary commits. If a release is published with an invalid tag or
+notes, correct the release and republish it to generate a new publication event;
+rerunning the original workflow uses its original event data. Editing a release does not update an existing
+entry automatically. Resolve conflicts between simultaneous changelog pull
+requests before merging.
+
+The repository secret `CHANGELOG_PR_TOKEN` must contain a fine-grained personal
+access token with repository Contents and Pull
+requests read/write permissions. The identity must be allowed to create pull
+requests, and repository Actions settings must allow it. Use an identity whose
+pull requests trigger the required CI; the default `GITHUB_TOKEN` cannot do so.

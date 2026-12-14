@@ -115,3 +115,5 @@ body footer,body .site-footer{background:#000000;background-image:none}
 .site-header .brand-dropdown::after{font-size:var(--nav-label-size);width:var(--brand-menu-width)}
 @media(max-width:600px){.site-header{--nav-label-size:9px;--nav-label-spacing:0}}
 @media(max-width:700px), (max-width:1000px) and (pointer:coarse){body.concept-page .site-header{--nav-label-size:11px;--nav-label-spacing:.04em}}
+
+.site-header .brand-menu-socials{flex-direction:column;align-items:flex-start}

@@ -1,3 +1,10 @@
 ---
-title: "Graph"
+title: "Graph and SDK"
+description: "Planned read-only access to Darwin Core Protocol records"
 ---
+
+The planned data-access layer will index events from the main Darwin Core Protocol contract using a Subgraph. The Subgraph provides a read-only GraphQL API for external applications and a TypeScript SDK will query it directly. Applications can also use GraphQL without the SDK or a Darwin Core-operated server.
+
+This is an architecture scaffold: there is no deployed Subgraph endpoint or usable SDK yet. The blockchain remains the source of truth; the index is derived and test infrastructure may be reset. Only the main protocol contract is in scope. DAO and auxiliary contracts, writes, wallet connections, signing and transaction submission are outside the MVP.
+
+The source plans are in the repository: [Subgraph](https://github.com/no-hive/darwin_core/tree/main/subgraph), [SDK](https://github.com/no-hive/darwin_core/tree/main/sdk), and [deployment configuration](https://github.com/no-hive/darwin_core/tree/main/deployments). Package names, endpoints and deployments are not finalized.
