@@ -1,5 +1,12 @@
 {
-  "through": "c535428a4e83917ef19075f871eb92c3e8fb4731",
-  "versions": {"repo": "0.0.0"},
-  "releases": []
+  "through": "88a21dfb7117c02f530d7207347738d785f42056",
+  "versions": {
+    "repo": "0.0.1"
+  },
+  "releases": [
+    {
+      "tag_name": "repo/v0.0.1",
+      "body": "- repo — exercise release preparation on an isolated branch"
+    }
+  ]
 }

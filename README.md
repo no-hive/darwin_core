@@ -4,7 +4,7 @@
 
 [![First commit](https://img.shields.io/badge/first%20commit-Nov%202026-blue?style=flat)](https://github.com/no-hive/darwin_core/commit/0b32f50190f62d41ff52ce793ec9e4fae9daf7cd)
 [![Last commit](https://img.shields.io/github/last-commit/no-hive/darwin_core/main?style=flat&color=blue)](https://github.com/no-hive/darwin_core/commits/main/)
-[![Latest version](https://img.shields.io/badge/latest%20version-00.00.00-lightgrey?style=flat)](https://github.com/no-hive/darwin_core/releases)
+[![Latest version](https://img.shields.io/badge/latest%20version-00.00.01-blue?style=flat)](https://github.com/no-hive/darwin_core/releases)
 
 [![Build](https://img.shields.io/github/actions/workflow/status/no-hive/darwin_core/ci.yml?branch=main&label=build&style=flat)](https://github.com/no-hive/darwin_core/actions/workflows/ci.yml?query=branch%3Amain)
 [![contracts - tests - coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fno-hive%2Fdarwin_core%2Fgh-pages%2Fcoverage%2Fcontracts.json&label=contracts%20-%20tests%20-%20coverage&style=flat)](https://github.com/no-hive/darwin_core/actions/workflows/coverage.yml?query=branch%3Amain)
