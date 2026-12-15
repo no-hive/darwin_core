@@ -11,8 +11,18 @@ npm run build
 npm test
 ```
 
-The checked-in manifest reproduces a local Anvil deployment (chain 31337, first contract created by the default first account at block 1). It does not start a node. Tests require a Matchstick 0.6.0 supported platform. On other systems run the compatible Matchstick binary after codegen.
+Check the indexed events against the current contract with Foundry 1.10.1:
+
+```sh
+(cd ../contracts/main-protocol && forge inspect DarwinCoreProtocol abi --json) | node check-abi.mjs
+```
+
+For an older deployment use the ABI from its actual source revision, not automatically the latest ABI.
+
+The checked-in Anvil manifest is a build fixture only. Deploy Score Storage before the [registry](../contracts/main-protocol/README.md) and configure the actual registry address and deployment block from the receipt. It does not start a node. Tests require a Matchstick 0.6.0 supported platform. On other systems run the compatible Matchstick binary after codegen.
 
 For another deployment, verify the ABI against its source revision (see abis/README.md), copy the public template in deployments/ and fill in the actual values. Run `npm run configure -- ../deployments/<file>.json`, rebuild and test. Use the matching Graph network name and deployment block. Authenticate locally through Studio and run `npx graph deploy <slug>`. Keep keys out of the repository. Wait for sync and compare the three event snapshots to receipts before sharing an endpoint. Reindex from deployment after incompatible changes.
 
 RecordUpdated creates version 1. RecordVerified and VerificationCancelled preserve all observation fields and append snapshots. A missing creation or journal mismatch stops indexing. Graph Node handles reorgs. See [the query guide](../docs/graphql-api.mdx) for queries and limitations.
+
+Use `journalEnabled` on both findings and versions to distinguish standalone records (false, zero ID) from DAO submissions (true). The ID alone cannot distinguish the modes. Submission does not imply verification. Coordinates use WGS 84 (EPSG:4326). `observedAt` is a decimal string of Unix seconds UTC, from zero through the creation block timestamp inclusive. Older deployments need their own ABI and time conventions. Latitude and longitude are E6 integers. The creation signature changed. Rebuild the index from the matching registry deployment block before switching SDK clients.

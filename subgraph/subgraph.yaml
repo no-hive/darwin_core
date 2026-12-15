@@ -22,7 +22,7 @@ dataSources:
         - name: DarwinCoreProtocol
           file: ./abis/DarwinCoreProtocol.json
       eventHandlers:
-        - event: RecordUpdated(indexed address,uint256,indexed bytes8,string,bool,uint8,string,uint64,int32,int32,uint16,uint8,bool)
+        - event: RecordUpdated(indexed address,uint256,indexed bytes8,bool,string,bool,uint8,string,uint64,int32,int32,uint16,uint8,bool)
           handler: handleRecordUpdated
         - event: RecordVerified(indexed address,indexed uint256,indexed bytes8,address)
           handler: handleRecordVerified

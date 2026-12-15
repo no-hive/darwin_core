@@ -61,9 +61,16 @@ function eventAt(index: i32, author: string = owner): ethereum.Event {
   return e;
 }
 
-function create(author: string = owner): void {
+function create(author: string = owner, enabled: boolean = true): void {
   const e = changetype<RecordUpdated>(eventAt(0, author));
+  if (!enabled) {
+    e.parameters[2] = new ethereum.EventParam(
+      "journalId",
+      ethereum.Value.fromFixedBytes(Bytes.fromHexString("0x0000000000000000")),
+    );
+  }
   e.parameters = e.parameters.concat([
+    new ethereum.EventParam("journalEnabled", ethereum.Value.fromBoolean(enabled)),
     new ethereum.EventParam("name", ethereum.Value.fromString("Bombus")),
     new ethereum.EventParam("confidence", ethereum.Value.fromBoolean(true)),
     new ethereum.EventParam("recordType", ethereum.Value.fromI32(2)),
@@ -110,6 +117,7 @@ test("preserves history across verification and cancellation", () => {
       "verified",
       i == 1 ? "true" : "false",
     );
+    assert.fieldEquals("FindingVersion", key, "journalEnabled", "true");
     assert.fieldEquals("FindingVersion", key, "name", "Bombus");
     assert.fieldEquals("FindingVersion", key, "latitudeE6", "-1234567");
     assert.fieldEquals(
@@ -119,6 +127,15 @@ test("preserves history across verification and cancellation", () => {
       (4 + i).toString(),
     );
   }
+});
+
+test("stores standalone mode on both entities", () => {
+  create(owner, false);
+  const id = "dc:31337:" + contract + ":" + owner + ":1";
+  const key = id + ":" + eventAt(0).transaction.hash.toHexString() + ":0";
+  assert.fieldEquals("Finding", id, "journalEnabled", "false");
+  assert.fieldEquals("FindingVersion", key, "journalEnabled", "false");
+  assert.fieldEquals("Finding", id, "journalId", "0x0000000000000000");
 });
 
 test("separates owners and deployments", () => {

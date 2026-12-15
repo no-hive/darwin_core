@@ -40,6 +40,7 @@ function saveSnapshot(record: Finding, event: ethereum.Event): void {
   snapshot.finding = record.id;
   snapshot.version = record.version;
   snapshot.journalId = record.journalId;
+  snapshot.journalEnabled = record.journalEnabled;
   snapshot.name = record.name;
   snapshot.confidence = record.confidence;
   snapshot.recordType = record.recordType;
@@ -71,6 +72,7 @@ export function handleRecordUpdated(event: RecordUpdated): void {
   record.version = 1;
   record.createdAt = event.block.timestamp;
   record.journalId = p.journalId;
+  record.journalEnabled = p.journalEnabled;
   record.name = p.name;
   record.confidence = p.confidence;
   record.recordType = p.recordType;
@@ -93,6 +95,7 @@ function changeVerification(
 ): void {
   const record = Finding.load(findingId(event, owner, ticker));
   if (!record) throw new Error("Missing creation event. Check startBlock.");
+  assert(record.journalEnabled, "Standalone verification");
   assert(record.journalId.equals(journal), "Unexpected journal");
   record.verified = verified;
   record.version += 1;
