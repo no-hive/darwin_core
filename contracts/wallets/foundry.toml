@@ -1,0 +1,5 @@
+[profile.default]
+solc="0.8.39"
+optimizer=true
+allow_paths=[".."]
+remappings=["forge-std/=../main-protocol/lib/forge-std/src/"]
