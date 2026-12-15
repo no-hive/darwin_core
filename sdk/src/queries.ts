@@ -1,7 +1,7 @@
 const meta =
   "_meta { deployment hasIndexingErrors block { number hash timestamp } }";
 const observation =
-  "id version journalId name confidence recordType ipfsLink observedAt latitudeE6 longitudeE6 quantity method verified";
+  "id version journalId journalEnabled name confidence recordType ipfsLink observedAt latitudeE6 longitudeE6 quantity method verified";
 const provenance = "transactionHash logIndex blockNumber blockHash timestamp";
 const current = `${observation} author recordId createdAt updatedAt latestVersion { id ${provenance} }`;
 const snapshot = `${observation} finding { id author } ${provenance}`;

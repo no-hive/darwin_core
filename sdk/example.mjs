@@ -23,7 +23,7 @@ async function smoke() {
   const snapshot = await client.getVersion(current.latestVersion.id);
   assert.ok(snapshot);
   const query = `query Read($id: ID!) {
- findingVersion(id:$id) { id name transactionHash blockHash verified version }
+ findingVersion(id:$id) { id name transactionHash blockHash journalEnabled journalId observedAt verified version }
  }`;
   const response = await fetch(endpoint, {
     method: "POST",
@@ -39,6 +39,9 @@ async function smoke() {
     "name",
     "transactionHash",
     "blockHash",
+    "journalEnabled",
+    "journalId",
+    "observedAt",
     "verified",
     "version",
   ]) {

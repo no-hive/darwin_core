@@ -110,10 +110,11 @@ export class DarwinCore {
   }
   async getFindings(filters: FindingFilters = {}) {
     const limit = limitOf(filters);
-    const { name, author, journalId, recordType, verified, cursor } = filters;
+    const { name, author, journalId, journalEnabled, recordType, verified, cursor } = filters;
     check(
       (name === undefined || typeof name === "string") &&
         (author === undefined || hex(author, 20)) &&
+        (journalEnabled === undefined || typeof journalEnabled === "boolean") &&
         (journalId === undefined || hex(journalId, 8)) &&
         (recordType === undefined ||
           (Number.isInteger(recordType) &&
@@ -127,6 +128,7 @@ export class DarwinCore {
       name_contains_nocase: name,
       author,
       journalId,
+      journalEnabled,
       recordType,
       verified,
       id_gt: cursor,
@@ -181,7 +183,7 @@ export class DarwinCore {
     );
     return {
       id: version.id,
-      text: `${version.name} (${parts.author}). Observation time (raw) ${version.observedAt}. Darwin Core ${version.id}. Transaction ${parts.transactionHash}.`,
+      text: `${version.name} (${parts.author}). Observation time (Unix seconds UTC) ${version.observedAt}. Darwin Core ${version.id}. Transaction ${parts.transactionHash}.`,
     };
   }
 }
