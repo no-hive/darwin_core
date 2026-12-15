@@ -1,39 +1,25 @@
 ---
-title: "Architecture"
-description: "The protocol, voting system, hook and free tools"
+title: "System map"
+description: "Follow the two paths from a journal submission to a research citation and a group decision."
 ---
 
-The project is organized around a protocol for recording findings and a voting system for community coordination. Their separation lets each part evolve independently. See [Project State](/project-state) for the current alpha status and limitations.
+![A journal submission creates a registry event for the research index and can also award score for governance.](/diagrams/system.svg)
 
-The Technical objects can be divided into: 1. On-chain data registry. 2. On-chain coordnation infrastructure (Liquid DAO + Agora). 3. graph to collect on-chain data 4. web app to access on-chain data + write on-chain
+The bird survey team shares one registry with other groups. It controls its own journal decisions and scoring rules. A researcher can follow the observation history without running any voting software.
 
-<Columns cols={3}>
-  <Column>
-    <Card title="Registry Protocol v1" icon="adjust">
-      The heart of the system. Data is stored here.
-    </Card>
-  </Column>
-  <Column>
-    <Card title="Liquid DAO v1" icon="sparkle">
-        DAOs power is stored and recalculated here.
-    </Card>
-  </Column>
-  <Column>
-    <Card title="Agora Governor" icon="asterisk">
-      The contracts kit to let DAO vote and execute.
-    </Card>
-  </Column>
-</Columns>
+## Who controls what?
 
-<Columns cols={2}>
-  <Column>
-    <Card title="App" icon="square">
-      The web interface to get access both to all previously mentioned on-chain parts.
-    </Card>
-  </Column>
-  <Column>
-    <Card title="Graph" icon="circle-dashed">
-      A read-only GraphQL API and TypeScript SDK for records from the main protocol contract. See [Data access](/graph).
-    </Card>
-  </Column>
-</Columns>
+| Decision | Who makes it | Where it takes effect |
+| --- | --- | --- |
+| Which wallet controls a nickname? | The current and incoming wallets | [Account Registry](/accounts) |
+| Whether to submit to a journal | The observer | [Darwin Core](/main-protocol-v1) |
+| Whether to verify a finding | The journal DAO's current executor | [Registry status](/main-protocol-v1) |
+| How many points a new record earns | The DAO executor | [Darwin Score Module](/journal-scoring) |
+| Who exercises a participant's votes | The participant, through delegation | [Score Storage](/liquid-dao-v1) |
+| When an approved change takes effect | The group's timelock after its delay and an execution call | [Agora Governor](/agora-governor) |
+
+## A stable registry and replaceable services
+
+The intended permanent registry has no code upgrade mechanism. The main DAO's timelock can change the Score Storage address used by the registry and scoring module. It must update the registry first. While the addresses disagree, enabled awards and rule edits revert.
+
+Changing an address does not copy balances or preserve DAO identities automatically. Existing voting adapters still read the store selected when the group was created. A migration plan must account for those groups before a live switch.

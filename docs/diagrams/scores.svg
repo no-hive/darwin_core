@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 342" width="620" height="342" role="img" aria-label="Voting weight after delegation" font-family="Arial, sans-serif">
+<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#315040"/></pattern><marker id="tip" orient="auto" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5"><path d="M0 0L9 5L0 10Z" fill="#afc896"/></marker></defs>
+<rect width="620" height="342" rx="20" fill="#0b1d16"/><rect width="620" height="342" rx="20" fill="url(#dots)" opacity=".56"/>
+<path d="M3 21L16 8M6 18C0 5 15 6 21 3C21 15 17 22 6 18Z" transform="translate(22 16)" fill="none" stroke="#d1eb86" stroke-width="2"/>
+<text x="57" y="34" text-anchor="start" fill="#d1eb86" font-size="17" font-weight="700">Voting weight after delegation</text>
+<text x="594" y="34" text-anchor="end" fill="#c0d3c8" font-size="13" font-weight="700">DCP   /   06</text>
+<rect x="24" y="58" width="254" height="102" rx="14" fill="#142d23" stroke="#d1eb86" stroke-opacity=".53"/>
+<path d="M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M4 21C4 11 20 11 20 21" transform="translate(41 78)" stroke="#d1eb86" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none"/>
+<text x="76" y="97" text-anchor="start" fill="#d1eb86" font-size="19" font-weight="700">Mia</text>
+<text x="42" y="134" text-anchor="start" fill="#c0d3c8" font-size="16" font-weight="400">Owns 6 points</text>
+<rect x="342" y="58" width="254" height="102" rx="14" fill="#142d23" stroke="#85dfca" stroke-opacity=".53"/>
+<path d="M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M4 21C4 11 20 11 20 21" transform="translate(359 78)" stroke="#85dfca" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none"/>
+<text x="394" y="97" text-anchor="start" fill="#85dfca" font-size="19" font-weight="700">Sam</text>
+<text x="360" y="134" text-anchor="start" fill="#c0d3c8" font-size="16" font-weight="400">Owns 3 points</text>
+<path d="M282 109H335" fill="none" stroke="#afc896" stroke-width="2" marker-end="url(#tip)"/>
+<text x="310" y="95" text-anchor="middle" fill="#d1eb86" font-size="16" font-weight="700">+6</text>
+<path d="M151 165V209" fill="none" stroke="#afc896" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M469 165V209" fill="none" stroke="#afc896" stroke-width="2" marker-end="url(#tip)"/>
+<rect x="24" y="216" width="254" height="102" rx="14" fill="#142d23" stroke="#ffd59b" stroke-opacity=".53"/>
+<path d="M2 20H22V14H2ZM5 10L12 2L19 9L14 14M10 9L12 11L15 8" transform="translate(41 236)" stroke="#ffd59b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none"/>
+<text x="76" y="255" text-anchor="start" fill="#ffd59b" font-size="19" font-weight="700">0 votes</text>
+<text x="42" y="292" text-anchor="start" fill="#c0d3c8" font-size="16" font-weight="400">All six delegated</text>
+<rect x="342" y="216" width="254" height="102" rx="14" fill="#142d23" stroke="#85dfca" stroke-opacity=".53"/>
+<path d="M2 20H22V14H2ZM5 10L12 2L19 9L14 14M10 9L12 11L15 8" transform="translate(359 236)" stroke="#85dfca" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none"/>
+<text x="394" y="255" text-anchor="start" fill="#85dfca" font-size="19" font-weight="700">9 votes</text>
+<text x="360" y="292" text-anchor="start" fill="#c0d3c8" font-size="16" font-weight="400">Six delegated + three own</text>
+<text x="310" y="194" text-anchor="middle" fill="#c0d3c8" font-size="16" font-weight="700">Snapshot total stays at 9</text>
+</svg>

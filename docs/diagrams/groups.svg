@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 342" width="620" height="342" role="img" aria-label="Group creation" font-family="Arial, sans-serif">
+<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#315040"/></pattern><marker id="tip" orient="auto" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5"><path d="M0 0L9 5L0 10Z" fill="#afc896"/></marker></defs>
+<rect width="620" height="342" rx="20" fill="#0b1d16"/><rect width="620" height="342" rx="20" fill="url(#dots)" opacity=".56"/>
+<path d="M3 21L16 8M6 18C0 5 15 6 21 3C21 15 17 22 6 18Z" transform="translate(22 16)" fill="none" stroke="#d1eb86" stroke-width="2"/>
+<text x="57" y="34" text-anchor="start" fill="#d1eb86" font-size="17" font-weight="700">Group creation</text>
+<text x="594" y="34" text-anchor="end" fill="#c0d3c8" font-size="13" font-weight="700">DCP   /   03</text>
+<rect x="24" y="58" width="254" height="102" rx="14" fill="#142d23" stroke="#d1eb86" stroke-opacity=".53"/>
+<path d="M9 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M4 19Q4 12 12 12Q20 12 20 19ZM2 8H5M19 8H22" transform="translate(41 78)" stroke="#d1eb86" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none"/>
+<text x="76" y="97" text-anchor="start" fill="#d1eb86" font-size="19" font-weight="700">Choose founders</text>
+<text x="42" y="134" text-anchor="start" fill="#c0d3c8" font-size="16" font-weight="400">Look up registered names</text>
+<rect x="342" y="58" width="254" height="102" rx="14" fill="#142d23" stroke="#85dfca" stroke-opacity=".53"/>
+<path d="M12 6Q8 2 2 4V19Q8 17 12 21Q16 17 22 19V4Q16 2 12 6V21" transform="translate(359 78)" stroke="#85dfca" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none"/>
+<text x="394" y="97" text-anchor="start" fill="#85dfca" font-size="19" font-weight="700">Create DAO</text>
+<text x="360" y="134" text-anchor="start" fill="#c0d3c8" font-size="16" font-weight="400">Use its ID for the journal</text>
+<rect x="342" y="216" width="254" height="102" rx="14" fill="#142d23" stroke="#ffd59b" stroke-opacity=".53"/>
+<path d="M3 20V13H7V20ZM10 20V8H14V20ZM17 20V3H21V20Z" transform="translate(359 236)" stroke="#ffd59b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none"/>
+<text x="394" y="255" text-anchor="start" fill="#ffd59b" font-size="19" font-weight="700">Set equal scores</text>
+<text x="360" y="292" text-anchor="start" fill="#c0d3c8" font-size="16" font-weight="400">One point per founder</text>
+<rect x="24" y="216" width="254" height="102" rx="14" fill="#142d23" stroke="#d1eb86" stroke-opacity=".53"/>
+<path d="M8 8L5 8V20H19V8H16M9 8V5Q12 -1 15 5V8ZM12 13V16" transform="translate(41 236)" stroke="#d1eb86" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none"/>
+<text x="76" y="255" text-anchor="start" fill="#d1eb86" font-size="19" font-weight="700">Hand over control</text>
+<text x="42" y="292" text-anchor="start" fill="#c0d3c8" font-size="16" font-weight="400">Timelock becomes executor</text>
+<path d="M282 109H335" fill="none" stroke="#afc896" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M469 165V209" fill="none" stroke="#afc896" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M338 267H285" fill="none" stroke="#afc896" stroke-width="2" marker-end="url(#tip)"/>
+</svg>

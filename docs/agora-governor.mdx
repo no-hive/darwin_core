@@ -1,3 +1,23 @@
 ---
-title: "Agora Governor"
+title: "Voting and execution"
+description: "Follow a proposal from a fixed snapshot to an executed change in the journal."
 ---
+
+![A proposal fixes a block. Participants prepare the snapshot, activate voting and queue an approved action for delayed execution.](/diagrams/voting.svg)
+
+Suppose the bird survey proposes raising the award from one point to five. The local integration test runs this decision through Agora Governor and the group's timelock. The app's sample voting screens do not yet send these transactions.
+
+## How a proposal becomes a rule
+
+1. **Propose.** The initial threshold is zero. The Governor selects the next block for the snapshot. Scores and delegations through the end of that block count.
+2. **Prepare.** Anyone can start the calculation after that block and process participants in batches. The caller pays for each transaction. If nobody finishes, the proposal can stay pending indefinitely.
+3. **Activate and vote.** Once the snapshot is final, anyone can activate the proposal. The voting adapter reads the frozen weights. Voters have 21,600 blocks, even if preparation took longer than expected.
+4. **Queue and execute.** A successful vote can enter the timelock. After 24 hours someone must call execution. The new rule then applies to future submissions.
+
+## How many votes are enough?
+
+The starting quorum is 50% of the total snapshot score, rounded down. With nine points, four votes meet quorum. For, against and abstain all count toward participation. Support must exceed opposition, so two for, one against and one abstention passes. A tie fails.
+
+The deployment hands control to the timelock. The person who created the group has no special vote or shortcut to execution.
+
+**Next step.** Show preparation progress, activation, deadlines and queued actions in the app. Groups also need a way to deal with unfinished snapshots.

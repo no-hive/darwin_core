@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 342" width="620" height="342" role="img" aria-label="Two recording modes" font-family="Arial, sans-serif">
+<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#315040"/></pattern><marker id="tip" orient="auto" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5"><path d="M0 0L9 5L0 10Z" fill="#afc896"/></marker></defs>
+<rect width="620" height="342" rx="20" fill="#0b1d16"/><rect width="620" height="342" rx="20" fill="url(#dots)" opacity=".56"/>
+<path d="M3 21L16 8M6 18C0 5 15 6 21 3C21 15 17 22 6 18Z" transform="translate(22 16)" fill="none" stroke="#d1eb86" stroke-width="2"/>
+<text x="57" y="34" text-anchor="start" fill="#d1eb86" font-size="17" font-weight="700">Two recording modes</text>
+<text x="594" y="34" text-anchor="end" fill="#c0d3c8" font-size="13" font-weight="700">DCP   /   04</text>
+<rect x="160" y="58" width="300" height="102" rx="14" fill="#142d23" stroke="#d1eb86" stroke-opacity=".53"/>
+<path d="M3 21L16 8M6 18C0 5 15 6 21 3C21 15 17 22 6 18Z" transform="translate(177 78)" stroke="#d1eb86" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none"/>
+<text x="212" y="97" text-anchor="start" fill="#d1eb86" font-size="19" font-weight="700">New finding</text>
+<text x="178" y="134" text-anchor="start" fill="#c0d3c8" font-size="16" font-weight="400">Starts unverified</text>
+<rect x="24" y="216" width="254" height="102" rx="14" fill="#142d23" stroke="#85dfca" stroke-opacity=".53"/>
+<path d="M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M4 21C4 11 20 11 20 21" transform="translate(41 236)" stroke="#85dfca" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none"/>
+<text x="76" y="255" text-anchor="start" fill="#85dfca" font-size="19" font-weight="700">Standalone</text>
+<text x="42" y="292" text-anchor="start" fill="#c0d3c8" font-size="16" font-weight="400">No review or scoring</text>
+<rect x="342" y="216" width="254" height="102" rx="14" fill="#142d23" stroke="#ffd59b" stroke-opacity=".53"/>
+<path d="M12 6Q8 2 2 4V19Q8 17 12 21Q16 17 22 19V4Q16 2 12 6V21" transform="translate(359 236)" stroke="#ffd59b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none"/>
+<text x="394" y="255" text-anchor="start" fill="#ffd59b" font-size="19" font-weight="700">Journal</text>
+<text x="360" y="292" text-anchor="start" fill="#c0d3c8" font-size="16" font-weight="400">Executor can verify or undo</text>
+<path d="M310 164V187H151V210" fill="none" stroke="#afc896" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M310 164V187H469V210" fill="none" stroke="#afc896" stroke-width="2" marker-end="url(#tip)"/>
+</svg>

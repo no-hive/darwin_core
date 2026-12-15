@@ -24,26 +24,37 @@
   "navigation": {
     "groups": [
       {
-        "group": "Overview",
+        "group": "Start here",
         "pages": [
           "index",
           "project-state",
-          "vision",
-          "team"
+          "how-it-works"
         ]
       },
       {
-        "group": "Codebase",
+        "group": "Using the app",
         "pages": [
-          "how-it-works",
-          "main-protocol-v1",
-          "liquid-dao-v1",
-          "agora-governor",
-          "dapp"
+          "dapp",
+          "accounts",
+          "groups"
         ]
       },
       {
-        "group": "GraphQL API and SDK",
+        "group": "Observations",
+        "pages": [
+          "main-protocol-v1",
+          "journal-scoring"
+        ]
+      },
+      {
+        "group": "Group governance",
+        "pages": [
+          "liquid-dao-v1",
+          "agora-governor"
+        ]
+      },
+      {
+        "group": "Research and data",
         "pages": [
           "graph",
           "graphql-api",
@@ -52,8 +63,10 @@
         ]
       },
       {
-        "group": "Other",
+        "group": "Project",
         "pages": [
+          "vision",
+          "team",
           "contribute",
           "changelog"
         ]
@@ -61,19 +74,61 @@
     ]
   },
   "redirects": [
-    { "source": "/concept/community", "destination": "/vision" },
-    { "source": "/concept/future", "destination": "/vision" },
-    { "source": "/concept/philosophy", "destination": "/vision" },
-    { "source": "/concept/public-profile", "destination": "/vision" },
-    { "source": "/concept/research-link", "destination": "/vision" },
-    { "source": "/concept/what-is-darwin-core", "destination": "/vision" },
-    { "source": "/concept/what-sets-us-apart", "destination": "/vision" },
-    { "source": "/technical/state", "destination": "/how-it-works" },
-    { "source": "/technical/voting-stack", "destination": "/how-it-works" },
-    { "source": "/technical/protocol", "destination": "/how-it-works" },
-    { "source": "/technical/hook", "destination": "/how-it-works" },
-    { "source": "/technical/free-tools", "destination": "/how-it-works" },
-    { "source": "/contribute/developers", "destination": "/contribute" },
-    { "source": "/contribute/authors", "destination": "/contribute" }
+    {
+      "source": "/concept/community",
+      "destination": "/vision"
+    },
+    {
+      "source": "/concept/future",
+      "destination": "/vision"
+    },
+    {
+      "source": "/concept/philosophy",
+      "destination": "/vision"
+    },
+    {
+      "source": "/concept/public-profile",
+      "destination": "/vision"
+    },
+    {
+      "source": "/concept/research-link",
+      "destination": "/vision"
+    },
+    {
+      "source": "/concept/what-is-darwin-core",
+      "destination": "/vision"
+    },
+    {
+      "source": "/concept/what-sets-us-apart",
+      "destination": "/vision"
+    },
+    {
+      "source": "/technical/state",
+      "destination": "/project-state"
+    },
+    {
+      "source": "/technical/voting-stack",
+      "destination": "/agora-governor"
+    },
+    {
+      "source": "/technical/protocol",
+      "destination": "/main-protocol-v1"
+    },
+    {
+      "source": "/technical/hook",
+      "destination": "/journal-scoring"
+    },
+    {
+      "source": "/technical/free-tools",
+      "destination": "/how-it-works"
+    },
+    {
+      "source": "/contribute/developers",
+      "destination": "/contribute"
+    },
+    {
+      "source": "/contribute/authors",
+      "destination": "/contribute"
+    }
   ]
 }

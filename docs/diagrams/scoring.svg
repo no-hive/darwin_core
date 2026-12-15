@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 342" width="620" height="342" role="img" aria-label="Example with scoring enabled" font-family="Arial, sans-serif">
+<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#315040"/></pattern><marker id="tip" orient="auto" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5"><path d="M0 0L9 5L0 10Z" fill="#afc896"/></marker></defs>
+<rect width="620" height="342" rx="20" fill="#0b1d16"/><rect width="620" height="342" rx="20" fill="url(#dots)" opacity=".56"/>
+<path d="M3 21L16 8M6 18C0 5 15 6 21 3C21 15 17 22 6 18Z" transform="translate(22 16)" fill="none" stroke="#d1eb86" stroke-width="2"/>
+<text x="57" y="34" text-anchor="start" fill="#d1eb86" font-size="17" font-weight="700">Example with scoring enabled</text>
+<text x="594" y="34" text-anchor="end" fill="#c0d3c8" font-size="13" font-weight="700">DCP   /   05</text>
+<rect x="24" y="58" width="254" height="102" rx="14" fill="#142d23" stroke="#d1eb86" stroke-opacity=".53"/>
+<path d="M3 21L16 8M6 18C0 5 15 6 21 3C21 15 17 22 6 18Z" transform="translate(41 78)" stroke="#d1eb86" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none"/>
+<text x="76" y="97" text-anchor="start" fill="#d1eb86" font-size="19" font-weight="700">Darwin Core</text>
+<text x="42" y="134" text-anchor="start" fill="#c0d3c8" font-size="16" font-weight="400">New journal submission</text>
+<rect x="342" y="58" width="254" height="102" rx="14" fill="#142d23" stroke="#85dfca" stroke-opacity=".53"/>
+<path d="M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21" transform="translate(359 78)" stroke="#85dfca" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none"/>
+<text x="394" y="97" text-anchor="start" fill="#85dfca" font-size="19" font-weight="700">Score module</text>
+<text x="360" y="134" text-anchor="start" fill="#c0d3c8" font-size="16" font-weight="400">Read the rule for this DAO</text>
+<rect x="342" y="216" width="254" height="102" rx="14" fill="#142d23" stroke="#ffd59b" stroke-opacity=".53"/>
+<path d="M3 20V13H7V20ZM10 20V8H14V20ZM17 20V3H21V20Z" transform="translate(359 236)" stroke="#ffd59b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none"/>
+<text x="394" y="255" text-anchor="start" fill="#ffd59b" font-size="19" font-weight="700">Apply award</text>
+<text x="360" y="292" text-anchor="start" fill="#c0d3c8" font-size="16" font-weight="400">Add one point for the author</text>
+<rect x="24" y="216" width="254" height="102" rx="14" fill="#142d23" stroke="#d1eb86" stroke-opacity=".53"/>
+<path d="M3 5C3 0 21 0 21 5S3 10 3 5V18C3 23 21 23 21 18V5M3 12C3 17 21 17 21 12" transform="translate(41 236)" stroke="#d1eb86" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none"/>
+<text x="76" y="255" text-anchor="start" fill="#d1eb86" font-size="19" font-weight="700">Score Storage</text>
+<text x="42" y="292" text-anchor="start" fill="#c0d3c8" font-size="16" font-weight="400">Save the new contribution</text>
+<path d="M282 109H335" fill="none" stroke="#afc896" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M469 165V209" fill="none" stroke="#afc896" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M338 267H285" fill="none" stroke="#afc896" stroke-width="2" marker-end="url(#tip)"/>
+</svg>

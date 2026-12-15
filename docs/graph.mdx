@@ -5,6 +5,12 @@ description: "Choose a Subgraph endpoint and identify a finding or an exact even
 
 Use the [GraphQL API](/graphql-api) from any HTTP client or the [TypeScript SDK](/typescript-sdk) from your application. Both read the same index of events from one DarwinCoreProtocol contract. Neither requires a wallet. The experimental 0.1.0 source includes a local build configuration. You need a running Subgraph to query records.
 
+![Registry events become current findings and historical versions in the Subgraph, available through GraphQL and the SDK.](/diagrams/data.svg)
+
+## Which version should I use?
+
+For a map of currently verified sightings, use the latest finding. For a paper about the raven sighting, save the version ID and transaction details. If the team later cancels verification, the map can change while the cited version remains identifiable. The index currently records verification status without the executor address. Use the verification event to check who acted.
+
 ## Connect to an index
 
 Ask the deployment operator for the query URL, decimal chain ID, lowercase contract address and indexed deployment block. Check the network and contract against the deployment you intend to read. Keep secret URLs and credentials on your server. Browser environment variables are visible to users.
