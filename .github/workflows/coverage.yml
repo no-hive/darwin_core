@@ -6,10 +6,12 @@ on:
   pull_request:
     paths:
       - 'contracts/**'
-      - 'frontend/app/**'
-      - 'frontend/web/**'
+      - 'frontend/**'
+      - 'sdk/**'
+      - 'subgraph/**'
       - 'scripts/contracts-coverage.sh'
       - 'scripts/coverage-badge.py'
+      - 'scripts/coverage-badge.test.py'
       - '.github/workflows/coverage.yml'
 
 permissions:
@@ -19,7 +21,7 @@ jobs:
   contracts:
     runs-on: ubuntu-latest
     outputs:
-      badge: ${{ steps.report.outputs.badge }}
+      counts: ${{ steps.report.outputs.counts }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,16 +31,19 @@ jobs:
           version: v1.10.1
       - id: report
         run: |
-          badge=$(bash scripts/contracts-coverage.sh)
-          echo "badge=$badge" >> "$GITHUB_OUTPUT"
+          counts=$(bash scripts/contracts-coverage.sh)
+          echo "counts=$counts" >> "$GITHUB_OUTPUT"
 
-  app:
-    runs-on: ubuntu-latest
+  project:
+    needs: contracts
+    runs-on: ubuntu-24.04  # Matchstick 0.6.0 supports Ubuntu 22 and 24.
     defaults:
       run:
         working-directory: frontend/web
     outputs:
-      badge: ${{ steps.report.outputs.badge }}
+      project: ${{ steps.report.outputs.project }}
+      app: ${{ steps.report.outputs.app }}
+      contracts: ${{ steps.report.outputs.contracts }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,21 +52,37 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-          cache-dependency-path: frontend/web/package-lock.json
+          cache-dependency-path: |
+            frontend/web/package-lock.json
+            frontend/studio/package-lock.json
+            sdk/package-lock.json
+            subgraph/package-lock.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python3 ../../scripts/coverage-badge.test.py
       - run: python -m pip install Pillow==13.0.0
       - run: npm ci --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
+        working-directory: frontend/studio
+      - run: npm ci && npm run build
+        working-directory: sdk
+      - run: npm ci && npm run configure && npm run codegen
+        working-directory: subgraph
       - run: npm run build
+      - run: node qa/app-coverage.mjs "$RUNNER_TEMP/app.json"
+      - run: node qa/project-coverage.mjs "$RUNNER_TEMP/project.json"
+      - run: node qa/subgraph-coverage.mjs "$RUNNER_TEMP/subgraph.json"
       - id: report
+        env:
+          CONTRACT_COUNTS: ${{ needs.contracts.outputs.counts }}
         run: |
-          node qa/app-coverage.mjs "$RUNNER_TEMP/app.json"
-          badge=$(python3 ../../scripts/coverage-badge.py app "$RUNNER_TEMP/app.json")
-          echo "badge=$badge" >> "$GITHUB_OUTPUT"
+          echo "$CONTRACT_COUNTS" > "$RUNNER_TEMP/contracts.json"
+          python3 ../../scripts/coverage-badge.py project "$RUNNER_TEMP" | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
 
   publish:
-    needs: [contracts, app]
+    needs: project
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     concurrency: coverage-badges
@@ -69,10 +90,11 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Update both coverage reports on gh-pages
+      - name: Update coverage reports on gh-pages
         env:
-          CONTRACTS: ${{ needs.contracts.outputs.badge }}
-          APP: ${{ needs.app.outputs.badge }}
+          PROJECT: ${{ needs.project.outputs.project }}
+          CONTRACTS: ${{ needs.project.outputs.contracts }}
+          APP: ${{ needs.project.outputs.app }}
         run: |
           refs=$(git ls-remote origin refs/heads/main refs/heads/gh-pages)
           if [[ $(awk '$2=="refs/heads/main" {print $1}' <<< "$refs") != "$GITHUB_SHA" ]]; then
@@ -87,7 +109,7 @@ jobs:
           else
             git read-tree --empty
           fi
-          for scope in contracts app; do
+          for scope in project contracts app; do
             key=${scope^^}
             blob=$(printf '%s\n' "${!key:?Missing coverage}" | git hash-object -w --stdin)
             git update-index --add --cacheinfo "100644,$blob,coverage/$scope.json"
