@@ -15,7 +15,9 @@ contract GroupTest is SystemFixture {
         ids[0] = registry.walletAccount(alice);
         ids[1] = registry.walletAccount(bob);
         vm.prank(alice);
+        uint256 beforeDeploy = gasleft();
         Group group = new Group(registry, scoreModule, "Birds", "Field notes", ids);
+        emit log_named_uint("group deployment gas", beforeDeploy - gasleft());
         bytes8 id = group.daoId();
         assertEq(scoreStorage.getDaoExecutor(id), address(group.timelock()));
         assertFalse(group.timelock().hasRole(bytes32(0), address(group)));
@@ -45,7 +47,9 @@ contract GroupTest is SystemFixture {
         vm.prank(alice);
         account.execute(address(gov), vote);
         vm.prank(next);
+        uint256 beforeVote = gasleft();
         account.execute(address(gov), vote);
+        emit log_named_uint("account vote gas", beforeVote - gasleft());
         vm.roll(gov.proposalDeadline(proposal) + 1);
         gov.queue(targets, values, data, keccak256("Change award"));
         vm.warp(block.timestamp + 1 days + 1);
