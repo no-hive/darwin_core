@@ -4,6 +4,8 @@ import {copyFile,readFile,writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 execFileSync(process.execPath,['../../contracts/integration/prepare-group.mjs'],{stdio:'inherit'});
 await copyFile('../../contracts/integration/out/group.json','dist/group.json');
+// Shared contracts have a separate runtime-oriented profile.
+execFileSync('forge',['build','--no-lint','src/Group.sol'],{cwd:'../../contracts/integration',stdio:'inherit',env:{...process.env,FOUNDRY_PROFILE:'default'}});
 const provider=new JsonRpcProvider('http://127.0.0.1:18545');
 if ((await provider.getNetwork()).chainId!==31337n || !(await provider.send('web3_clientVersion',[])).toLowerCase().includes('anvil')) throw Error('Expected local Anvil');
 const signer=await provider.getSigner(0);
