@@ -10,5 +10,10 @@
   "main": "src/worker.mjs",
   "vars": {
     "PUBLIC_ORIGIN": "https://darwin-core.no-hive.workers.dev"
+  },
+  "previews": {
+    "vars": {
+      "PUBLIC_ORIGIN": "https://darwin-core.no-hive.workers.dev"
+    }
   }
 }
