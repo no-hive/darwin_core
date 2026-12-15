@@ -14,12 +14,17 @@ test('records releases in their module, preserves history and rejects invalid no
     mkdirSync(join(dir, 'docs'));
     const page = join(dir, 'docs/changelog.mdx');
     const event = join(dir, 'event.json');
+    const readme = join(dir, 'README.md');
+    writeFileSync(readme, readFileSync('README.md'));
     writeFileSync(page, initial);
     const run = (tag, body = '- Added <feature> & support') => {
       writeFileSync(event, JSON.stringify({ release: { tag_name: tag, body, published_at: '2026-12-06T12:00:00Z', draft: false, prerelease: false } }));
       return spawnSync(process.execPath, [script], { cwd: dir, env: { ...process.env, GITHUB_EVENT_PATH: event }, encoding: 'utf8' });
     };
     assert.equal(run('app/v1.0.0').status, 0);
+    const badges = readFileSync(readme, 'utf8');
+    assert.ok(badges.includes('github/v/release/no-hive/darwin_core?label=latest%20version&sort=date'));
+    assert.ok(!badges.includes('latest%20version-unreleased'));
     const first = readFileSync(page, 'utf8');
     assert.match(first, /## v1\.0\.0 — 2026-12-06\n\n- Added &lt;feature&gt; &amp; support/);
     assert.equal(run('app/v1.0.0').status, 0);
@@ -28,6 +33,7 @@ test('records releases in their module, preserves history and rejects invalid no
     assert.equal(run('main-protocol/v1.0.0', '- Added records').status, 0);
     assert.equal(run('subgraph/v0.1.0', '- Added index').status, 0);
     assert.equal(run('sdk/v0.1.0', '- Added client').status, 0);
+    assert.equal(readFileSync(readme, 'utf8'), badges);
     const result = readFileSync(page, 'utf8');
     assert.ok(result.indexOf('release:app/v1.1.0') < result.indexOf('release:app/v1.0.0'));
     assert.match(result, /<Tab title="SDK">\n<!-- release:sdk\/v0\.1\.0 -->/);

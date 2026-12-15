@@ -3,18 +3,21 @@
 # Darwin Core Protocol
 
 [![License](https://img.shields.io/github/license/no-hive/darwin_core?style=flat&color=purple)](LICENSE)
+[![First commit](https://img.shields.io/badge/first%20commit-2026--11--26-blue?style=flat)](https://github.com/no-hive/darwin_core/commit/0b32f50190f62d41ff52ce793ec9e4fae9daf7cd)
 [![Last commit](https://img.shields.io/github/last-commit/no-hive/darwin_core/main?style=flat&color=blue)](https://github.com/no-hive/darwin_core/commits/main/)
-[![CI](https://github.com/no-hive/darwin_core/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/no-hive/darwin_core/actions/workflows/ci.yml?query=branch%3Amain)
-[![Smart contracts coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fno-hive%2Fdarwin_core%2Fgh-pages%2Fcoverage%2Fcontracts.json&style=flat)](https://github.com/no-hive/darwin_core/actions/workflows/coverage.yml?query=branch%3Amain)
-[![App coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fno-hive%2Fdarwin_core%2Fgh-pages%2Fcoverage%2Fapp.json&style=flat)](https://github.com/no-hive/darwin_core/actions/workflows/coverage.yml?query=branch%3Amain)
+[![Latest version](https://img.shields.io/badge/latest%20version-unreleased-lightgrey?style=flat)](https://github.com/no-hive/darwin_core/releases)
+
+[![Build & checks](https://img.shields.io/github/actions/workflow/status/no-hive/darwin_core/ci.yml?branch=main&label=build%20%26%20checks&style=flat)](https://github.com/no-hive/darwin_core/actions/workflows/ci.yml?query=branch%3Amain)
+[![contracts - tests - coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fno-hive%2Fdarwin_core%2Fgh-pages%2Fcoverage%2Fcontracts.json&label=contracts%20-%20tests%20-%20coverage&style=flat)](https://github.com/no-hive/darwin_core/actions/workflows/coverage.yml?query=branch%3Amain)
+[![app - tests - coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fno-hive%2Fdarwin_core%2Fgh-pages%2Fcoverage%2Fapp.json&label=app%20-%20tests%20-%20coverage&style=flat)](https://github.com/no-hive/darwin_core/actions/workflows/coverage.yml?query=branch%3Amain)
 
 Darwin Core is a monorepo for the Darwin Core Protocol website, application,
 tools, content studio, and smart-contract modules.
 
-CI selects checks by changed paths. [Coverage](.github/workflows/coverage.yml)
+Builds and checks run according to the paths changed. [Coverage](.github/workflows/coverage.yml)
 shows the last successfully published line coverage on `main`.
 
-- **Smart contracts** combines Foundry unit and integration tests across
+- **Contracts** combines Foundry unit and integration tests across
   `contracts/*/src`, counting each executable Solidity line once.
 - **App** measures TypeScript and TSX in `frontend/app/src` with the catalog
   tests and React hydration checks for every generated App route.

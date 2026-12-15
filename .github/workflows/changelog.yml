@@ -33,7 +33,9 @@ jobs:
           token: ${{ secrets.CHANGELOG_PR_TOKEN }}
           branch: changelog/release-${{ github.event.release.id }}
           base: main
-          add-paths: docs/changelog.mdx
+          add-paths: |
+            docs/changelog.mdx
+            README.md
           commit-message: 'docs(docs): record release changelog'
           title: 'docs: update changelog for ${{ github.event.release.tag_name }}'
           body: 'Adds the published release to the documentation changelog. Review the release notes and required CI checks before merging.'
