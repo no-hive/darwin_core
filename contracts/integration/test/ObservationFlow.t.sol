@@ -134,6 +134,41 @@ contract ObservationFlowTest is Test {
         assertEq(scoreStorage.getScore(other, author), 7);
     }
 
+    function test_StorageSwitchUsesProtocolAdminAndPreservesRule() public {
+        _createRecord();
+        ScoreStorage next = new ScoreStorage();
+        address executor = makeAddr("journal executor");
+        scoreStorage.updateDaoExecutor(journalId, executor);
+        assertEq(next.createDao(executor), journalId);
+        vm.prank(executor);
+        next.updateScoreModule(journalId, address(scoreModule), true);
+        assertEq(scoreModule.administrator(), protocol.administrator());
+        vm.expectRevert("Invalid Score Storage");
+        scoreModule.updateScoreStorage(address(0));
+        vm.expectRevert("Score Storage mismatch");
+        scoreModule.updateScoreStorage(address(next));
+        protocol.updateScoreStorage(address(next));
+        vm.startPrank(executor);
+        vm.expectRevert("Not administrator");
+        scoreModule.updateScoreStorage(address(next));
+        vm.expectRevert("Score Storage mismatch");
+        scoreModule.updateRecordRule(journalId, true, 5);
+        vm.stopPrank();
+        vm.expectRevert("Score Storage mismatch");
+        _createRecord();
+        vm.expectEmit(true, true, false, true, address(scoreModule));
+        emit DarwinScoreModule.ScoreStorageUpdated(address(scoreStorage), address(next));
+        scoreModule.updateScoreStorage(address(next));
+        assertEq(address(scoreModule.scoreStorage()), address(next));
+        vm.expectRevert("Not the DAO executor");
+        scoreModule.updateRecordRule(journalId, true, 5);
+        _createRecord();
+        assertEq(next.getScore(journalId, author), 1);
+        assertEq(scoreStorage.getScore(journalId, author), 1);
+        vm.prank(executor);
+        protocol.verify(author, 2);
+    }
+
     function _createRecord() internal {
         vm.prank(author);
         protocol.createRecord(journalId, true, "Corvus corax", true, 2, "ipfs://record", 123456, -123, 456, 3, 4);
