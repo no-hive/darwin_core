@@ -31,6 +31,15 @@ export interface Article {
   authors?: Array<{id: string; name: string}>;
   seoTitle?: string;
   seoDescription?: string;
+  socialTitle?: string;
+  socialMedia?: {
+    file: string;
+    digest: string;
+    id: string;
+    crop: {top: number; right: number; bottom: number; left: number} | null;
+    hotspot: {x: number; y: number; width: number; height: number} | null;
+    alt?: string;
+  } | null;
   blocks: ArticleBlock[];
   body?: unknown[];
   relatedArticles?: string[];
