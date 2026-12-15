@@ -90,20 +90,22 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Update coverage reports on gh-pages
+      - name: Update the coverage-report tag
         env:
           PROJECT: ${{ needs.project.outputs.project }}
           CONTRACTS: ${{ needs.project.outputs.contracts }}
           APP: ${{ needs.project.outputs.app }}
         run: |
-          refs=$(git ls-remote origin refs/heads/main refs/heads/gh-pages)
+          refs=$(git ls-remote origin refs/heads/main refs/tags/coverage-report)
           if [[ $(awk '$2=="refs/heads/main" {print $1}' <<< "$refs") != "$GITHUB_SHA" ]]; then
             echo "Skipping superseded main commit"
             exit 0
           fi
+          # Only move the reporting tag. Abort if another publisher moved it.
+          previous=$(awk '$2=="refs/tags/coverage-report" {print $1}' <<< "$refs")
           parents=()
-          if grep -q 'refs/heads/gh-pages$' <<< "$refs"; then
-            git fetch --depth=1 origin refs/heads/gh-pages
+          if grep -q 'refs/tags/coverage-report$' <<< "$refs"; then
+            git fetch --depth=1 origin refs/tags/coverage-report
             git read-tree FETCH_HEAD
             parents=(-p FETCH_HEAD)
           else
@@ -117,4 +119,4 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           commit=$(git commit-tree "$(git write-tree)" "${parents[@]}" -m "ci(repo): publish coverage for ${GITHUB_SHA:0:12}")
-          git push origin "$commit:refs/heads/gh-pages"
+          git push --force-with-lease="refs/tags/coverage-report:$previous" origin "$commit:refs/tags/coverage-report"

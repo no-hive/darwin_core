@@ -19,8 +19,7 @@ export const SITE = Object.freeze({
 });
 
 const repository = 'https://github.com/no-hive/darwin_core';
-const docs = 'https://darwin-core.mintlify.app';
-const guideSource = repository + '/blob/staging/docs';
+const docs = 'https://darwin-core.mintlify.site';
 export const PROJECT_LINKS = Object.freeze({
   repository,
   docs,
@@ -28,9 +27,9 @@ export const PROJECT_LINKS = Object.freeze({
   deploymentStatus: docs + '/project-state',
   accessModel: docs + '/graph',
   contribute: docs + '/contribute',
-  apiGuide: guideSource + '/graphql-api.mdx',
-  sdkGuide: guideSource + '/typescript-sdk.mdx',
-  sdkPlans: guideSource + '/sdk-plans.mdx',
+  apiGuide: docs + '/graphql-api',
+  sdkGuide: docs + '/typescript-sdk',
+  sdkPlans: docs + '/sdk-plans',
   localSetup: repository + '/blob/staging/frontend/web/README-LOCAL.md',
   sdkSource: repository + '/tree/staging/sdk',
   subgraphSource: repository + '/tree/staging/subgraph',
