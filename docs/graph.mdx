@@ -13,7 +13,7 @@ To operate your own index, use the [Subgraph build guide](https://github.com/no-
 
 ## Choose what to reference
 
-A **Finding** holds the latest state. Its key combines the chain and contract with the author's wallet and personal ticker. The same ticker can belong to multiple authors. The journal ID is a record attribute.
+A **Finding** holds the latest state. Its key combines the chain and contract with the author's wallet and personal ticker. The same ticker can belong to multiple authors. Use `journalEnabled` on both findings and versions to distinguish standalone records (false, zero ID) from DAO submissions (true). The ID alone cannot distinguish the modes. Submission does not imply verification.
 
 ```text
 dc:<chainId>:<contractAddress>:<author>:<ticker>
@@ -31,7 +31,7 @@ A **FindingVersion** preserves all observation fields at one event. Append the t
 | RecordVerified | Copies the observation, sets verified to true and increments the version |
 | VerificationCancelled | Copies the observation, sets verified to false and increments the version |
 
-A second call to `updateRecord` creates another finding. The current contract has no general edit or delete operation. Missing creation events stop indexing. For a publication, save the version ID, block hash and transaction details. The sequence number orders history within a finding. Chain reorganizations can remove snapshots.
+A second call to `createRecord` creates another finding. The current contract has no general edit or delete operation. Missing creation events stop indexing. For a publication, save the version ID, block hash and transaction details. The sequence number orders history within a finding. Chain reorganizations can remove snapshots.
 
 ## Interpret the data
 
