@@ -57,3 +57,7 @@ it changes; see [Contributing](CONTRIBUTING.md) for the available scopes.
 
 Source code is available under the [MIT License](LICENSE). Original project
 images are available under the [image license](IMAGE-LICENSE.md).
+
+## Project map
+
+![Darwin Core Protocol architecture](.github/assets/darwin-core-map-v3.png)
