@@ -10,6 +10,11 @@ optimizer_runs = 200
 via_ir = true
 allow_paths = [".."]
 remappings = [
+    "wallets/=../wallets/src/",
+    "src/interfaces/=../agora-governor-fork/src/interfaces/",
+    "src/libraries/=../agora-governor-fork/src/libraries/",
+    "agora/=../agora-governor-fork/src/",
+    "@openzeppelin/contracts/=../agora-governor-fork/lib/openzeppelin-contracts/contracts/",
     "forge-std/=../main-protocol/lib/forge-std/src/",
     "main-protocol/=../main-protocol/src/",
     "darwin-score-module/=../darwin-score-module/src/",
@@ -20,3 +25,7 @@ remappings = [
 runs = 32
 depth = 32
 fail_on_revert = true
+
+# Solar rejects inherited upstream Agora constructs accepted by solc.
+[lint]
+ignore = ["../agora-governor-fork/**"]
