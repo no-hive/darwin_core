@@ -10,10 +10,10 @@ const initial=new JSDOM('<!doctype html><html><body></body></html>',{url:'https:
 globalThis.window=initial.window;globalThis.document=initial.window.document;globalThis.IS_REACT_ACT_ENVIRONMENT=true;
 const React=await import('react');const {hydrateRoot}=await import('react-dom/client');
 const {Application,createLocalRepository}=await import('../.migration/qa-redesign-hydration.mjs');
-const sitemap=await readFile('dist/sitemap.xml','utf8');
-const routes=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname).filter(p=>/^\/(en|es)\/app\//.test(p));
+import {routes as pages,locales} from './routes.mjs';
+const routes=pages.filter(p=>/^\/(en|es)\/app\//.test(p));
 test('every generated App route hydrates without recovery',async()=>{
- assert.ok(routes.length>=40);
+ assert.ok(routes.length>=20*locales.length);
  for(const route of routes){
   const dom=new JSDOM(await readFile('dist'+route+'index.html','utf8'),{url:'https://example.test'+route,pretendToBeVisual:true});const w=dom.window;
   globalThis.window=w;globalThis.document=w.document;Object.defineProperty(globalThis,'navigator',{value:w.navigator,configurable:true});
