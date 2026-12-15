@@ -43,6 +43,7 @@ const finding = {
   updatedAt: "1700000000",
   ipfsLink: "ipfs://test",
   journalId: "0x1122334455667788",
+  journalEnabled: true,
 };
 const snapshot = { ...finding, ...latestVersion, finding: { id, author } };
 const meta = {
@@ -77,16 +78,28 @@ test("canonical IDs and deployment checks", async () => {
 test("precision, coordinates, provenance and local citation", async () => {
   respond({ finding, findingVersion: snapshot });
   const current = await client.getFinding(id);
+  assert.equal(current.journalEnabled, true);
   assert.equal(current.latitude, -1.234567);
   assert.equal(current.observedAt, recordId);
   assert.equal(current.latestVersion.blockNumber, recordId);
   assert.equal(current.updatedAt, "2023-11-14T22:13:20.000Z");
   const version = await client.getVersion(snapshot.id);
+  assert.equal(version.journalEnabled, true);
   globalThis.fetch = () => {
     throw Error();
   };
   assert.ok(client.getCitation(version).text.includes(snapshot.id));
 });
+test("standalone mode is explicit and cannot be verified", async () => {
+  const standalone = { ...finding, journalId: "0x0000000000000000", journalEnabled: false };
+  respond({ findings: [standalone] });
+  const page = await client.getFindings({ journalEnabled: false });
+  assert.equal(request.variables.where.journalEnabled, false);
+  assert.equal(page.data[0].journalEnabled, false);
+  respond({ finding: { ...standalone, verified: true } });
+  await assert.rejects(client.getFinding(id), { code: "INVALID_RESPONSE" });
+});
+
 test("variables, filters and lookahead", async () => {
   const extraId = findingId(config, author, "9007199254740994");
   const extra = {

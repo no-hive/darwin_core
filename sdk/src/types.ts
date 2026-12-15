@@ -18,6 +18,7 @@ export interface FindingFilters extends PageOptions {
   name?: string;
   author?: string;
   journalId?: string;
+  journalEnabled?: boolean;
   recordType?: number;
   verified?: boolean;
 }
@@ -30,6 +31,7 @@ interface Observation {
   id: string;
   version: number;
   journalId: string;
+  journalEnabled: boolean;
   name: string;
   confidence: boolean;
   recordType: number;

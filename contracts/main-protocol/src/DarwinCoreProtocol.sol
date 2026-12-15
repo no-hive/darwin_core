@@ -5,6 +5,10 @@ interface IDarwinScoreModule {
     function recordCreated(bytes8 journalId, address owner) external;
 }
 
+interface IScoreStorage {
+    function getDaoExecutor(bytes8 daoId) external view returns (address);
+}
+
 contract DarwinCoreProtocol {
     ///////////////////////////////////////////
     // EVENTS
@@ -14,6 +18,7 @@ contract DarwinCoreProtocol {
         address indexed owner,
         uint256 ticker,
         bytes8 indexed journalId,
+        bool journalEnabled,
         string name,
         bool confidence,
         uint8 recordType,
@@ -40,20 +45,10 @@ contract DarwinCoreProtocol {
         bytes8 indexed journalId
     );
     // forgefmt: disable-next-item
-    event JournalRoleUpdated(
-        bytes8 indexed journalId,
-        address indexed verifier,
-        bool allowed
-    );
-    // forgefmt: disable-next-item
-    event JournalExecutorUpdated(
-        bytes8 indexed journalId,
-        address indexed journalExecutor
-    );
-    // forgefmt: disable-next-item
     event AdministratorInitialized(
         address indexed administrator
     );
+    event ScoreStorageUpdated(address indexed previousStorage, address indexed newStorage);
     // forgefmt: disable-next-item
     event JournalScoreModuleUpdated(
         bytes8 indexed journalId,
@@ -66,13 +61,12 @@ contract DarwinCoreProtocol {
 
     // The core struct to keep the data organized.
     struct Record {
-
-
         // Owner
         address owner;
 
         // Journal
         bytes8 journalId;
+        bool journalEnabled;
 
         // Observation date and time
         uint64 dateAndTime;
@@ -113,15 +107,8 @@ contract DarwinCoreProtocol {
     // ROLES STORAGE
     ///////////////////////////////////////////
 
-    // The administrator is the main Darwin Core Protocol DAO contract.
-    // The DAO contract must deploy this contract to become administrator.
     address public immutable administrator;
-
-    // The journal executor is the DAO contract of the specific journal.
-    mapping(bytes8 => address) public journalExecutor;
-
-    // Each journal has its own list of verifiers.
-    mapping(bytes8 => mapping(address => bool)) public journalRoles;
+    IScoreStorage public scoreStorage;
 
     // Each journal uses its own score module.
     mapping(bytes8 => address) public journalScoreModule;
@@ -130,18 +117,33 @@ contract DarwinCoreProtocol {
     // CONSTRUCTOR
     ///////////////////////////////////////////
 
-    constructor() {
-        administrator = msg.sender;
-        emit AdministratorInitialized(msg.sender);
+    constructor(address admin, address storageAddress) validAddress(admin) {
+        require(storageAddress.code.length != 0, "Invalid Score Storage");
+        administrator = admin;
+        scoreStorage = IScoreStorage(storageAddress);
+        emit AdministratorInitialized(admin);
+        emit ScoreStorageUpdated(address(0), storageAddress);
+    }
+
+    function updateScoreStorage(address storageAddress) external {
+        require(msg.sender == administrator, "Not administrator");
+        require(storageAddress.code.length != 0, "Invalid Score Storage");
+        address previous = address(scoreStorage);
+        scoreStorage = IScoreStorage(storageAddress);
+        emit ScoreStorageUpdated(previous, storageAddress);
     }
 
     ///////////////////////////////////////////
     // MAIN FUNCTIONS
     ///////////////////////////////////////////
 
-    // the function to create a new Record.
-    function updateRecord(
+    /// @notice Create an unverified observation. Standalone observations ignore journalId.
+    /// @param dateAndTime Unix seconds UTC through the current block timestamp.
+    /// @param latitudeE6 WGS 84 latitude in millionths of a degree.
+    /// @param longitudeE6 WGS 84 longitude in millionths of a degree.
+    function createRecord(
         bytes8 journalId,
+        bool journalEnabled,
         string calldata name,
         bool confidence,
         uint8 recordType,
@@ -150,16 +152,23 @@ contract DarwinCoreProtocol {
         int32 latitudeE6,
         int32 longitudeE6,
         uint16 quantity,
-        uint8 method,
-        bool verified
+        uint8 method
     ) external {
-        require(!verified, "New records cannot be verified");
-        address scoreModule = journalScoreModule[journalId];
+        require(latitudeE6 >= -90_000_000 && latitudeE6 <= 90_000_000, "Invalid latitude");
+        require(longitudeE6 >= -180_000_000 && longitudeE6 <= 180_000_000, "Invalid longitude");
+        require(dateAndTime <= block.timestamp, "Future observation");
+        if (journalEnabled) {
+            require(scoreStorage.getDaoExecutor(journalId) != address(0), "Invalid DAO executor");
+        } else {
+            journalId = bytes8(0);
+        }
+        address scoreModule = journalEnabled ? journalScoreModule[journalId] : address(0);
         uint256 ticker = ++personalTicker[msg.sender];
 
         records[msg.sender][ticker] = Record({
             owner: msg.sender,
             journalId: journalId,
+            journalEnabled: journalEnabled,
             dateAndTime: dateAndTime,
             latitudeE6: latitudeE6,
             longitudeE6: longitudeE6,
@@ -167,7 +176,7 @@ contract DarwinCoreProtocol {
             recordType: recordType,
             method: method,
             confidence: confidence,
-            verified: verified,
+            verified: false,
             name: name,
             IPFSLink: IPFSLink
         });
@@ -176,6 +185,7 @@ contract DarwinCoreProtocol {
             msg.sender,
             ticker,
             journalId,
+            journalEnabled,
             name,
             confidence,
             recordType,
@@ -185,7 +195,7 @@ contract DarwinCoreProtocol {
             longitudeE6,
             quantity,
             method,
-            verified
+            false
         );
 
         if (scoreModule != address(0)) {
@@ -193,10 +203,11 @@ contract DarwinCoreProtocol {
         }
     }
 
-    // Verify a record if the caller has the journal role.
+    // Authority follows executor rotation in Score Storage.
     function verify(address owner, uint256 ticker) external validAddress(owner) existingRecord(owner, ticker) {
         Record storage record = records[owner][ticker];
-        require(journalRoles[record.journalId][msg.sender], "Not a verifier");
+        require(record.journalEnabled, "Not a journal record");
+        require(msg.sender == scoreStorage.getDaoExecutor(record.journalId), "Not the journal executor");
         require(!record.verified, "Record already verified");
         record.verified = true;
         emit RecordVerified(owner, ticker, record.journalId, msg.sender);
@@ -205,26 +216,6 @@ contract DarwinCoreProtocol {
     ///////////////////////////////////////////
     // SERVICE FUNCTIONS
     ///////////////////////////////////////////
-
-    // Update the journal roles through its journal executor.
-    function updateJournalRoles(bytes8 journalId, address verifier, bool allowed)
-        external
-        validAddress(verifier)
-        onlyJournalExecutor(journalId)
-    {
-        journalRoles[journalId][verifier] = allowed;
-        emit JournalRoleUpdated(journalId, verifier, allowed);
-    }
-
-    // Assign or update the journal executor.
-    function updateJournalExecutor(bytes8 journalId, address newJournalExecutor)
-        external
-        validAddress(newJournalExecutor)
-    {
-        require(msg.sender == administrator || msg.sender == journalExecutor[journalId], "Not authorized");
-        journalExecutor[journalId] = newJournalExecutor;
-        emit JournalExecutorUpdated(journalId, newJournalExecutor);
-    }
 
     // Assign the journal score module.
     function updateJournalScoreModule(bytes8 journalId, address scoreModule) external onlyJournalExecutor(journalId) {
@@ -238,9 +229,10 @@ contract DarwinCoreProtocol {
         external
         validAddress(owner)
         existingRecord(owner, ticker)
-        onlyJournalExecutor(records[owner][ticker].journalId)
     {
         Record storage record = records[owner][ticker];
+        require(record.journalEnabled, "Not a journal record");
+        require(msg.sender == scoreStorage.getDaoExecutor(record.journalId), "Not the journal executor");
         require(record.verified, "Record is not verified");
         record.verified = false;
         emit VerificationCancelled(owner, ticker, record.journalId);
@@ -261,7 +253,7 @@ contract DarwinCoreProtocol {
     }
 
     modifier onlyJournalExecutor(bytes8 journalId) {
-        require(msg.sender == journalExecutor[journalId], "Not the journal executor");
+        require(msg.sender == scoreStorage.getDaoExecutor(journalId), "Not the journal executor");
         _;
     }
 }

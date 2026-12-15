@@ -63,12 +63,14 @@ export function status(value: unknown): IndexStatus {
   };
 }
 function observation(row: Record<string, unknown>) {
+  check(row.journalEnabled || (row.journalId === "0x0000000000000000" && row.verified === false));
   const observedAt = unsigned(row.observedAt);
   check(BigInt(observedAt) < 2n ** 64n);
   return {
     id: string(row.id),
     version: integer(row.version, 2147483647, 1),
     journalId: bytes(row.journalId, 8),
+    journalEnabled: boolean(row.journalEnabled),
     name: string(row.name),
     confidence: boolean(row.confidence),
     recordType: integer(row.recordType, 255),

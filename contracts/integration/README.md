@@ -5,16 +5,16 @@ Score Storage as a Service (SSAAS), and the Agora Governor together. The
 tests run against the actual protocol, score module, and Score Storage. The
 deployment script remains a placeholder.
 
-## Planned layout
+## Coverage
 
-- `test/ObservationFlow.t.sol`: observation, verification, and score updates.
+- `test/ObservationFlow.t.sol`: journal submission, executor verification, module replacement and score updates.
 - `test/GovernanceFlow.t.sol`: historical voting power preparation from observations.
 - `test/DaoRecognition.t.sol`: recognition paths, cycles, weights, and snapshots.
 - `test/DaoFork.t.sol`: forked scores, configuration, and independent branches.
 - `test/Security.t.sol`: access control and cross-contract abuse scenarios.
 - `test/SystemInvariant.t.sol`: stateful fuzzing and system-wide invariants.
 - `test/GasBenchmarks.t.sol`: gas measurements across realistic system sizes.
-- `script/DeployLocal.s.sol`: local deployment and configuration for development.
+- `script/DeployLocal.s.sol`: placeholder for local deployment.
 
 Integration tests should use real contracts once they are implemented. Any
 temporary mocks should be identified and replaced when their real counterparts

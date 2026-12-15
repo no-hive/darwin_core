@@ -21,3 +21,7 @@ console.log(page.data.map(row => row.id))
 Run `node --env-file=.env example.mjs` for a check against a populated deployment, or `npm run smoke` with exported variables. It checks status, filters, history, and a snapshot against raw GraphQL and prints a citation. For local consumption run `npm install /absolute/path/to/sdk` in the consuming application after building, then import from `darwin-core-sdk`.
 
 See [the SDK guide](../docs/typescript-sdk.mdx) for the API, units and failure modes. The 0.x interface can change.
+
+Run `npm pack` to create a local archive; the prepack step builds and tests it. Install the resulting `.tgz` in a consumer with `npm install /absolute/path/to/darwin-core-sdk-0.1.0.tgz`. The package remains private until its npm name and ownership are confirmed.
+
+Use `journalEnabled` on both findings and versions to distinguish standalone records (false, zero ID) from DAO submissions (true). The ID alone cannot distinguish the modes. Submission does not imply verification. Filter with `client.getFindings({ journalEnabled: false })`. Use a matching reindexed Subgraph. Coordinates use WGS 84 (EPSG:4326). `observedAt` is a decimal string of Unix seconds UTC, from zero through the creation block timestamp inclusive. Older deployments need their own ABI and time conventions. The SDK converts E6 to degrees.

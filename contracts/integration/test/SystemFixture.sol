@@ -14,8 +14,9 @@ abstract contract SystemFixture is Test {
     address internal bob = makeAddr("bob");
 
     function setUp() public virtual {
-        protocol = new DarwinCoreProtocol();
         scoreStorage = new ScoreStorage();
+        protocol = new DarwinCoreProtocol(address(this), address(scoreStorage));
+        vm.warp(200000);
         scoreModule = new DarwinScoreModule(address(protocol), address(scoreStorage));
     }
 
@@ -23,13 +24,12 @@ abstract contract SystemFixture is Test {
         daoId = scoreStorage.createDao(address(this));
         scoreStorage.updateScoreModule(daoId, address(scoreModule), true);
         scoreModule.updateRecordRule(daoId, true, award);
-        protocol.updateJournalExecutor(daoId, address(this));
         protocol.updateJournalScoreModule(daoId, address(scoreModule));
     }
 
     function _record(bytes8 daoId, address author) internal {
         vm.prank(author);
-        protocol.updateRecord(daoId, "Corvus corax", true, 1, "ipfs://record", 123, 10, 20, 1, 1, false);
+        protocol.createRecord(daoId, true, "Corvus corax", true, 1, "ipfs://record", 123, 10, 20, 1, 1);
     }
 
     function _finalize(bytes8 daoId, uint48 timepoint) internal {

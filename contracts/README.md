@@ -7,6 +7,8 @@ dependencies, build output, tests, and Conventional Commit scope.
 | --- | --- | --- |
 | `score-as-a-service/` | `score-as-a-service` | Score-as-a-Service contracts. |
 | `main-protocol/` | `main-protocol` | Darwin Core Protocol contracts. |
+| `integration/` | `repo` | Cross-contract tests. |
+| `darwin-score-module/` | `repo` | Optional awards per journal. |
 | `agora-governor-fork/` | `agora-governor-fork` | Agora Governor fork and adaptations. |
 
 Run Foundry commands from the module directory, for example:

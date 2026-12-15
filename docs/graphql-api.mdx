@@ -35,7 +35,7 @@ The block describes index progress. Even a healthy index may lag behind the netw
 query Search($where: Finding_filter!, $first: Int!) {
   _meta { hasIndexingErrors }
   findings(where: $where, first: $first, orderBy: id, orderDirection: asc) {
-    id author journalId name verified recordType version
+    id author journalId journalEnabled name verified recordType version
   }
 }
 ```
@@ -49,7 +49,7 @@ For a page of 20, request 21 rows. The extra row indicates another page. Pass th
 }
 ```
 
-Combine a case-insensitive name fragment with exact `author`, `journalId`, `recordType` or `verified` filters. Author addresses contain 20 bytes and journal IDs contain 8 bytes.
+Combine a case-insensitive name fragment with exact `journalEnabled`, `author`, `journalId`, `recordType` or `verified` filters. Author addresses contain 20 bytes and journal IDs contain 8 bytes.
 
 ## Read a current record
 
@@ -59,7 +59,7 @@ Pass a returned finding ID as the variable `id`.
 query Current($id: ID!) {
   _meta { hasIndexingErrors }
   finding(id: $id) {
-    id author recordId journalId name confidence recordType ipfsLink
+    id author recordId journalId journalEnabled name confidence recordType ipfsLink
     observedAt latitudeE6 longitudeE6 quantity method verified
     createdAt updatedAt version
     latestVersion { id transactionHash logIndex blockNumber blockHash timestamp }
@@ -86,11 +86,13 @@ Use the ID of a history entry as `id` for an exact snapshot.
 query Snapshot($id: ID!) {
   _meta { hasIndexingErrors }
   findingVersion(id: $id) {
-    id finding { id author } version journalId name confidence recordType
+    id finding { id author } version journalId journalEnabled name confidence recordType
     ipfsLink observedAt latitudeE6 longitudeE6 quantity method verified
     transactionHash logIndex blockNumber blockHash timestamp
   }
 }
 ```
 
-The [entity schema](https://github.com/no-hive/darwin_core/blob/staging/subgraph/schema.graphql) defines stored fields. Inspect the deployed query schema in its playground for generated filters and ordering. Preserve Graph BigInt strings exactly. Coordinates use millionths of a degree. Block timestamps use Unix seconds. The observation value is the contract's raw `dateAndTime`.
+The [entity schema](https://github.com/no-hive/darwin_core/blob/staging/subgraph/schema.graphql) defines stored fields. Inspect the deployed query schema in its playground for generated filters and ordering. Preserve Graph BigInt strings exactly. Coordinates use millionths of a degree. Block timestamps use Unix seconds. Coordinates use WGS 84 (EPSG:4326). `observedAt` is a decimal string of Unix seconds UTC, from zero through the creation block timestamp inclusive. Older deployments need their own ABI and time conventions.
+
+Use `journalEnabled` on both findings and versions to distinguish standalone records (false, zero ID) from DAO submissions (true). The ID alone cannot distinguish the modes. Submission does not imply verification.

@@ -15,7 +15,7 @@ contract RecordHandler {
     }
 
     function createRecord() external {
-        protocol.updateRecord(journal, "Corvus corax", true, 1, "ipfs://record", 123, 10, 20, 1, 1, false);
+        protocol.createRecord(journal, true, "Corvus corax", true, 1, "ipfs://record", 123, 10, 20, 1, 1);
         ++recordsCreated;
     }
 }

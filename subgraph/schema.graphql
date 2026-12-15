@@ -3,6 +3,7 @@ type Finding @entity(immutable: false) {
   recordId: BigInt!
   author: Bytes!
   journalId: Bytes!
+  journalEnabled: Boolean!
   name: String!
   confidence: Boolean!
   recordType: Int!
@@ -24,6 +25,7 @@ type FindingVersion @entity(immutable: true) {
   finding: Finding!
   version: Int!
   journalId: Bytes!
+  journalEnabled: Boolean!
   name: String!
   confidence: Boolean!
   recordType: Int!

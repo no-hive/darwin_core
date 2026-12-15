@@ -22,11 +22,11 @@ Public interfaces and content management live in [`frontend/`](frontend/).
 
 Independent Foundry projects live in [`contracts/`](contracts/).
 
-- [`main-protocol/`](contracts/main-protocol/) — the Darwin Core Protocol contract for observation records, journals, and verification.
-- [`score-as-a-service/`](contracts/score-as-a-service/) — the planned shared storage for DAO scores, recognition, and historical snapshots; currently a contract outline.
-- [`darwin-score-module/`](contracts/darwin-score-module/) — the planned connection between Darwin Core activity and DAO score rules; currently a contract outline.
+- [`main-protocol/`](contracts/main-protocol/) — the Darwin Core Protocol contract for standalone observations and DAO journals with executor verification.
+- [`score-as-a-service/`](contracts/score-as-a-service/) — DAO executors, scores, recognition and historical snapshots.
+- [`darwin-score-module/`](contracts/darwin-score-module/) — optional scoring for new journal records.
 - [`agora-governor-fork/`](contracts/agora-governor-fork/) — the Agora Governor core and its dependencies for DAO proposals, voting, and timelock execution.
-- [`integration/`](contracts/integration/) — planned cross-contract test scenarios and local deployment; currently placeholders.
+- [`integration/`](contracts/integration/) — cross-contract tests through voting snapshots. Governor execution remains pending.
 
 ### Read-only data access
 
