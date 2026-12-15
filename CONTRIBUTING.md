@@ -14,7 +14,7 @@ Use the format `type(scope): description`, with an imperative description and a 
 
 Supported types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, and `revert`. Use `!` after the scope for breaking changes and explain them in the commit body.
 
-Each commit covers one scope: `web`, `app`, `tools`, `studio`, `score-as-a-service`, `main-protocol`, `agora-governor-fork`, `subgraph`, `sdk`, `docs`, or `repo` for repository-wide configuration. Use `repo` for shared deployment configuration in `deployments/`. Split work touching multiple scopes into separate commits. Review the staged changes to verify the scope: the message hook validates the format, not the meaning of the changes.
+Each commit covers one scope: `web`, `app`, `tools`, `studio`, `score-as-a-service`, `main-protocol`, `agora-governor-fork`, `darwin-score-module`, `wallets`, `integration`, `packages`, `subgraph`, `sdk`, `docs`, or `repo` for repository-wide configuration. Use `repo` for shared deployment configuration in `deployments/`. Split work touching multiple scopes into separate commits. Review the staged changes to verify the scope: the message hook validates the format, not the meaning of the changes.
 
 Enable the local commit hook and template after cloning:
 
@@ -49,13 +49,46 @@ frontend workflows when updating branch protection.
 
 Code is distributed under the [MIT License](LICENSE). Original project images are subject to the separate [image license](IMAGE-LICENSE.md). Third-party dependencies and assets retain their own licenses.
 
-## Releases and changelog
+## Versioning
 
-Publish a GitHub Release for each module separately. Use a tag in the form
-`<module>/vMAJOR.MINOR.PATCH`, for example `app/v1.2.0`. Supported modules are
-`web`, `app`, `tools`, `studio`, `main-protocol`, `score-as-a-service`,
-`darwin-score-module`, `agora-governor-fork`, `integration`, `subgraph`, `sdk`, `docs`, `packages`,
-and `repo`. Versions belong to their respective modules.
+Use [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
+Each commit scope has its own sequence of GitHub Releases. The project
+(`repo`) also takes the largest change across all scopes in the batch.
+For example, a new App feature and an SDK fix can produce `app/v0.1.0`,
+`sdk/v0.0.1` and `repo/v0.1.0` together. A module release alone never
+replaces the project badge. The badge starts at `00.00.00` before the
+first project release and pads each part to at least two digits.
+Tags and the manifest use ordinary numbers without leading zeros.
+
+| Commit | Change | Example |
+| --- | --- | --- |
+| `!` after the scope or a `BREAKING CHANGE:` footer | Major for incompatible public behavior, ABI or API | 1.3.7 → 2.0.0 |
+| `feat` | Minor for a compatible feature | 1.3.7 → 1.4.0 |
+| `fix`, `perf`, `revert` | Patch for a compatible correction | 1.3.7 → 1.3.8 |
+
+Other commit types have no effect unless marked as breaking. This policy
+applies from 0.0.0, so the first major bump reaches 1.0.0. Mark a change
+as breaking whenever existing consumers need to migrate. Never reuse a
+published version. Keep scoped commits when merging into `main`.
+
+## Automated releases
+
+The Versions workflow reads non-merge commits on `main` since the `through`
+commit in [the version manifest](.github/versions.json). It updates one
+`changelog/versions` pull request with the proposed numbers, README and
+changelog. Each affected module advances once. Review the changes and
+merge after CI passes. Merging publishes the listed GitHub Releases at
+the merge commit. Keep the manifest in release PRs only. Use the Versions
+workflow on `main` to retry a failed run before merging further changes.
+The changelog records the preparation date for automated releases.
+Publishing uses the workflow token, so the release event does not start
+a second changelog PR.
+
+## Manual releases and changelog
+
+For a manual GitHub Release use `<scope>/vMAJOR.MINOR.PATCH`, for example
+`app/v1.2.0`. The [commit scopes](#commits) define valid prefixes.
+Publish `repo/vMAJOR.MINOR.PATCH` for a project release.
 
 Write the release description in English as one or more plain-text bullet points,
 with each point on one line starting with `- `. Describe the changes relevant to
@@ -68,7 +101,7 @@ rerunning the original workflow uses its original event data. Editing a release 
 entry automatically. Resolve conflicts between simultaneous changelog pull
 requests before merging.
 
-The repository secret `CHANGELOG_PR_TOKEN` must contain a fine-grained personal
+Both release workflows open PRs. The repository secret `CHANGELOG_PR_TOKEN` must contain a fine-grained personal
 access token with repository Contents and Pull
 requests read/write permissions. The identity must be allowed to create pull
 requests, and repository Actions settings must allow it. Use an identity whose
