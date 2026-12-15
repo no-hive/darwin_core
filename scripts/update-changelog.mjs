@@ -1,11 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const modules = new Map([
-  ['web', 'Web'], ['app', 'App'], ['tools', 'Tools'], ['studio', 'Studio'],
-  ['main-protocol', 'Main Protocol'], ['score-as-a-service', 'Score as a Service'],
-  ['darwin-score-module', 'Darwin Score Module'], ['agora-governor-fork', 'Agora Governor Fork'],
-  ['integration', 'Integration'], ['subgraph', 'Subgraph'], ['sdk', 'SDK'], ['docs', 'Docs'], ['packages', 'Packages'], ['repo', 'Repository'],
-]);
+import { modules, displayVersion } from './versions.mjs';
 
 const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
 const release = event.release;
@@ -37,10 +32,16 @@ if (content.includes(marker)) {
   console.log(`Added ${module}/${version}.`);
 }
 
-// Once a stable release exists, Shields can follow subsequent releases by date.
-const readme = readFileSync('README.md', 'utf8');
-const updated = readme.replace(
-  'https://img.shields.io/badge/latest%20version-unreleased-lightgrey?style=flat',
-  'https://img.shields.io/github/v/release/no-hive/darwin_core?label=latest%20version&sort=date&style=flat'
-);
-if (updated !== readme) writeFileSync('README.md', updated);
+// A backport or module release must not move the project badge backwards.
+if (module === 'repo') {
+  const readme = readFileSync('README.md', 'utf8');
+  const badge = /latest%20version-(\d+\.\d+\.\d+)-(?:lightgrey|blue)/;
+  const current = readme.match(badge)?.[1];
+  if (!current) throw new Error('Missing project version badge');
+  const previous = current.split('.').map(BigInt);
+  const delta = [major, minor, patch].map((part, i) => BigInt(part) - previous[i]);
+  if (delta.find(value => value !== 0n) > 0n) {
+    const updated = readme.replace(badge, `latest%20version-${displayVersion(version.slice(1))}-blue`);
+    writeFileSync('README.md', updated);
+  }
+}
