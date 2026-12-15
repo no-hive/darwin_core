@@ -41,6 +41,7 @@ jobs:
         with:
           filters: |
             web:
+              - 'contracts/**'
               - 'frontend/web/**'
               - 'frontend/app/**'
               - 'frontend/tools/**'
@@ -79,6 +80,7 @@ jobs:
               - '.github/workflows/ci.yml'
             integration:
               - 'contracts/integration/**'
+              - 'contracts/wallets/**'
               - 'contracts/main-protocol/**'
               - 'contracts/score-as-a-service/**'
               - 'contracts/darwin-score-module/**'
@@ -106,7 +108,18 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install Pillow==13.0.0
       - run: npm ci --no-audit --no-fund
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.10.1
+      - run: node ../../contracts/integration/prepare-group.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: group-${{ github.sha }}
+          path: contracts/integration/out/group.json
+          if-no-files-found: error
       - run: npm run build
+        env:
+          DWC_INCLUDE_GROUP: true
       - run: npm run check
       - run: node --test qa/publication.test.mjs
 
@@ -251,6 +264,12 @@ jobs:
         working-directory: contracts/agora-governor-fork
         # Preserve upstream formatting; some parameterized tests do not use the testFuzz prefix.
         run: forge test --no-match-test '^invariant_' --fuzz-runs 1
+      - name: Wallet accounts
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.changes.outputs.integration == 'true'
+        working-directory: contracts/wallets
+        run: |
+          forge fmt --check
+          forge test
       - name: Integration formatting
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.changes.outputs.integration == 'true'
         working-directory: contracts/integration
