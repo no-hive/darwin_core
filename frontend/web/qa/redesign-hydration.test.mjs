@@ -1,3 +1,4 @@
+import {coveragePlugins} from './app-coverage.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -5,7 +6,7 @@ import {readFile} from 'node:fs/promises';
 import {build} from 'esbuild';
 import {JSDOM} from 'jsdom';
 // DOM integration coverage; this does not replace browser visual acceptance.
-await build({stdin:{contents:"export {Application} from './../app/src/Application';export {createLocalRepository} from './../app/src/repository';",resolveDir:process.cwd(),loader:'tsx'},nodePaths:[path.resolve('node_modules')],bundle:true,platform:'node',format:'esm',packages:'external',jsx:'automatic',outfile:'.migration/qa-redesign-hydration.mjs',logLevel:'silent'});
+await build({plugins:coveragePlugins,stdin:{contents:"export {Application} from './../app/src/Application';export {createLocalRepository} from './../app/src/repository';",resolveDir:process.cwd(),loader:'tsx'},nodePaths:[path.resolve('node_modules')],bundle:true,platform:'node',format:'esm',packages:'external',jsx:'automatic',outfile:'.migration/qa-redesign-hydration.mjs',logLevel:'silent'});
 const initial=new JSDOM('<!doctype html><html><body></body></html>',{url:'https://example.test/',pretendToBeVisual:true});
 globalThis.window=initial.window;globalThis.document=initial.window.document;globalThis.IS_REACT_ACT_ENVIRONMENT=true;
 const React=await import('react');const {hydrateRoot}=await import('react-dom/client');

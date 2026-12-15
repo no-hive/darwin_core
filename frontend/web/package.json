@@ -44,6 +44,8 @@
     "astro": "7.4.12",
     "esbuild": "0.28.2",
     "html-react-parser": "6.1.9",
+    "istanbul-lib-coverage": "^3.2.2",
+    "istanbul-lib-instrument": "^6.0.3",
     "jsdom": "31.0.1",
     "linkedom": "^0.18.15",
     "pako": "3.0.2",
