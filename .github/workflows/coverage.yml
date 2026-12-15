@@ -1,0 +1,66 @@
+name: Main Protocol coverage
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - 'contracts/main-protocol/**'
+      - 'scripts/main-protocol-coverage.py'
+      - '.github/workflows/coverage.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    outputs:
+      badge: ${{ steps.report.outputs.badge }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.10.1
+      - id: report
+        working-directory: contracts/main-protocol
+        run: |
+          forge coverage --ir-minimum --exclude-tests --no-match-coverage '^(lib|script)/' \
+            --report lcov --report-file "$RUNNER_TEMP/main.lcov"
+          badge=$(python3 ../../scripts/main-protocol-coverage.py "$RUNNER_TEMP/main.lcov")
+          echo "badge=$badge" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: coverage
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: main-protocol-badge
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update only the coverage JSON on gh-pages
+        env:
+          BADGE: ${{ needs.coverage.outputs.badge }}
+        run: |
+          refs=$(git ls-remote origin refs/heads/main refs/heads/gh-pages)
+          if [[ $(awk '$2=="refs/heads/main" {print $1}' <<< "$refs") != "$GITHUB_SHA" ]]; then
+            echo "Skipping superseded main commit"
+            exit 0
+          fi
+          parents=()
+          if grep -q 'refs/heads/gh-pages$' <<< "$refs"; then
+            git fetch --depth=1 origin refs/heads/gh-pages
+            git read-tree FETCH_HEAD
+            parents=(-p FETCH_HEAD)
+          else
+            git read-tree --empty
+          fi
+          blob=$(printf '%s\n' "${BADGE:?Missing coverage}" | git hash-object -w --stdin)
+          git update-index --add --cacheinfo "100644,$blob,coverage/main-protocol.json"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit=$(git commit-tree "$(git write-tree)" "${parents[@]}" -m "ci(main-protocol): publish coverage for ${GITHUB_SHA:0:12}")
+          git push origin "$commit:refs/heads/gh-pages"

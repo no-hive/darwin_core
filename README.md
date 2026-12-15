@@ -2,8 +2,14 @@
 
 # Darwin Core Protocol
 
+[![License](https://img.shields.io/github/license/no-hive/darwin_core?style=flat&color=purple)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/no-hive/darwin_core/main?style=flat&color=blue)](https://github.com/no-hive/darwin_core/commits/main/)
+[![CI](https://github.com/no-hive/darwin_core/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/no-hive/darwin_core/actions/workflows/ci.yml?query=branch%3Amain)
+
 Darwin Core is a monorepo for the Darwin Core Protocol website, application,
 tools, content studio, and smart-contract modules.
+
+CI selects checks by changed paths. [Main Protocol coverage](.github/workflows/coverage.yml) measures line coverage only for production Solidity in `contracts/main-protocol/src/`. A failed run leaves the last published result in place.
 
 Development takes place on `staging`; reviewed changes reach `main` through a pull request. See [Contributing](CONTRIBUTING.md) for the branch and release workflow.
 
