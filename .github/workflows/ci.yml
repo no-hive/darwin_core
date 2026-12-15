@@ -182,6 +182,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.10.1
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -193,6 +196,7 @@ jobs:
         working-directory: subgraph
         run: |
           npm ci
+          (cd ../contracts/main-protocol && forge inspect DarwinCoreProtocol abi --json) | node check-abi.mjs
           npm run configure
           git diff --exit-code -- subgraph.yaml
           npm run build
