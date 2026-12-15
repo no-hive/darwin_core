@@ -12,30 +12,27 @@ contract ObservationFlowTest is Test {
     ScoreStorage internal scoreStorage;
     bytes8 internal journalId;
     address internal author = makeAddr("author");
-    address internal verifier = makeAddr("verifier");
 
     function setUp() public {
-        protocol = new DarwinCoreProtocol();
         scoreStorage = new ScoreStorage();
+        protocol = new DarwinCoreProtocol(address(this), address(scoreStorage));
+        vm.warp(200000);
         scoreModule = new DarwinScoreModule(address(protocol), address(scoreStorage));
         journalId = scoreStorage.createDao(address(this));
         scoreStorage.updateScoreModule(journalId, address(scoreModule), true);
         scoreModule.updateRecordRule(journalId, true, 1);
-        protocol.updateJournalExecutor(journalId, address(this));
         protocol.updateJournalScoreModule(journalId, address(scoreModule));
-        protocol.updateJournalRoles(journalId, verifier, true);
     }
 
     function test_RecordCreationUpdatesScoreAndVerificationDoesNot() public {
         _createRecord();
         _createRecord();
         assertEq(scoreStorage.getScore(journalId, author), 2);
-        vm.prank(verifier);
         protocol.verify(author, 1);
         assertEq(scoreStorage.getScore(journalId, author), 2);
         protocol.cancelVerification(author, 1);
         assertEq(scoreStorage.getScore(journalId, author), 2);
-        assertEq(scoreStorage.getScore(journalId, verifier), 0);
+        assertEq(scoreStorage.getScore(journalId, address(this)), 0);
     }
 
     function test_OnlyProtocolCanAwardScore() public {
@@ -63,12 +60,11 @@ contract ObservationFlowTest is Test {
         scoreStorage.updateScoreModule(otherDao, address(scoreModule), true);
         vm.prank(otherExecutor);
         scoreModule.updateRecordRule(otherDao, true, 7);
-        protocol.updateJournalExecutor(otherDao, otherExecutor);
         vm.prank(otherExecutor);
         protocol.updateJournalScoreModule(otherDao, address(scoreModule));
         _createRecord();
         vm.prank(author);
-        protocol.updateRecord(otherDao, "Corvus corax", true, 2, "ipfs://record", 123456, -123, 456, 3, 4, false);
+        protocol.createRecord(otherDao, true, "Corvus corax", true, 2, "ipfs://record", 123456, -123, 456, 3, 4);
         assertEq(scoreStorage.getScore(journalId, author), 1);
         assertEq(scoreStorage.getScore(otherDao, author), 7);
         vm.expectRevert("Not the DAO executor");
@@ -115,13 +111,31 @@ contract ObservationFlowTest is Test {
         assertEq(scoreStorage.getScore(journalId, author), 0);
         scoreStorage.updateScoreModule(journalId, address(scoreModule), true);
         _createRecord();
-        vm.prank(verifier);
         protocol.verify(author, 1);
         assertEq(scoreStorage.getScore(journalId, author), 1);
     }
 
+    function test_ModuleReplacementKeepsAwardsAndOtherJournals() public {
+        bytes8 other = scoreStorage.createDao(address(this));
+        scoreStorage.updateScoreModule(other, address(scoreModule), true);
+        scoreModule.updateRecordRule(other, true, 7);
+        protocol.updateJournalScoreModule(other, address(scoreModule));
+        _createRecord();
+        DarwinScoreModule next = new DarwinScoreModule(address(protocol), address(scoreStorage));
+        scoreStorage.updateScoreModule(journalId, address(next), true);
+        next.updateRecordRule(journalId, true, 3);
+        protocol.updateJournalScoreModule(journalId, address(next));
+        _createRecord();
+        protocol.updateJournalScoreModule(journalId, address(0));
+        _createRecord();
+        assertEq(scoreStorage.getScore(journalId, author), 4);
+        vm.prank(author);
+        protocol.createRecord(other, true, "Bird", true, 1, "", 0, 0, 0, 1, 1);
+        assertEq(scoreStorage.getScore(other, author), 7);
+    }
+
     function _createRecord() internal {
         vm.prank(author);
-        protocol.updateRecord(journalId, "Corvus corax", true, 2, "ipfs://record", 123456, -123, 456, 3, 4, false);
+        protocol.createRecord(journalId, true, "Corvus corax", true, 2, "ipfs://record", 123456, -123, 456, 3, 4);
     }
 }

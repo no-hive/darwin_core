@@ -28,8 +28,6 @@ contract SecurityTest is SystemFixture {
         assertEq(scoreStorage.getScore(journal, alice), 0);
         scoreStorage.updateScoreModule(journal, address(scoreModule), true);
         _record(journal, alice);
-        protocol.updateJournalRoles(journal, bob, true);
-        vm.prank(bob);
         protocol.verify(alice, 1);
     }
 }
