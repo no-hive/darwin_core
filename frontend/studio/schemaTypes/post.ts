@@ -20,7 +20,9 @@ export const post = defineType({
       const id = (context.document?._id || '').replace(/^drafts\./, '')
       const count = await context.getClient({apiVersion: '2026-11-26'}).fetch('count(*[_type == "post" && locale == $locale && slug.current == $slug && !(_id in [$id, $draft])])', {locale: context.document?.locale, slug, id, draft: `drafts.${id}`})
       return count === 0
-    }}, validation: (rule) => rule.required()}),
+    }}, validation: (rule) => rule.required().custom((slug) =>
+      /^[a-zA-Z0-9_-]+$/.test(slug?.current || '') || 'Use letters, numbers, hyphens or underscores in the URL.'
+    )}),
     defineField({name: 'publishedAt', type: 'datetime', initialValue: () => new Date().toISOString(), validation: (rule) => rule.required()}),
     defineField({name: 'cover', type: 'image', options: {hotspot: true}, validation: (rule) => rule.required(), fields: [
       defineField({name: 'alt', title: 'Alternative text', type: 'string', validation: (rule) => rule.required()}),
@@ -28,6 +30,10 @@ export const post = defineType({
     ]}),
     defineField({name: 'seoTitle', title: 'SEO title', type: 'string'}),
     defineField({name: 'seoDescription', title: 'SEO description', type: 'text', rows: 3}),
+    defineField({name: 'socialTitle', title: 'Social card title', type: 'string', description: 'Optional short title printed on the sharing card. Defaults to the article title.'}),
+    defineField({name: 'socialImage', title: 'Social card image', type: 'image', options: {hotspot: true}, description: 'Optional image for sharing cards. Defaults to the cover. Set the crop and focal point for a wide card.', fields: [
+      defineField({name: 'alt', title: 'Alternative text', type: 'string'}),
+    ]}),
     defineField({name: 'sources', type: 'array', of: [defineArrayMember({name: 'source', type: 'object', fields: [defineField({name: 'label', type: 'string', validation: (rule) => rule.required()}), defineField({name: 'url', type: 'url', validation: (rule) => rule.required().uri({scheme: ['http', 'https']})})]})]}),
     defineField({name: 'body', type: 'array', validation: (rule) => rule.required().min(1), of: [
       defineArrayMember({type: 'block', styles: [
