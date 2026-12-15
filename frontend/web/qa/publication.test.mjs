@@ -66,6 +66,13 @@ test('All public HTML, cards, sitemaps and Markdown agree',async () => {
     assert.match(html.headers.get('link'),/text\/markdown/);
     const {document} = parseHTML(await html.text());
     const meta = name => document.querySelector('meta[property="'+name+'"],meta[name="'+name+'"]')?.content;
+    assert.equal(document.querySelector('link[rel="canonical"]')?.href,url);
+    assert.ok(document.querySelector('title')?.textContent.trim(),url);
+    assert.ok(meta('description'),url);
+    assert.ok(meta('og:type'),url);
+    assert.equal(meta('og:image:width'),'1200');
+    assert.equal(meta('og:image:height'),'630');
+    assert.ok(!/noindex/i.test(meta('robots') || ''),url);
     assert.equal(meta('og:url'),url);
     assert.equal(meta('og:image'),meta('twitter:image'));
     assert.equal(meta('twitter:card'),'summary_large_image');
