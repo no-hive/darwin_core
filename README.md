@@ -7,21 +7,19 @@
 [![Latest version](https://img.shields.io/badge/latest%20version-00.00.00-lightgrey?style=flat)](https://github.com/no-hive/darwin_core/releases)
 
 [![Build](https://img.shields.io/github/actions/workflow/status/no-hive/darwin_core/ci.yml?branch=main&label=build&style=flat)](https://github.com/no-hive/darwin_core/actions/workflows/ci.yml?query=branch%3Amain)
-[![contracts - tests - coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fno-hive%2Fdarwin_core%2Fgh-pages%2Fcoverage%2Fcontracts.json&label=contracts%20-%20tests%20-%20coverage&style=flat)](https://github.com/no-hive/darwin_core/actions/workflows/coverage.yml?query=branch%3Amain)
-[![app - tests - coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fno-hive%2Fdarwin_core%2Fgh-pages%2Fcoverage%2Fapp.json&label=app%20-%20tests%20-%20coverage&style=flat)](https://github.com/no-hive/darwin_core/actions/workflows/coverage.yml?query=branch%3Amain)
+[![Tests - coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fno-hive%2Fdarwin_core%2Fgh-pages%2Fcoverage%2Fproject.json&style=flat)](https://github.com/no-hive/darwin_core/actions/workflows/coverage.yml?query=branch%3Amain)
 
 Darwin Core is a monorepo for the Darwin Core Protocol website, application,
 tools, content studio, and smart-contract modules.
 
 The [project version](CONTRIBUTING.md#versioning) tracks the whole repository. Each module also has its own release history.
 
-Builds and checks run according to the paths changed. [Coverage](.github/workflows/coverage.yml)
-shows the last successfully published line coverage on `main`.
-
-- **Contracts** combines Foundry unit and integration tests across
-  `contracts/*/src`, counting each executable Solidity line once.
-- **App** measures TypeScript and TSX in `frontend/app/src` with the catalog
-  tests and React hydration checks for every generated App route.
+Builds and checks depend on the paths changed. The coverage badge shows the
+last successful measurement on `main` across Contracts, App, Web, Tools,
+Studio, SDK and Subgraph. It divides the total number of covered lines by
+the total number of executable lines in those modules.
+[Coverage runs](https://github.com/no-hive/darwin_core/actions/workflows/coverage.yml?query=branch%3Amain)
+show the breakdown by module.
 
 Development takes place on `staging`; reviewed changes reach `main` through a pull request. See [Contributing](CONTRIBUTING.md) for the branch and release workflow.
 
