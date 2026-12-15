@@ -81,7 +81,10 @@ export function GroupLauncher({locale}:{locale:Locale}){
   if(await s.registry.walletAccount(s.signer.address)!==s.id)throw Error('Reconnect your wallet.');
   const factory=new s.eth.ContractFactory(artifact.abi,artifact.bytecode,s.signer);
   setBusy('Confirm group creation in your wallet…');
-  const contract=await factory.deploy(s.config.registry,s.config.moduleAddress,title.trim(),description.trim(),ids);
+  const args=[s.config.registry,s.config.moduleAddress,title.trim(),description.trim(),ids];
+  const tx=await factory.getDeployTransaction(...args);
+  if(s.eth.dataLength(tx.data)>49152)throw Error('Group exceeds the network deployment limit. Reduce the founder list or description.');
+  const contract=await factory.deploy(...args);
   setReceipt(contract.deploymentTransaction()!.hash);
   setBusy('Waiting for the group to be deployed…');
   await contract.waitForDeployment();
