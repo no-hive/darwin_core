@@ -59,6 +59,7 @@
   "dependencies": {
     "@portabletext/to-html": "^6.0.0",
     "@sanity/image-url": "^2.2.0",
+    "ethers": "^6.17.0",
     "highlight.js": "^11.12.0"
   }
 }
