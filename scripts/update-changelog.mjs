@@ -36,3 +36,11 @@ if (content.includes(marker)) {
   writeFileSync(path, content);
   console.log(`Added ${module}/${version}.`);
 }
+
+// Once a stable release exists, Shields can follow subsequent releases by date.
+const readme = readFileSync('README.md', 'utf8');
+const updated = readme.replace(
+  'https://img.shields.io/badge/latest%20version-unreleased-lightgrey?style=flat',
+  'https://img.shields.io/github/v/release/no-hive/darwin_core?label=latest%20version&sort=date&style=flat'
+);
+if (updated !== readme) writeFileSync('README.md', updated);
