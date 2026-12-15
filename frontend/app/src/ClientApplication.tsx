@@ -1,13 +1,11 @@
 import {useEffect,useState,useSyncExternalStore,type ComponentType,type MouseEvent} from 'react';
-import {MantineProvider,createTheme} from '@mantine/core';
+import {AppFrame} from './AppFrame';
 import {createLocalRepository,type AppRepository} from './repository';
 import {useAppLocation} from './location';
 import type {Bootstrap} from './types';
 
 type RouteView=ComponentType<any>;
 type RouteLoader=(route:string)=>Promise<RouteView>;
-const theme=createTheme({fontFamily:'Albert Sans, system-ui, sans-serif',headings:{fontFamily:'Albert Sans, system-ui, sans-serif',fontWeight:'600'},primaryColor:'forest',primaryShade:6,autoContrast:true,luminanceThreshold:0.3,black:'#020f08',white:'#efffe8',colors:{forest:['#f5ffd9','#ecffb0','#e3ff86','#dbff5c','#d3ff33','#cdff19','#c7ff00','#b1e300','#9bc700','#85ab00'],dark:['#efffe8','#b6ceba','#83a68d','#326347','#1d5033','#143321','#0b2115','#06190e','#020f08','#010a05']},defaultRadius:'xs',components:{Button:{defaultProps:{size:'sm'}},Modal:{defaultProps:{zIndex:400,portalProps:{target:'#mantine-portal-root'}}},Menu:{defaultProps:{withinPortal:false}}}});
-const paletteVariables=()=>({variables:{},light:{},dark:{'--mantine-color-body':'#020f08','--mantine-color-text':'#efffe8','--mantine-color-dimmed':'#83a68d','--mantine-color-anchor':'#c7ff00','--mantine-color-bright':'#efffe8','--mantine-color-border':'#1d5033','--mantine-color-default':'#0b2115','--mantine-color-default-hover':'#143321','--mantine-color-default-color':'#efffe8','--mantine-color-default-border':'#1d5033','--mantine-color-placeholder':'#83a68d'}});
 
 export function ClientApplication({bootstrap,initialView,loadRoute,repository:provided}:{bootstrap:Bootstrap;initialView:RouteView;loadRoute:RouteLoader;repository?:AppRepository}){
  const [repository]=useState(()=>provided||createLocalRepository(bootstrap.seed,bootstrap.locale));
@@ -34,7 +32,7 @@ export function ClientApplication({bootstrap,initialView,loadRoute,repository:pr
   const target=new URL(link.href,window.location.href);if(target.origin!==window.location.origin||!target.pathname.startsWith(`/${locale}/app/`))return;
   event.preventDefault();navigate(target.pathname+target.search+target.hash);if(target.pathname!==location.pathname)window.scrollTo({top:0,behavior:'instant'});
  };
- return <MantineProvider theme={theme} forceColorScheme="dark" cssVariablesResolver={paletteVariables} cssVariablesSelector=".mantine-app" deduplicateCssVariables={false} withGlobalClasses={false} getRootElement={()=>document.querySelector<HTMLElement>('[data-app-react]')||undefined}>
-  <div className="mantine-app-content" onClick={click}><View repository={repository} locale={locale} location={location} navigate={navigate} articles={bootstrap.articles||[]} now={now}/><div id="mantine-portal-root"/></div>
- </MantineProvider>;
+ return <AppFrame locale={locale} onClick={click}>
+   <View repository={repository} locale={locale} location={location} navigate={navigate} articles={bootstrap.articles||[]} now={now}/>
+ </AppFrame>;
 }
