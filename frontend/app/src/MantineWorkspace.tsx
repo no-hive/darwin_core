@@ -1,3 +1,4 @@
+import {GroupLauncher} from './GroupLauncher';
 import {shortFindingId} from '../../web/src/site/app/public-identifiers.mjs';
 import {feedEvents} from './feed';
 import {Table} from './DataTable';
@@ -21,6 +22,7 @@ interface Props {repository:AppRepository;locale:Locale;location:LocationState;n
 export function MantineWorkspace({repository,locale,location,navigate,articles,now}:Props){
  const app=repository.model,c=COPY[locale],route=location.pathname.replace(/^\/(en|es)\//,''),params=new URLSearchParams(location.search);
  const [notice,setNotice]=useState(''),[view,setView]=useState('list'),[peek,setPeek]=useState<string|null>(null),[query,setQuery]=useState(params.get('q')||''),[suggest,setSuggest]=useState(false),[vote,setVote]=useState(''),[attach,setAttach]=useState('');
+
  useEffect(()=>{setQuery(new URLSearchParams(location.search).get('q')||'');setSuggest(false);setPeek(null);setNotice('');setVote('');setAttach('');},[location.pathname,location.search]);
  useEffect(()=>{if(location.hash==='#contribute')navigate(`/${locale}/app/records/new/${location.search}`);},[location.hash]);
  useEffect(()=>{const outside=(event:PointerEvent)=>{if(!(event.target as HTMLElement).closest('.explorer-search'))setSuggest(false);};document.addEventListener('pointerdown',outside);return()=>document.removeEventListener('pointerdown',outside);},[]);
@@ -59,7 +61,7 @@ export function MantineWorkspace({repository,locale,location,navigate,articles,n
   body=record?<><Anchor component="button" onClick={()=>go('app/records/')} size="sm" mb="lg">← {c.records}</Anchor><FindingDetail record={record} repository={repository} locale={locale}/></>:<Empty missingFinding>{c.unknown}</Empty>;
  }else if(route==='app/groups/'){
   const mine=app.search({categories:['groups'],scope:'mine'}),recommended=app.search({categories:['groups'],scope:'discover'});
-  body=<div><div className="groups-directory"><Heading title={c.groups} description={c.groupsIntro}/><section><Group className="section-count-heading" justify="space-between" mb="md"><Title order={2}>{c.myGroups}</Title><Badge className="data-count">{mine.length}</Badge></Group>{groupTable(mine)}</section><section style={{marginTop:32}}><Group className="section-count-heading" justify="space-between" mb="md"><Title order={2}>{c.discover}</Title><Badge className="data-count">{recommended.length}</Badge></Group>{groupTable(recommended)}</section></div></div>;
+  body=<div><div className="groups-directory"><Heading title={c.groups} description={c.groupsIntro}/><section><Group className="section-count-heading" justify="space-between" mb="md"><Title order={2}>{c.myGroups}</Title><Badge className="data-count">{mine.length}</Badge></Group>{groupTable(mine)}</section><section style={{marginTop:32}}><Group className="section-count-heading" justify="space-between" mb="md"><Title order={2}>{c.discover}</Title><Badge className="data-count">{recommended.length}</Badge></Group>{groupTable(recommended)}<GroupLauncher locale={locale}/></section></div></div>;
 
  }else if(/^app\/groups\/[^/]+\/proposals\//.test(route)){
   const parts=route.split('/'),proposal=app.proposals().find((p:any)=>p.id===parts[4]&&p.groupId===parts[2]);
