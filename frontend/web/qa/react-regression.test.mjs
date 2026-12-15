@@ -1,3 +1,5 @@
+import path from 'node:path';
+import {routes as pages,locales} from './routes.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -53,10 +55,9 @@ test('repository preserves both keys, permissions, validation, subscriptions and
  storage.setItem('dwc-connected-prototype-v1',JSON.stringify({version:PROTOTYPE.version,records:[valid]}));loaded.restore(storage);assert.equal(loaded.model.records().length,5,'Valid leap day survives restore');
 });
 
-for(const locale of ['en','es']){
+for(const locale of locales){
  test(`${locale}: hydrate every App route without client recovery`,async()=>{
-  const sitemap=await readFile('dist/sitemap.xml','utf8');
-  const routes=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>new URL(match[1]).pathname).filter(path=>path.startsWith(`/${locale}/app/`)).map(path=>path.slice(4));
+  const routes=pages.filter(path=>path.startsWith(`/${locale}/app/`)).map(path=>path.slice(4));
   assert(routes.length>=17);
   for(const route of routes){const f=await fixture(locale,route);await f.close();}
  });

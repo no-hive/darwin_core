@@ -1,9 +1,13 @@
-/* App navigation accommodates Governance without clipping its dropdown. */
+/* Reserve space for the brand launcher and a gap before the fixed App menu. */
 @media(min-width:601px) and (max-width:1100px){
  :root{--nav-edge:30px}
- body .site-header .site-nav.app-nav{width:calc(100vw - 2 * var(--nav-edge))}
+ .app-header{--nav-control-size:40px;--app-brand-space:195px}
+ body .site-header .site-nav.app-nav:not(.is-collapsed){width:calc(100% - 2 * var(--nav-edge) - var(--app-brand-space))}
+ body .site-header .site-nav.app-nav.is-collapsed{width:var(--nav-control-size);padding:0}
  .site-nav.app-nav>a,.site-nav.app-nav>a.app-wide-link,.site-nav.app-nav>.nav-dropdown,.site-nav.app-nav>.lang-dropdown{width:auto;min-width:0;flex:1 1 0}
- .app-header .site-mark span{visibility:hidden}
+}
+@media(min-width:701px) and (max-width:800px){
+ .app-header{--app-brand-space:120px}
 }
 @media(max-width:600px){
  body .site-header.app-header{height:94px;min-height:94px}

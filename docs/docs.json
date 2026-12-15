@@ -39,8 +39,16 @@
           "main-protocol-v1",
           "liquid-dao-v1",
           "agora-governor",
-          "graph",
           "dapp"
+        ]
+      },
+      {
+        "group": "GraphQL API and SDK",
+        "pages": [
+          "graph",
+          "graphql-api",
+          "typescript-sdk",
+          "sdk-plans"
         ]
       },
       {

@@ -1,3 +1,1 @@
-# Contract ABI
-
-Generate and place the ABI for the exact deployed **main DarwinCoreProtocol** contract here before generating Subgraph bindings. No ABI is included in this scaffold: deployment and contract version are not yet selected. Do not add auxiliary contract ABIs.
+From contracts/main-protocol run `forge inspect DarwinCoreProtocol abi --json > ../../subgraph/abis/DarwinCoreProtocol.json` at the deployment revision. Review event signatures before rebuilding.

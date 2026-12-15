@@ -88,10 +88,12 @@ for (const lang of locales) {
     await expect(page.locator('.related-card')).not.toHaveCount(0);
   });
 
-  for (const [from, to] of Object.entries(REDIRECTS)) {
-    test(`legacy redirect ${lang}/${from}`, async ({ page }) => {
-      await page.goto(`/${lang}/${from}`);
-      await expect(page).toHaveURL(`http://127.0.0.1:4173/${lang}/${to}`);
-    });
-  }
+}
+
+for (const [from, to] of Object.entries(REDIRECTS)) {
+  test('HTTP redirect ' + from, async ({ request, baseURL }) => {
+    const response = await request.get(from,{maxRedirects:0});
+    expect(response.status()).toBe(302);
+    expect(response.headers().location).toBe(new URL(to,baseURL).href);
+  });
 }

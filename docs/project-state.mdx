@@ -12,7 +12,7 @@ The project is at a **very early stage of development**. Use it for experiments 
 The project is on **Ethereum Sepolia Testnet**. Voting, the protocol and the link between them are implemented there, in a **very raw, test format**:
 
 1. **A protocol for recording findings** using the Darwin Core system.
-2. **A DAO voting system**, built on the basis of [Agora](https://github.com/voteagora) and [LiquidDAO](/concept/liquid-dao). The LiquidDAO design is described in the [whitepaper](https://no-hive.github.io/liquid_dao_v1).
+2. **A DAO voting system**, built on the basis of [Agora](https://github.com/voteagora) and [LiquidDAO](/liquid-dao-v1). The LiquidDAO design is described in the [whitepaper](https://no-hive.github.io/liquid_dao_v1).
 3. **The link between the two**, a [hook](/how-it-works) that connects the protocol and the voting.
 
 Raw means that things work as a test, not as a finished product: expect rough edges, changes and resets.
@@ -38,7 +38,7 @@ These parts of the vision are **not** part of the current prototype:
 - **Move to Base**: day-to-day life of the project (findings, discussions, verification, voting) on Base, with the permanent registry on Ethereum mainnet. The prototype runs on Ethereum Sepolia first, and moving to Base is the next step.
 - **App rework**: simpler groups, and an invitation to the group that best matches a new person's interests.
 - **Funding**: crowdfunding and retrofunding for groups.
-- **Read-only GraphQL API and SDK**: a Subgraph and TypeScript SDK are planned; no endpoint or SDK is available yet. See [Graph and SDK](/graph).
+- **Read-only GraphQL API and SDK**: experimental source is available for local builds. Bring your own matching Subgraph endpoint. See [Data access](/graph).
 - **Connection to research**: linking findings to scientific publications.
 - **Physical device**: hardware-based verification.
 - **Privacy**: hiding data without losing it.

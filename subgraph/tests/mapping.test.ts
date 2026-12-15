@@ -1,8 +1,138 @@
-// Planned mapping tests (using a compatible pinned Matchstick toolchain):
-// - A creation event produces one finding and an initial full snapshot.
-// - Verification and cancellation preserve other fields and add ordered snapshots.
-// - Distinct owners with the same ticker and distinct deployments never collide.
-// - Snapshot IDs and provenance use the transaction, log and block metadata.
-// - Missing prior state is handled explicitly without inventing historical values.
-// General record updates and the proposed create-plus-two-updates scenario require
-// a contract that actually supports them; do not assume current updateRecord does.
+import {
+  Address,
+  BigInt,
+  Bytes,
+  DataSourceContext,
+  ethereum,
+} from "@graphprotocol/graph-ts";
+import {
+  assert,
+  beforeEach,
+  clearStore,
+  dataSourceMock,
+  newMockEvent,
+  test,
+} from "matchstick-as/assembly/index";
+import {
+  RecordUpdated,
+  RecordVerified,
+  VerificationCancelled,
+} from "../generated/DarwinCoreProtocol/DarwinCoreProtocol";
+import {
+  handleRecordUpdated,
+  handleRecordVerified,
+  handleVerificationCancelled,
+} from "../src/mapping";
+
+const owner = "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266";
+const contract = "0x5fbdb2315678afecb367f032d93f642f64180aa3";
+
+function chain(value: string): void {
+  const context = new DataSourceContext();
+  context.setString("chainId", value);
+  dataSourceMock.setContext(context);
+}
+
+beforeEach(() => {
+  clearStore();
+  chain("31337");
+});
+
+function eventAt(index: i32, author: string = owner): ethereum.Event {
+  const e = newMockEvent();
+  e.address = Address.fromString(contract);
+  e.logIndex = BigInt.fromI32(index);
+  e.block.number = BigInt.fromI32(index + 4);
+  e.block.timestamp = BigInt.fromI32(1800000000 + index);
+  e.parameters = [
+    new ethereum.EventParam(
+      "owner",
+      ethereum.Value.fromAddress(Address.fromString(author)),
+    ),
+    new ethereum.EventParam(
+      "ticker",
+      ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(1)),
+    ),
+    new ethereum.EventParam(
+      "journalId",
+      ethereum.Value.fromFixedBytes(Bytes.fromHexString("0x1122334455667788")),
+    ),
+  ];
+  return e;
+}
+
+function create(author: string = owner): void {
+  const e = changetype<RecordUpdated>(eventAt(0, author));
+  e.parameters = e.parameters.concat([
+    new ethereum.EventParam("name", ethereum.Value.fromString("Bombus")),
+    new ethereum.EventParam("confidence", ethereum.Value.fromBoolean(true)),
+    new ethereum.EventParam("recordType", ethereum.Value.fromI32(2)),
+    new ethereum.EventParam(
+      "IPFSLink",
+      ethereum.Value.fromString("ipfs://test"),
+    ),
+    new ethereum.EventParam(
+      "dateAndTime",
+      ethereum.Value.fromUnsignedBigInt(BigInt.fromI32(1700000000)),
+    ),
+    new ethereum.EventParam("latitudeE6", ethereum.Value.fromI32(-1234567)),
+    new ethereum.EventParam("longitudeE6", ethereum.Value.fromI32(4567890)),
+    new ethereum.EventParam("quantity", ethereum.Value.fromI32(4)),
+    new ethereum.EventParam("method", ethereum.Value.fromI32(1)),
+    new ethereum.EventParam("verified", ethereum.Value.fromBoolean(false)),
+  ]);
+  handleRecordUpdated(e);
+}
+
+test("preserves history across verification and cancellation", () => {
+  create();
+  const verify = changetype<RecordVerified>(eventAt(1));
+  verify.parameters.push(
+    new ethereum.EventParam(
+      "verifier",
+      ethereum.Value.fromAddress(Address.fromString(owner)),
+    ),
+  );
+  handleRecordVerified(verify);
+  handleVerificationCancelled(changetype<VerificationCancelled>(eventAt(2)));
+  const id = "dc:31337:" + contract + ":" + owner + ":1";
+  const prefix = id + ":" + verify.transaction.hash.toHexString() + ":";
+  assert.entityCount("Finding", 1);
+  assert.entityCount("FindingVersion", 3);
+  assert.fieldEquals("Finding", id, "version", "3");
+  assert.fieldEquals("Finding", id, "createdAt", "1800000000");
+  assert.fieldEquals("Finding", id, "latestVersion", prefix + "2");
+  for (let i = 0; i < 3; i++) {
+    const key = prefix + i.toString();
+    assert.fieldEquals(
+      "FindingVersion",
+      key,
+      "verified",
+      i == 1 ? "true" : "false",
+    );
+    assert.fieldEquals("FindingVersion", key, "name", "Bombus");
+    assert.fieldEquals("FindingVersion", key, "latitudeE6", "-1234567");
+    assert.fieldEquals(
+      "FindingVersion",
+      key,
+      "blockNumber",
+      (4 + i).toString(),
+    );
+  }
+});
+
+test("separates owners and deployments", () => {
+  create();
+  create("0x1111111111111111111111111111111111111111");
+  chain("1");
+  create();
+  assert.entityCount("Finding", 3);
+});
+
+test(
+  "fails on missing creation",
+  () => {
+    handleVerificationCancelled(changetype<VerificationCancelled>(eventAt(2)));
+  },
+  true,
+);

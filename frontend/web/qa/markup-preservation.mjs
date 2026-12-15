@@ -8,6 +8,6 @@ function visualBody(html){
  const node=value=>value.nodeType===3?['text',value.nodeValue]:value.nodeType===8?null:[value.localName,[...(value.attributes||[])].map(a=>[a.name,a.value]).sort((a,b)=>a[0].localeCompare(b[0])),[...value.childNodes].map(node).filter(Boolean)];
  return node(document.body);
 }
-const sitemap=await readFile('dist/sitemap.xml','utf8'),routes=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>new URL(match[1]).pathname);
+import {routes} from './routes.mjs';
 const changed=[];for(const route of routes){const file='dist'+route+'index.html',before=execFileSync('git',['show',baseline+':'+file],{encoding:'utf8'}),after=await readFile(file,'utf8');if(JSON.stringify(visualBody(before))!==JSON.stringify(visualBody(after)))changed.push(route);}
 const result={baselineCommit:baseline,pages:routes.length,changedVisualDOM:changed,browserVerified:false};await writeFile('qa/results/markup-preservation.json',JSON.stringify(result,null,2)+'\n');assert.deepEqual(changed,[]);console.log(JSON.stringify(result));

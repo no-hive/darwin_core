@@ -1,0 +1,96 @@
+---
+title: "GraphQL API"
+description: "Read current observations, filter results, retrieve version history and check indexing status."
+---
+
+Send an HTTP POST to the selected query endpoint with the header `Content-Type: application/json`. Put the operation in `query` and supply values in `variables`. The following Node 24 example uses the server-side environment variable `DARWIN_GRAPH_URL`.
+
+```js
+async function read(query, variables = {}) {
+  const response = await fetch(process.env.DARWIN_GRAPH_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query, variables }),
+    signal: AbortSignal.timeout(10000)
+  })
+  if (!response.ok) throw new Error("HTTP request failed")
+  const { data, errors } = await response.json()
+  if (errors?.length || !data?._meta || data._meta.hasIndexingErrors) {
+    throw new Error("Query or indexing failed")
+  }
+  return data
+}
+
+const result = await read(`query Status {
+  _meta { deployment hasIndexingErrors block { number hash timestamp } }
+}`)
+console.log(result._meta)
+```
+
+The block describes index progress. Even a healthy index may lag behind the network. A successful response with a null finding means the record is absent from that indexed state.
+
+## List findings
+
+```graphql
+query Search($where: Finding_filter!, $first: Int!) {
+  _meta { hasIndexingErrors }
+  findings(where: $where, first: $first, orderBy: id, orderDirection: asc) {
+    id author journalId name verified recordType version
+  }
+}
+```
+
+For a page of 20, request 21 rows. The extra row indicates another page. Pass the ID of row 20 as `where.id_gt` next time. Keep the other filters unchanged. Results can shift between requests as the index advances.
+
+```json
+{
+  "first": 21,
+  "where": { "name_contains_nocase": "Bombus", "verified": false }
+}
+```
+
+Combine a case-insensitive name fragment with exact `author`, `journalId`, `recordType` or `verified` filters. Author addresses contain 20 bytes and journal IDs contain 8 bytes.
+
+## Read a current record
+
+Pass a returned finding ID as the variable `id`.
+
+```graphql
+query Current($id: ID!) {
+  _meta { hasIndexingErrors }
+  finding(id: $id) {
+    id author recordId journalId name confidence recordType ipfsLink
+    observedAt latitudeE6 longitudeE6 quantity method verified
+    createdAt updatedAt version
+    latestVersion { id transactionHash logIndex blockNumber blockHash timestamp }
+  }
+}
+```
+
+## Read historical snapshots
+
+Set `where.finding` to the finding ID and `first` to the page size plus one. For later pages, set `where.version_gt` to the last retained integer version.
+
+```graphql
+query History($where: FindingVersion_filter!, $first: Int!) {
+  _meta { hasIndexingErrors }
+  findingVersions(where: $where, first: $first, orderBy: version, orderDirection: asc) {
+    id version verified timestamp transactionHash logIndex
+  }
+}
+```
+
+Use the ID of a history entry as `id` for an exact snapshot.
+
+```graphql
+query Snapshot($id: ID!) {
+  _meta { hasIndexingErrors }
+  findingVersion(id: $id) {
+    id finding { id author } version journalId name confidence recordType
+    ipfsLink observedAt latitudeE6 longitudeE6 quantity method verified
+    transactionHash logIndex blockNumber blockHash timestamp
+  }
+}
+```
+
+The [entity schema](https://github.com/no-hive/darwin_core/blob/staging/subgraph/schema.graphql) defines stored fields. Inspect the deployed query schema in its playground for generated filters and ordering. Preserve Graph BigInt strings exactly. Coordinates use millionths of a degree. Block timestamps use Unix seconds. The observation value is the contract's raw `dateAndTime`.

@@ -1,7 +1,13 @@
+const configured = (typeof process !== 'undefined' && process.env?.DWC_PUBLIC_ORIGIN) || 'https://darwin-core.no-hive.workers.dev';
+const publicURL = new URL(configured);
+if (publicURL.protocol !== 'https:' || ![publicURL.origin, publicURL.origin + '/'].includes(configured)) {
+  throw Error('DWC_PUBLIC_ORIGIN must be an HTTPS origin without credentials, path, query or fragment.');
+}
+
 /** Shared build configuration. Browser code receives only explicit public settings. */
 export const SITE = Object.freeze({
   name: 'Darwin Core Protocol',
-  origin: 'https://forest-light-study.ustyakin2004.chatgpt.site',
+  origin: publicURL.origin,
   // Add 'es' here to publish Spanish pages again. Source translations remain intact.
   locales: ['en'],
   defaultLocale: 'en',
@@ -12,13 +18,39 @@ export const SITE = Object.freeze({
   touchIconVersion: 'green-rounded-crystal-cap-5'
 });
 
+const repository = 'https://github.com/no-hive/darwin_core';
+const docs = 'https://darwin-core.mintlify.app';
+const guideSource = repository + '/blob/staging/docs';
+export const PROJECT_LINKS = Object.freeze({
+  repository,
+  docs,
+  architecture: docs + '/how-it-works',
+  deploymentStatus: docs + '/project-state',
+  accessModel: docs + '/graph',
+  contribute: docs + '/contribute',
+  apiGuide: guideSource + '/graphql-api.mdx',
+  sdkGuide: guideSource + '/typescript-sdk.mdx',
+  sdkPlans: guideSource + '/sdk-plans.mdx',
+  localSetup: repository + '/blob/staging/frontend/web/README-LOCAL.md',
+  sdkSource: repository + '/tree/staging/sdk',
+  subgraphSource: repository + '/tree/staging/subgraph',
+  issues: repository + '/issues',
+  standard: 'https://dwc.tdwg.org/'
+});
+
+export const PROJECT_DESCRIPTION = 'Darwin Core Protocol is a shared registry for biodiversity observations. It uses the Darwin Core standard maintained by Biodiversity Information Standards (TDWG).';
+
 /** @type {Record<string, Record<string, string>>} */
 export const PAGE_TITLES = {
-  en: {'developers/':'Developers','brand-assets/':'Brand Kit','concept/':'Concept','community/':'Community','future/':'Future','tools/':'Tools','app/':'Main','app/records/':'Findings','app/records/new/':'Add a finding','app/records/view/':'Finding','app/search/':'Search','blog/':'Blog','support/':'Donate','app/groups/':'Groups','app/profile/':'Profile'},
+  en: {'developers/':'Developer guides and integration status','brand-assets/':'Brand Kit','concept/':'A shared registry for biodiversity observations','community/':'Community','future/':'Future','tools/':'Tools','app/':'Main','app/records/':'Findings','app/records/new/':'Add a finding','app/records/view/':'Finding','app/search/':'Search','blog/':'Blog','support/':'Donate','app/groups/':'Groups','app/profile/':'Profile'},
   es: {'developers/':'Desarrolladores','brand-assets/':'Kit de marca','concept/':'Concepto','community/':'Comunidad','future/':'Futuro','tools/':'Herramientas','app/':'Inicio','app/records/':'Hallazgos','app/records/new/':'Añadir un hallazgo','app/records/view/':'Hallazgo','app/search/':'Buscar','blog/':'Blog','support/':'Donar','app/groups/':'Grupos','app/profile/':'Perfil'}
 };
 
 export const PAGE_DESCRIPTIONS = {
+  en: {
+    'concept/': PROJECT_DESCRIPTION,
+    'developers/': 'Find the Darwin Core Protocol architecture, GraphQL and TypeScript SDK guides, local setup instructions and current testnet status.'
+  },
   es: {
     'future/':'Explora el futuro de Darwin Core Protocol y de los hallazgos de biodiversidad conectados.',
     'concept/':'El concepto de Darwin Core Protocol: registra hallazgos de biodiversidad, conserva sus pruebas y colabora con la comunidad científica.',

@@ -2,6 +2,12 @@
 
 Use English for code, comments, documentation, and commit messages.
 
+## Branches and delivery
+
+Use `staging` for ongoing development and keep each commit scoped as described below. Review changes locally or in a preview deployment when one is configured. When the changes on `staging` are ready for release, open a pull request from `staging` to `main`, wait for the applicable CI checks, and merge it. `main` is the production branch.
+
+After merging, bring `main` back into `staging` so that its merge commit and any changes made directly to `main` are included before the next release. For long-running or experimental work that should not be released with the rest of `staging`, use a separate branch and merge it into `staging` when ready. Cloudflare preview and production deployments depend on the project's external configuration; the repository CI does not deploy the site.
+
 ## Commits
 
 Use the format `type(scope): description`, with an imperative description and a first line no longer than 72 characters. For example: `fix(app): correct article preview`.
@@ -23,7 +29,7 @@ See [local development](frontend/web/README-LOCAL.md) for the site build. Publis
 
 ## Continuous integration
 
-The `CI` workflow selects frontend, data-access scaffold, and contract checks from changed paths. The data-access check currently validates the public deployment template only; add Subgraph and SDK builds and tests when those modules are implemented. It
+The `CI` workflow runs on pushes to `staging`, pull requests including `staging` to `main`, and other configured events; it selects frontend, data-access, and contract checks from changed paths. The data-access job validates the public deployment template and builds and tests the Subgraph and SDK. It
 also runs integration checks when a contract they depend on changes. Manual
 runs check every component; the weekly scheduled run focuses on contracts.
 

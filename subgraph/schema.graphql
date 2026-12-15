@@ -1,11 +1,42 @@
-# Architecture placeholder; this is not yet a usable Graph schema.
-# Define Finding as the latest state of one main-contract record, keyed by the
-# canonical chain/contract/owner/ticker ID, with a reference to its latest version.
-# Define FindingVersion as an immutable event snapshot with transaction hash,
-# log index, block number/hash and timestamp. Keep historical snapshots explicit.
-# Include only fields supported by the deployed main contract. Journal ID is a
-# record attribute, not a relation to an auxiliary contract. Verify field types,
-# observation-time units, coordinate semantics and event coverage first.
-# Verification and cancellation events are partial: their snapshots must retain
-# unchanged fields from the preceding state. Decide the version semantics before
-# publishing the experimental schema. Expose no mutations or auxiliary entities.
+type Finding @entity(immutable: false) {
+  id: ID!
+  recordId: BigInt!
+  author: Bytes!
+  journalId: Bytes!
+  name: String!
+  confidence: Boolean!
+  recordType: Int!
+  ipfsLink: String!
+  observedAt: BigInt!
+  latitudeE6: Int!
+  longitudeE6: Int!
+  quantity: Int!
+  method: Int!
+  verified: Boolean!
+  version: Int!
+  latestVersion: FindingVersion!
+  createdAt: BigInt!
+  updatedAt: BigInt!
+  versions: [FindingVersion!]! @derivedFrom(field: "finding")
+}
+type FindingVersion @entity(immutable: true) {
+  id: ID!
+  finding: Finding!
+  version: Int!
+  journalId: Bytes!
+  name: String!
+  confidence: Boolean!
+  recordType: Int!
+  ipfsLink: String!
+  observedAt: BigInt!
+  latitudeE6: Int!
+  longitudeE6: Int!
+  quantity: Int!
+  method: Int!
+  verified: Boolean!
+  transactionHash: Bytes!
+  logIndex: BigInt!
+  blockNumber: BigInt!
+  blockHash: Bytes!
+  timestamp: BigInt!
+}

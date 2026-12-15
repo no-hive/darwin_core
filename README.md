@@ -5,6 +5,8 @@
 Darwin Core is a monorepo for the Darwin Core Protocol website, application,
 tools, content studio, and smart-contract modules.
 
+Development takes place on `staging`; reviewed changes reach `main` through a pull request. See [Contributing](CONTRIBUTING.md) for the branch and release workflow.
+
 ## Repository structure
 
 ### Frontend
@@ -26,13 +28,13 @@ Independent Foundry projects live in [`contracts/`](contracts/).
 - [`agora-governor-fork/`](contracts/agora-governor-fork/) — the Agora Governor core and its dependencies for DAO proposals, voting, and timelock execution.
 - [`integration/`](contracts/integration/) — planned cross-contract test scenarios and local deployment; currently placeholders.
 
-### Read-only data access (planned)
+### Read-only data access
 
-- [`subgraph/`](subgraph/) — planned main-contract indexing and GraphQL API.
-- [`sdk/`](sdk/) — planned read-only TypeScript client for the Subgraph.
+- [`subgraph/`](subgraph/) — main-contract indexing and GraphQL API.
+- [`sdk/`](sdk/) — read-only TypeScript client for the Subgraph.
 - [`deployments/`](deployments/) — public configuration templates for test deployments.
 
-These directories are architecture scaffolds; there is no deployed API or usable SDK yet.
+Use a matching Subgraph deployment to run the [read-only examples](docs/graph.mdx). No public endpoint is bundled.
 
 ### Documentation
 

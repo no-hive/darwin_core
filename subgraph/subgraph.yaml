@@ -1,7 +1,31 @@
-# Architecture placeholder; this is not a deployable manifest.
-# Configure exactly one data source for the deployed DarwinCoreProtocol contract.
-# Supply the confirmed network, address, deployment startBlock, ABI and chain ID
-# context. Generate event signatures and bindings from that deployment's ABI.
-# Map RecordUpdated, RecordVerified and VerificationCancelled as appropriate;
-# confirm signatures and behavior against the deployed contract before indexing.
-# Do not include auxiliary contracts, templates, credentials or an invented URL.
+specVersion: 1.0.0
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum/contract
+    name: DarwinCoreProtocol
+    network: "anvil"
+    context:
+      chainId:
+        type: String
+        data: "31337"
+    source:
+      address: "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+      abi: DarwinCoreProtocol
+      startBlock: 1
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities: [Finding, FindingVersion]
+      abis:
+        - name: DarwinCoreProtocol
+          file: ./abis/DarwinCoreProtocol.json
+      eventHandlers:
+        - event: RecordUpdated(indexed address,uint256,indexed bytes8,string,bool,uint8,string,uint64,int32,int32,uint16,uint8,bool)
+          handler: handleRecordUpdated
+        - event: RecordVerified(indexed address,indexed uint256,indexed bytes8,address)
+          handler: handleRecordVerified
+        - event: VerificationCancelled(indexed address,indexed uint256,indexed bytes8)
+          handler: handleVerificationCancelled
+      file: ./src/mapping.ts

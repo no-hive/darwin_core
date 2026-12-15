@@ -344,14 +344,14 @@ body.mantine-app-page footer.site-footer{margin-top:var(--nav-edge)}
 .about-scroll-page .scroll-visual img{display:block;width:100%;height:100%;object-fit:contain;background:var(--bg)}
 .about-scroll-page .scroll-content{display:flex;flex-direction:column;justify-content:space-around;min-height:200vh;padding:12vh 8vw;gap:12vh}
 .about-scroll-page .scroll-copy{max-width:560px}
-.about-scroll-page .scroll-copy h2{margin:0 0 24px;color:var(--ink);font-size:clamp(32px,4vw,64px);line-height:.95;letter-spacing:-.055em}
+.about-scroll-page .scroll-copy :is(h1,h2){margin:0 0 24px;color:var(--ink);font-size:clamp(32px,4vw,64px);line-height:.95;letter-spacing:-.055em}
 .about-scroll-page .scroll-copy p{margin:0;color:var(--muted);font-size:clamp(16px,1.35vw,22px);line-height:1.45}
 .about-scroll-page .image-right .scroll-visual{grid-column:2;grid-row:1}
 .about-scroll-page .image-right .scroll-content{grid-column:1;grid-row:1}
 .about-scroll-page .image-left .scroll-visual{grid-column:1;grid-row:1}
 .about-scroll-page .image-left .scroll-content{grid-column:2;grid-row:1}
 .about-scroll-page .page-transition{padding-top:8vh}
-@media(max-width:700px){.about-scroll-page .scroll-section{display:block;min-height:auto}.about-scroll-page .scroll-visual{position:relative;top:auto;height:calc(50vh - 26px);padding:5vh 8vw}.about-scroll-page .scroll-content{min-height:auto;padding:12vh 8vw;gap:25vh}.about-scroll-page .scroll-copy h2{font-size:42px}.about-scroll-page .scroll-copy p{font-size:18px}.about-scroll-page .image-right .scroll-visual,.about-scroll-page .image-right .scroll-content,.about-scroll-page .image-left .scroll-visual,.about-scroll-page .image-left .scroll-content{grid-column:auto;grid-row:auto}}
+@media(max-width:700px){.about-scroll-page .scroll-section{display:block;min-height:auto}.about-scroll-page .scroll-visual{position:relative;top:auto;height:calc(50vh - 26px);padding:5vh 8vw}.about-scroll-page .scroll-content{min-height:auto;padding:12vh 8vw;gap:25vh}.about-scroll-page .scroll-copy :is(h1,h2){font-size:42px}.about-scroll-page .scroll-copy p{font-size:18px}.about-scroll-page .image-right .scroll-visual,.about-scroll-page .image-right .scroll-content,.about-scroll-page .image-left .scroll-visual,.about-scroll-page .image-left .scroll-content{grid-column:auto;grid-row:auto}}
 
 /* Future page theme and presentation. */
 .ocean-page{--bg:#000000;--ink:#e1f2ff;--muted:#85a9c4;--accent:#51baff;--line:#18384f}
