@@ -292,6 +292,11 @@ jobs:
         with:
           path: ~/.svm
           key: solc-${{ runner.os }}-foundry-1.10.1-${{ hashFiles('contracts/**/foundry.toml') }}
+      - name: Check the group deployment profile
+        working-directory: contracts/integration
+        env:
+          FOUNDRY_PROFILE: group
+        run: forge test --match-contract GroupTest
       - name: Integration tests
         working-directory: contracts/integration
         run: forge test --no-match-test '^(test[Ff]uzz|invariant_)'
