@@ -1,0 +1,33 @@
+import { test, expect } from '@playwright/test';
+
+test('newsletter keeps reading time across pages and stays dismissed', async ({page}) => {
+  test.skip(page.viewportSize().width <= 700, 'The site displays a desktop-only notice on mobile.');
+  const start = new Date('2026-12-15T12:00:00Z');
+  await page.clock.install({time:start});
+  await page.clock.pauseAt(new Date(+start + 1000));
+  await page.goto('/en/concept/');
+  await page.clock.runFor(61000);
+  await page.goto('/en/community/');
+  const popup = page.locator('.newsletter-dialog');
+  await page.clock.runFor(9000);
+  await expect(popup).toBeHidden();
+  await page.clock.runFor(2000);
+  await expect(popup).toBeVisible();
+  expect(await popup.evaluate(node => node.matches(':modal'))).toBe(false);
+  const box = await popup.boundingBox();
+  expect(box.width / box.height).toBeCloseTo(1.25);
+  expect(page.viewportSize().width - box.x - box.width).toBeLessThanOrEqual(25);
+  expect(page.viewportSize().height - box.y - box.height).toBeLessThanOrEqual(25);
+  await page.keyboard.press('Escape');
+  await page.clock.runFor(500);
+  await expect(popup).toBeHidden();
+  await page.goto('/en/future/');
+  await page.clock.runFor(11000);
+  await expect(popup).toBeHidden();
+  await page.evaluate(() => localStorage.setItem('dwc-newsletter-dismissed', String(Date.now() - 31 * 86400000)));
+  await page.reload();
+  await page.clock.runFor(11000);
+  await expect(popup).toBeVisible();
+  await popup.getByRole('button', {name:'Close'}).click();
+  await expect(popup).toBeHidden();
+});

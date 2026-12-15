@@ -1,6 +1,5 @@
-.newsletter-card{box-sizing:border-box;display:grid;grid-template-columns:1fr minmax(250px,420px);gap:40px;align-items:end;padding:48px;background:#e9eee1;color:#12251a}.newsletter-card h2{font-size:clamp(30px,4vw,48px);line-height:1;margin:15px 0}.newsletter-card p{max-width:420px;line-height:1.6;margin:0;color:#526052}.newsletter-eyebrow{font:600 10px/1.4 sans-serif;letter-spacing:.14em}.newsletter-action{display:grid;grid-template-columns:1fr auto;gap:0}.newsletter-action label{font:12px sans-serif}.newsletter-action input{box-sizing:border-box;width:100%;margin-top:8px;padding:14px;border:1px solid #aab8a4;background:transparent;color:#14251a}.newsletter-action button{align-self:end;padding:14px;border:1px solid #12251a;background:#12251a;color:white}.newsletter-action small{grid-column:1/-1;margin-top:10px;color:#526052}.site-footer>.newsletter-card--footer{grid-column:1/-1;background:transparent;color:#f2f6eb;padding:40px}.newsletter-card--footer p,.newsletter-card--footer small{color:#b4c1b1}.newsletter-card--footer input{color:#fff}.newsletter-card--footer button{background:#c7ff00;color:#12251a;border-color:#c7ff00}.article-main>.newsletter-card{margin:80px 0}.newsletter-dialog{border:0;padding:0;max-width:min(680px,90vw);box-shadow:0 20px 90px #0007}.newsletter-dialog::backdrop{background:#07140bbd}.newsletter-dialog .newsletter-card{display:block;padding:60px}.newsletter-dialog .newsletter-action{margin-top:35px}.newsletter-dialog-close{position:absolute;right:20px;top:14px;border:0;background:none;font-size:30px;cursor:pointer}@media(max-width:700px){.newsletter-card{grid-template-columns:1fr;gap:28px;padding:32px 6%}.newsletter-dialog .newsletter-card{padding:50px 24px 32px}}
+.newsletter-card{box-sizing:border-box;display:grid;grid-template-columns:1fr minmax(250px,420px);gap:40px;align-items:end;padding:48px;background:#e9eee1;color:#12251a}.newsletter-card h2{font-size:clamp(30px,4vw,48px);line-height:1;margin:15px 0}.newsletter-card p{max-width:420px;line-height:1.6;margin:0;color:#526052}.newsletter-eyebrow{font:600 10px/1.4 sans-serif;letter-spacing:.14em}.newsletter-action{display:grid;grid-template-columns:1fr auto;gap:0}.newsletter-action label{font:12px sans-serif}.newsletter-action input{box-sizing:border-box;width:100%;margin-top:8px;padding:14px;border:1px solid #aab8a4;background:transparent;color:#14251a}.newsletter-action button{align-self:end;padding:14px;border:1px solid #12251a;background:#12251a;color:white}.newsletter-action small{grid-column:1/-1;margin-top:10px;color:#526052}.site-footer>.newsletter-card--footer{grid-column:1/-1;background:transparent;color:#f2f6eb;padding:40px}.newsletter-card--footer p,.newsletter-card--footer small{color:#b4c1b1}.newsletter-card--footer input{color:#fff}.newsletter-card--footer button{background:#c7ff00;color:#12251a;border-color:#c7ff00}.article-main>.newsletter-card{margin:80px 0}@media(max-width:700px){.newsletter-card{grid-template-columns:1fr;gap:28px;padding:32px 6%}}
 .article-main>.newsletter-card{grid-template-columns:1fr;gap:28px}.article-main>.newsletter-card .newsletter-action{max-width:520px;width:100%}
-.newsletter-dialog-close{display:grid;place-items:center;width:44px;height:44px;right:12px;top:12px;background:#12251a;color:#fff;font-size:32px;line-height:1}.newsletter-dialog-close:focus-visible{outline:3px solid #729e25;outline-offset:3px}
 .newsletter-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.newsletter-action input{margin-top:0}
 /* The footer uses five columns: mascot, two for the newsletter, About, Engage. */
 body footer.site-footer,body.tool-detail-page footer.site-footer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px clamp(16px,2.2vw,36px);overflow:visible}
@@ -21,3 +20,54 @@ body footer.site-footer>section:nth-child(6){grid-column:2;grid-row:2}
 
 body footer.site-footer>section:nth-child(7){grid-column:3;grid-row:2}
 @media(max-width:900px){body footer.site-footer>section:nth-child(7){grid-column:1;grid-row:5}}
+
+/* Keep the invitation beside the page content while reading. */
+.newsletter-dialog {
+  --edge: clamp(12px, 2vw, 24px);
+  position: fixed;
+  inset: auto max(var(--edge), env(safe-area-inset-right)) max(var(--edge), env(safe-area-inset-bottom)) auto;
+  z-index: 100;
+  box-sizing: border-box;
+  width: min(330px, 100vw - 2 * var(--edge));
+  aspect-ratio: 5 / 4;
+  max-height: calc(100dvh - 2 * var(--edge));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #e9eee1;
+  box-shadow: 0 8px 36px #07140b33;
+}
+.newsletter-dialog .newsletter-card {
+  min-height: 100%;
+  padding: 24px;
+  justify-content: space-between;
+  gap: 16px;
+}
+.newsletter-dialog .newsletter-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-transform: uppercase;
+}
+.newsletter-dialog h2 {max-width: 14ch; font-size: clamp(26px, 8vw, 32px); text-wrap: balance}
+.newsletter-dialog .newsletter-action input {background: #ffffff70; font-size: 16px}
+.newsletter-dialog-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: #12251a;
+  font: 28px/1 sans-serif;
+  cursor: pointer;
+}
+.newsletter-dialog-close:hover {background: #12251a12}
+.newsletter-dialog-close:focus-visible {outline: 2px solid #12251a}
+@media (max-height: 390px) {
+  .newsletter-dialog {width: min(260px, 100vw - 2 * var(--edge)); z-index: 240}
+  .newsletter-dialog .newsletter-card {padding: 16px; gap: 8px}
+  .newsletter-dialog h2 {font-size: 25px}
+  .newsletter-dialog-close {top: 2px; right: 2px}
+}

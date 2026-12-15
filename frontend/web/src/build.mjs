@@ -64,7 +64,7 @@ async function render(html,relative,lang,localized){
  localize(document,lang);preparePage(document,lang,route,localized);
  document.querySelector('.site-footer .footer-app-column').insertAdjacentHTML('afterend',newsletter(lang,'footer'));
  if(currentArticle)document.querySelector('.article-related')?.insertAdjacentHTML('beforebegin',newsletter(lang));
- if(['community/','future/'].includes(route))document.body.insertAdjacentHTML('beforeend',`<dialog class="newsletter-dialog" aria-label="Newsletter"><button class="newsletter-dialog-close" aria-label="Close">×</button>${newsletter(lang,'modal')}</dialog>`);
+ if(['community/','future/'].includes(route))document.body.insertAdjacentHTML('beforeend',`<dialog class="newsletter-dialog" aria-labelledby="newsletter-heading"><button class="newsletter-dialog-close" aria-label="${lang==='es'?'Cerrar':'Close'}">×</button>${newsletter(lang,'modal')}</dialog>`);
  document.body.insertAdjacentHTML('beforeend','<script defer src="/newsletter.js"></script>');
  const tool=document.getElementById('tool-app');
  if(tool){tool.dataset.workerSrc='/assets/processing-worker.js?v='+tools.workerHash;document.querySelectorAll('script[src]').forEach(script=>{const src=script.getAttribute('src').split('?')[0],name=src.split('/').at(-1);if(src.endsWith('/vendor/jszip.min.js')){script.remove();return;}if(tools.scripts[name])script.setAttribute('src','/assets/'+name+'?v='+tools.scripts[name]);});}
