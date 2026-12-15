@@ -5,6 +5,8 @@
 [![License](https://img.shields.io/github/license/no-hive/darwin_core?style=flat&color=purple)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/no-hive/darwin_core/main?style=flat&color=blue)](https://github.com/no-hive/darwin_core/commits/main/)
 [![CI](https://github.com/no-hive/darwin_core/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/no-hive/darwin_core/actions/workflows/ci.yml?query=branch%3Amain)
+[![Smart contracts coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fno-hive%2Fdarwin_core%2Fgh-pages%2Fcoverage%2Fcontracts.json&style=flat)](https://github.com/no-hive/darwin_core/actions/workflows/coverage.yml?query=branch%3Amain)
+[![App coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fno-hive%2Fdarwin_core%2Fgh-pages%2Fcoverage%2Fapp.json&style=flat)](https://github.com/no-hive/darwin_core/actions/workflows/coverage.yml?query=branch%3Amain)
 
 Darwin Core is a monorepo for the Darwin Core Protocol website, application,
 tools, content studio, and smart-contract modules.
