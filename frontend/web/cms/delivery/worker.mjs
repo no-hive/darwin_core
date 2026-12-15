@@ -18,7 +18,7 @@ async function webhook(request,env){
   if(!(await isValidSignature(raw,request.headers.get(SIGNATURE_HEADER_NAME)||'',env.SANITY_WEBHOOK_SECRET)))return json({error:'invalid_signature'},401);
   const event=JSON.parse(raw);
   if(event.projectId!==env.SANITY_PROJECT_ID||event.dataset!==env.SANITY_DATASET)return json({error:'wrong_source'},403);
-  if(!valid(event.documentId)||!valid(event.revision)||!['create','update','delete'].includes(event.operation)||!['dwcArticle','dwcTag','dwcAuthor','sanity.imageAsset'].includes(event.documentType))return json({error:'invalid_event'},400);
+  if(!valid(event.documentId)||!valid(event.revision)||!['create','update','delete'].includes(event.operation)||event.documentType!=='post')return json({error:'invalid_event'},400);
   if(/^(drafts|versions)\./.test(event.documentId))return json({ignored:'unpublished'});
   // Dedupe signed fields, not an unsigned idempotency header. Delayed events
   // request a fresh snapshot; their payload never replaces published content.

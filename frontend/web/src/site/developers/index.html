@@ -1,2 +1,34 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore the Darwin Core Protocol API and SDK documentation."><title>Developers</title><link rel="stylesheet" href="/style.css"></head><body class="developer-page"><main class="developer-main"><div class="developer-copy"><h1>Build with<br>Darwin Core Protocol<span>.</span></h1><p>Connect your application to a shared layer for biodiversity data. Explore the planned API and SDK, and discover how to build with the protocol.</p></div><nav class="developer-links" aria-label="Developer documentation"><a href="https://github.com/no-hive/darwin_core/tree/main/subgraph"><span>API Docs</span><span class="developer-arrow" aria-hidden="true">↗</span></a><a href="https://github.com/no-hive/darwin_core/tree/main/sdk"><span>SDK Docs</span><span class="developer-arrow" aria-hidden="true">↗</span></a></nav></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Developer guides and integration status</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="developer-page">
+  <main class="developer-main">
+    <div class="developer-copy">
+      <h1>Build with<br>Darwin Core Protocol<span>.</span></h1>
+      <p>Darwin Core Protocol is a shared registry for biodiversity observations. The read-only GraphQL interface and TypeScript SDK cover observations, version history, citations, and index status. Writes and governance are outside this integration scope.</p>
+      <section>
+        <h2>Deployment status</h2>
+        <p>The <a data-project-link="deploymentStatus">published status</a> describes an experimental Ethereum Sepolia deployment. No public indexed GraphQL endpoint or npm SDK release is advertised. To query records, supply a compatible Subgraph endpoint and its deployment context.</p>
+      </section>
+      <section>
+        <h2>Run an example</h2>
+        <p>Try the synthetic sample in the <a href="/en/tools/data-workflow/">Workflow Builder</a> to map fields and review duplicate rows in your browser. The sample contains fictional records. For local development, follow the <a data-project-link="localSetup">website setup guide</a> or run <code>npm ci</code> and <code>npm test</code> in the <a data-project-link="sdkSource">SDK directory</a> with Node 24.</p>
+      </section>
+    </div>
+    <nav class="developer-links" aria-label="Developer documentation">
+      <a data-project-link="docs"><span>Documentation</span><span class="developer-arrow" aria-hidden="true">↗</span></a>
+      <a data-project-link="accessModel"><span>Graph and SDK overview</span><span class="developer-arrow" aria-hidden="true">↗</span></a>
+      <a data-project-link="apiGuide"><span>GraphQL API guide (source)</span><span class="developer-arrow" aria-hidden="true">↗</span></a>
+      <a data-project-link="sdkGuide"><span>TypeScript SDK guide (source)</span><span class="developer-arrow" aria-hidden="true">↗</span></a>
+      <a data-project-link="sdkPlans"><span>SDK release plans (source)</span><span class="developer-arrow" aria-hidden="true">↗</span></a>
+      <a data-project-link="architecture"><span>Architecture</span><span class="developer-arrow" aria-hidden="true">↗</span></a>
+      <a data-project-link="repository"><span>GitHub repository</span><span class="developer-arrow" aria-hidden="true">↗</span></a>
+    </nav>
+  </main>
+</body>
+</html>

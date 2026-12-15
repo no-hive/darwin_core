@@ -28,8 +28,9 @@ for(const f of files.filter(f=>f.endsWith('.html'))){
  assert.equal(d.querySelectorAll('meta[name="description"]').length,1,`Single description: ${route}`);
  assert(d.querySelector('meta[name="description"]').content.trim(),`Nonempty description: ${route}`);
  assert.equal(d.querySelector('link[rel="canonical"]').href,SITE.origin+route,`Canonical URL: ${route}`);
- assert.equal(d.querySelectorAll('meta[name="robots"]').length,0,`Public page remains indexable: ${route}`);
- canonicalUrls.push(SITE.origin+route);
+ if(route.startsWith("/"+lang+"/app/"))assert.equal(d.querySelector('meta[name="robots"]')?.content,"noindex,follow");
+ else {assert.equal(d.querySelectorAll('meta[name="robots"]').length,0,`Public page remains indexable: ${route}`);
+ canonicalUrls.push(SITE.origin+route);}
  for(const key of ['title','description','url','image','type','site_name','locale'])assert.equal(d.querySelectorAll(`meta[property="og:${key}"]`).length,1,`Social metadata ${key}: ${route}`);
  assert.equal(d.querySelector('meta[property="og:title"]').content,d.title,`Social title matches: ${route}`);
  assert.equal(d.querySelector('meta[property="og:url"]').content,SITE.origin+route,`Social URL matches: ${route}`);
@@ -77,10 +78,10 @@ for(const f of files.filter(f=>f.endsWith('.html'))){
  assert.equal(d.querySelector('.nav-collapse').getAttribute('aria-expanded'),'true',`Navigation starts expanded: ${route}`);
  assert.equal(d.querySelectorAll('link[hreflang]').length,availableLocales.length+1,`Language alternatives: ${route}`);
  const footer=d.querySelector('.site-footer');
- assert.equal(footer.children.length,5,`Five footer columns: ${route}`);
+ assert.equal(footer.children.length,7,`Seven footer columns: ${route}`);
  assert(footer.firstElementChild.matches('.footer-app-column')&&footer.firstElementChild.querySelector('.footer-mascot'),`Logo occupies the first footer column: ${route}`);
- assert.equal(footer.lastElementChild.querySelector('h2')?.textContent,'App',`App occupies the last footer column: ${route}`);
- assert(!footer.querySelector('.newsletter-signup'),`No footer newsletter: ${route}`);
+ assert.equal(footer.lastElementChild.querySelector('h2')?.textContent,'Developers',`Developers occupies the last footer column: ${route}`);
+ assert(footer.querySelector('.newsletter-card--footer'),`Shared footer newsletter: ${route}`);
  for(const n of d.querySelectorAll('[href],[src],[data-image]'))for(const attr of ['href','src','data-image']){const v=n.getAttribute(attr);if(!v||!v.startsWith('/')||v.startsWith('//'))continue;let p=v.split(/[?#]/)[0];if(!path.extname(p))p=path.join(p,'index.html');references++;if(!await exists(path.join(root,p)))failures.push(`${route}: missing ${v}`);}
  // Current public About routes use two sticky groups; image swaps do not add groups.
  if(/\/(concept|community|future)\/$/.test(route)){

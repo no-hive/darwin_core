@@ -1,10 +1,11 @@
-import {applyInitialPaint,initialPaintHead} from './lib/initial-paint.mjs';
+import {applyInitialPaint} from './lib/initial-paint.mjs';
 import {cp,mkdir,readdir,readFile,rm,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {parseHTML} from 'linkedom';
 import {prototypeRoutes} from './layouts/prototype.mjs';
-import {REDIRECTS,PRESERVE_REDIRECT_QUERY} from './config/redirects.mjs';
+import {indexable, publication, sitemap} from './lib/publication.mjs';
+import {generateAgentContent} from './lib/agent-content.mjs';
 import {applyFindingWording} from './lib/wording.mjs';
 import {validateArticleTags} from './lib/article-recommendations.mjs';
 import {articles} from './content/articles.mjs';
@@ -78,6 +79,7 @@ async function render(html,relative,lang,localized){
  if(route==='blog/'&&selectedArticleRenderer==='astro')await applyBlogMedia(document,localized,lang);
  document.querySelectorAll('link[rel="canonical"],link[hreflang],meta[name="robots"]').forEach(n=>n.remove());
  document.head.insertAdjacentHTML('beforeend',`<link rel="canonical" href="${url}">${availableLocales.map(l=>`<link rel="alternate" hreflang="${l}" href="${origin}/${l}/${route}">`).join('')}<link rel="alternate" hreflang="x-default" href="${origin}/en/${route}">`);
+ if(route.startsWith('app/'))document.head.insertAdjacentHTML('beforeend','<meta name="robots" content="noindex,follow">');
  let result='<!doctype html>\n'+document.documentElement.outerHTML;
  // App HTML embeds authored object strings and data; never rewrite that payload.
  if(!route.startsWith('app/'))result=result.replaceAll('https://example.com',origin).replaceAll('Quiet Light','Darwin Core Protocol');
@@ -128,14 +130,15 @@ renderOgImages(ogImages,root,output);
 // Remove source-only unlocalized templates while retaining adjacent JS/assets.
 // The only entry-point redirects are explicitly listed in config/redirects.mjs.
 for(const file of files)await rm(path.join(output,path.relative(source,file)),{force:true});
-for(const [from,target] of Object.entries(REDIRECTS)){
- const route=target.replace(/^\/(en|es)\//,''),preserve=PRESERVE_REDIRECT_QUERY.has(from);
- const script=preserve?`<script>location.replace(${JSON.stringify(target)}+location.search+location.hash)</script>`:'';
- const file=path.join(output,from.slice(1),'index.html');
- await mkdir(path.dirname(file),{recursive:true});
- await writeFile(file,`<!doctype html><html lang="en"><head><meta charset="utf-8">${initialPaintHead(route)}<meta http-equiv="refresh" content="0;url=${target}"><link rel="canonical" href="${origin}${target}"><meta name="robots" content="noindex,follow">${script}</head><body><a href="${target}">Continue</a></body></html>`);
-}
+const publicUrls = urls.filter(url => indexable(new URL(url).pathname));
+const publishedArticles = locales.flatMap(locale => localizedArticles(locale));
+const modified = new Map(publishedArticles.map(a => ['/' + a.locale + '/blog/' + a.slug + '/', a.updatedAt || a.publishedAt]));
+const previous = process.env.DWC_PREVIOUS_PUBLICATION ? JSON.parse(await readFile(process.env.DWC_PREVIOUS_PUBLICATION,'utf8')) : {};
+const state = publication(publishedArticles, previous);
+state.revision = process.env.DWC_PUBLICATION_REVISION || null;
+await writeFile(path.join(output,'publication.json'),JSON.stringify(state));
+await generateAgentContent({output,origin,urls:publicUrls});
 await writeFile(path.join(output,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
-await writeFile(path.join(output,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u=>`<url><loc>${u}</loc></url>`).join('')}</urlset>`);
+await writeFile(path.join(output,'sitemap.xml'),sitemap(publicUrls,origin,modified));
 console.log(`Built ${urls.length} localized pages from shared layouts.`);
 await finalizeDeliveryAssets(root,output,{appRenderer:selectedAppRenderer});

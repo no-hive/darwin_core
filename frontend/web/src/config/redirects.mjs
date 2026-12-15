@@ -1,9 +1,8 @@
-// Explicit entry-point redirects only. Do not generate locale/legacy aliases.
-export const REDIRECTS=Object.freeze({
- '/':'/en/concept/',
- '/en/':'/en/concept/',
- '/en/api/':'/en/developers/',
- '/en/sdk/':'/en/developers/'
-});
+import {PROJECT_LINKS as links} from './site.mjs';
 
-export const PRESERVE_REDIRECT_QUERY=new Set(Object.keys(REDIRECTS));
+export const REDIRECTS = Object.freeze({
+  '/':'/en/concept/', '/en/':'/en/concept/', '/developers/':'/en/developers/',
+  '/docs/':links.docs + '/', '/github/':links.repository,
+  '/api/':links.apiGuide, '/sdk/':links.sdkGuide,
+  '/en/api/':links.apiGuide, '/en/sdk/':links.sdkGuide
+});

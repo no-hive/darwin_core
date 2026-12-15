@@ -37,6 +37,14 @@ export function applyMetadata(document, lang, route, articles, ogImages) {
     for(const item of Array.isArray(data)?data:[data])if(item['@type']==='WebPage')Object.assign(item,{name:document.title,description,url});
     node.textContent=JSON.stringify(data).replace(/</g,'\\u003c');
   }
+  if (route === 'concept/' && !document.querySelector('h1')) {
+    const first = document.querySelector('main .scroll-copy h2');
+    if (first) {
+      const heading = document.createElement('h1');
+      heading.textContent = first.textContent;
+      first.replaceWith(heading);
+    }
+  }
   // Keep the visible heading decisions; provide document structure to assistive tools.
   if (!document.querySelector('h1')) {
     const heading = document.createElement('h1');

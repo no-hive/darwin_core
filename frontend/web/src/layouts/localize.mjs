@@ -9,6 +9,7 @@ import {preparePrototype} from './prototype.mjs';
 import {profileDirectory,profileCopy} from '../content/profiles.mjs';
 import {COPY} from '../locales/site.mjs';
 import {aboutEs} from '../locales/about.mjs';
+import {PROJECT_LINKS} from '../config/site.mjs';
 const pairs={...aboutEs};
 function collect(a,b){if(typeof a==='string'&&typeof b==='string')pairs[a]=b;else if(a&&b&&typeof a==='object')for(const k of Object.keys(a))collect(a[k],b[k]);}
 collect(COPY.en,COPY.es);
@@ -45,6 +46,14 @@ export function localize(document,lang){
  for(const node of nodes){if(['SCRIPT','STYLE','SVG','PATH'].includes(node.tagName)||node.closest('[data-object-content],[translate="no"]'))continue;const source=node.innerHTML.trim();if(pairs[source])node.innerHTML=pairs[source];for(const attr of ['placeholder','title','aria-label']){const value=node.getAttribute(attr);if(pairs[value])node.setAttribute(attr,pairs[value]);}}
 }
 export function preparePage(document,lang,route,articles){
+ if(route==='developers/'){
+   for(const link of document.querySelectorAll('a[data-project-link]')){
+     const key=link.dataset.projectLink;
+     if(!Object.hasOwn(PROJECT_LINKS,key))throw Error(`Unknown project link: ${key}`);
+     link.href=PROJECT_LINKS[key];
+     link.removeAttribute('data-project-link');
+   }
+ }
  if(route==='brand-assets/'){
    document.querySelector('main').innerHTML=renderBrandKit(lang);
    const script=document.createElement('script');script.defer=true;script.src='/brand-kit.js';document.body.append(script);

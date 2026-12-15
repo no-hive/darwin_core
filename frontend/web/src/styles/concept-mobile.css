@@ -60,7 +60,7 @@
   .concept-page .concept-contribution{order:5}
   .concept-page .concept-intro-content>.about-mobile-scene{order:4}
   .concept-page .concept-middle-content>.about-mobile-scene{order:6}
-  .concept-page .scroll-copy h2{
+  .concept-page .scroll-copy :is(h1,h2){
     margin:0 0 18px;font-size:clamp(27px,7.5vw,34px);line-height:1.14;letter-spacing:-.035em;
   }
   .concept-page .concept-intro h2{font-size:clamp(32px,8.5vw,40px)}
