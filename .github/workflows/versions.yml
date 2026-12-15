@@ -1,48 +1,16 @@
-name: Versions
+name: Versions smoke test
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
-
+    branches: [qa/versions-3747ac7]
 permissions:
   contents: read
-
 jobs:
-  publish:
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Publish approved versions only when the manifest changes
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if git diff --quiet HEAD^1 HEAD -- .github/versions.json; then exit 0; fi
-          jq -r '.releases[].tag_name' .github/versions.json | while read -r tag; do
-            [[ "$tag" =~ ^[a-z-]+/v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
-            if gh release view "$tag" >/dev/null 2>&1; then continue; fi
-            if git rev-parse --verify --quiet "refs/tags/$tag"; then
-              echo "Tag already exists without a published release: $tag"
-              exit 1
-            fi
-            jq -er --arg tag "$tag" '.releases[] | select(.tag_name == $tag) | .body' \
-              .github/versions.json > "$RUNNER_TEMP/notes.md"
-            gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --notes-file "$RUNNER_TEMP/notes.md"
-          done
-
   prepare:
-    needs: publish
     runs-on: ubuntu-latest
-    concurrency: prepare-versions
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: qa/versions-3747ac7
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -63,12 +31,13 @@ jobs:
         if: steps.changes.outputs.pending == 'true'
         with:
           token: ${{ secrets.CHANGELOG_PR_TOKEN }}
-          branch: changelog/versions
-          base: main
+          branch: qa/versions-3747ac7-pr
+          base: qa/versions-3747ac7
+          draft: true
           add-paths: |
             .github/versions.json
             README.md
             docs/changelog.mdx
           commit-message: 'chore(repo): prepare project and module releases'
-          title: 'chore(repo): prepare project and module releases'
-          body: 'Review versions and release notes. Merging publishes the listed GitHub Releases for this merge commit.'
+          title: 'Test version automation in isolated branches (do not merge)'
+          body: 'Temporary verification of the version workflow. No releases will be published.'
