@@ -72,7 +72,7 @@ export function asOccurrence(record){
  const out=blankOccurrence();
  for(const key of OCCURRENCE_KEYS)if(typeof record[key]==='string')out[key]=record[key];
  for(const [old,key] of [['date','eventDate'],['location','locality'],['description','occurrenceRemarks']])if(!Object.hasOwn(record,key)&&Object.hasOwn(record,old))out[key]=scalar(record[old]);
- if(!out.occurrenceID&&record.id)out.occurrenceID='https://forest-light-study.ustyakin2004.chatgpt.site/occurrence/'+encodeURIComponent(record.id);
+ if(!out.occurrenceID&&record.id)out.occurrenceID='urn:darwin-core-protocol:occurrence:'+encodeURIComponent(record.id);
  const legacy={...(record.legacy||{})};
  for(const key of ['title','evidence'])if(typeof record[key]==='string')legacy[key]=record[key];
  const createdAt=typeof record.createdAt==='string'&&/^\d{4}-\d{2}-\d{2}T/.test(record.createdAt)&&Number.isFinite(Date.parse(record.createdAt))?record.createdAt:'';
