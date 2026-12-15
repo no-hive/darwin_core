@@ -1,8 +1,11 @@
+import {instrument} from './app-coverage.mjs';
+import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {transform} from 'esbuild';
 import {readFile} from 'node:fs/promises';
-const source=await readFile(new URL('../../app/src/catalog.ts',import.meta.url),'utf8');
+const path=fileURLToPath(new URL('../../app/src/catalog.ts',import.meta.url));
+const source=process.env.APP_REPORT ? instrument(path).contents : await readFile(path,'utf8');
 const {code}=await transform(source,{loader:'ts',format:'esm'});
 const {filterCatalog,DEFAULT_COLUMNS,COLUMN_SETS}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
 const records=[{id:'a',entityId:'a',entityType:'records',authorId:'p1',groupIds:['g1'],researchIds:['r1'],eventDate:'2026-01-15',basisOfRecord:'HumanObservation'},{id:'b',entityId:'b',entityType:'records',authorId:'p2',groupIds:['g2'],researchIds:['r2'],eventDate:'2026-05-15',basisOfRecord:'PreservedSpecimen'}];

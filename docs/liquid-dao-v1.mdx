@@ -1,3 +1,25 @@
 ---
-title: "Liquid DAO v1"
+title: "Score and delegation"
+description: "How Score Storage keeps group balances, recognizes other communities and counts delegated votes."
 ---
+
+![Mia owns six points and delegates them to Sam, who owns three. Sam can cast nine votes while the total stays nine.](/diagrams/scores.svg)
+
+## One balance per group
+
+Score Storage gives each DAO an ID and records its executor. Authorized modules contribute to a participant's score within that DAO. The same account can have six points in the bird survey and none in a plant survey.
+
+## Delegating a vote
+
+Mia has six points and Sam has three. Mia delegates her full voting weight to Sam. She keeps her six points. At the next snapshot Sam can cast nine votes and Mia can cast zero. The quorum calculation still uses nine as the total.
+
+Delegation applies to one DAO at a time. If Sam delegates his own points to Jo, Mia's six still go to Sam. Mia can restore her own votes by delegating to herself.
+
+## Working with other groups
+
+- **Recognition** lets the survey count a share of another group's score. At 50% recognition, seven points contribute three because each link rounds down.
+- **Forking** lets a new DAO start from a finalized parent snapshot. Founding balances carry over and delegates reset. The groups can then evolve independently.
+
+These are contract capabilities. The current creation form starts an independent group.
+
+**Next step.** Measure the cost of [preparing a vote](/agora-governor) as more groups and participants join. The current calculation scans participants across all DAOs, so even a small group can face expensive preparation.

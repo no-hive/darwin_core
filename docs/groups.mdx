@@ -1,0 +1,25 @@
+---
+title: "Create a group"
+description: "Start a DAO with a public profile, equal founding scores and its own voting rules."
+---
+
+![The creator selects nicknames. One deployment registers a DAO, assigns equal scores and hands control to a timelock.](/diagrams/groups.svg)
+
+## Start a bird survey
+
+1. Open **Groups → Create Group** and connect a [registered wallet](/accounts). You are already on the founder list.
+2. Enter the public group name and description. Add each additional founder by exact registered nickname. Remove a name with the × button before signing.
+3. Review the list and choose **Deploy group**. Your wallet shows the network cost. The app uses compiled contracts from the same repository as the app.
+4. After confirmation, save the transaction hash, group address and DAO ID. **Created on this device** is a browser history. Other founders do not yet get a shared group listing.
+
+## What the transaction sets up
+
+If three people start the survey, each account receives one point. The creator has the same starting weight as everyone else. The group's DAO ID also identifies its journal. Each new journal record earns one additional point under the initial rule.
+
+The deployment creates the voting adapter, Governor and timelock. It revokes the temporary permission to issue founding points and hands execution to the timelock. If setup fails, the transaction rolls back. The team can later vote to change its profile or scoring rule.
+
+<Note>
+  Choosing founders sets the initial distribution. Anyone can submit to the journal. Read [how awards work](/journal-scoring) before relying on the resulting vote weights.
+</Note>
+
+**Next step.** Make deployed groups visible to participants across devices and show the effective rules alongside each group.

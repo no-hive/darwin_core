@@ -1,0 +1,26 @@
+---
+title: "Accounts and wallets"
+description: "Keep the same public identity when you switch the wallet that signs for it."
+---
+
+![The original and replacement wallets control the same Darwin Account in turn. Its address stays the same.](/diagrams/accounts.svg)
+
+## Register a name
+
+In **Groups → Create Group**, connect your wallet, enter a nickname such as `raven_team` and choose **Register account**. Confirm the transaction. Names use 3–32 lowercase letters, digits or underscores. Each registry accepts a name once and allows one active account per controlling wallet.
+
+The shared factory creates a **Darwin Account**, a small contract with its own address. A group looks up this address by nickname when assigning starting score. Your browser wallet authorizes calls through the account.
+
+## Change the signing wallet
+
+1. Open **Account → Change wallet** with your current wallet. Enter the new address and request the transfer.
+2. Switch to the destination wallet. Enter the existing nickname and choose **Accept wallet transfer**. The destination must still be free.
+3. Check the new controller. The old wallet loses access immediately. You can cancel a pending request before acceptance.
+
+<Warning>
+  Keep access to the original wallet until you request the transfer. There is no recovery process for a lost key without a pending request.
+</Warning>
+
+Records and votes made through the account keep its address. Activity sent directly from a personal wallet stays with that wallet. A sample profile with the same display name has no claim to the registered account.
+
+**Next step.** Use this stable identity to show group participation alongside a person's findings in the app.

@@ -1,5 +1,25 @@
 ---
-title: "Dapp"
+title: "Explore the app"
+description: "Start in the sample workspace, then try a wallet-backed action in Groups."
 ---
 
-Email auth + RPC data
+## Try the sample workspace
+
+Open **Explorer** and search for a species or a group. Open a finding to see its author, observation details and journal context. Follow the author to their profile or open the group to explore its journal, rules and proposals.
+
+**Add a finding** lets you try recording evidence. Changes to demo profiles, findings and votes belong to the prototype in your browser. A saved form or a changed vote count here gives you no transaction receipt.
+
+## Try a network action
+
+On a configured build, open **Groups → Create Group** beneath **Recommended Groups**. Connect a browser wallet and check the chain and address shown. The app uses the network's account registry for this flow.
+
+<CardGroup cols={2}>
+  <Card title="First visit" icon="user" href="/accounts">Register a nickname or accept a transfer from another wallet.</Card>
+  <Card title="Already registered" icon="users" href="/groups">Choose founders and deploy a group.</Card>
+</CardGroup>
+
+If the app says no network is configured, the site has no deployment addresses for this flow. The [local setup guide](https://github.com/no-hive/darwin_core/tree/staging/contracts/integration) describes the Anvil environment.
+
+## What comes next
+
+The next app milestone is a shared group view where every founder can find the same journal and follow an actual proposal from preparation to execution.

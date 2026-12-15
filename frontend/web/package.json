@@ -44,6 +44,8 @@
     "astro": "7.4.12",
     "esbuild": "0.28.2",
     "html-react-parser": "6.1.9",
+    "istanbul-lib-coverage": "^3.2.2",
+    "istanbul-lib-instrument": "^6.0.3",
     "jsdom": "31.0.1",
     "linkedom": "^0.18.15",
     "pako": "3.0.2",
@@ -59,6 +61,7 @@
   "dependencies": {
     "@portabletext/to-html": "^6.0.0",
     "@sanity/image-url": "^2.2.0",
+    "ethers": "^6.17.0",
     "highlight.js": "^11.12.0"
   }
 }

@@ -1,0 +1,22 @@
+---
+title: "Journal rewards"
+description: "See when a journal awards score and how a group can change that rule."
+---
+
+![The registry calls the configured Darwin Score Module. The module applies the journal rule and writes a contribution to Score Storage.](/diagrams/scoring.svg)
+
+## One rule per journal
+
+The bird survey starts with one point per submission. If Mia has one founding point and submits two findings through her account, she now has three points. Verifying either finding or cancelling verification leaves those three points intact.
+
+The **Darwin Score Module** can serve many journals. Each group decides whether it awards points and how many. If the survey changes its award from one to five, only later submissions earn five.
+
+<Warning>
+  Anyone can submit unverified observations repeatedly and accumulate voting power under the current rule. The local example demonstrates the mechanics. A live group needs a policy for abuse and review.
+</Warning>
+
+## What happens if scoring fails?
+
+The DAO authorizes the module in Score Storage, connects it in the registry and sets the award rule. A failed callback rolls back the submission, including the new record number. The executor can disconnect a faulty module or switch to another one. Disconnecting stops new awards and preserves previous contributions. Standalone records skip this path entirely.
+
+**Next step.** Evaluate which actions should earn points and whether review should precede an award. See [how score becomes votes](/liquid-dao-v1).

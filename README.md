@@ -2,8 +2,20 @@
 
 # Darwin Core Protocol
 
+[![License](https://img.shields.io/github/license/no-hive/darwin_core?style=flat&color=purple)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/no-hive/darwin_core/main?style=flat&color=blue)](https://github.com/no-hive/darwin_core/commits/main/)
+[![CI](https://github.com/no-hive/darwin_core/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/no-hive/darwin_core/actions/workflows/ci.yml?query=branch%3Amain)
+
 Darwin Core is a monorepo for the Darwin Core Protocol website, application,
 tools, content studio, and smart-contract modules.
+
+CI selects checks by changed paths. [Coverage](.github/workflows/coverage.yml)
+shows the last successfully published line coverage on `main`.
+
+- **Smart contracts** combines Foundry unit and integration tests across
+  `contracts/*/src`, counting each executable Solidity line once.
+- **App** measures TypeScript and TSX in `frontend/app/src` with the catalog
+  tests and React hydration checks for every generated App route.
 
 Development takes place on `staging`; reviewed changes reach `main` through a pull request. See [Contributing](CONTRIBUTING.md) for the branch and release workflow.
 
@@ -26,7 +38,8 @@ Independent Foundry projects live in [`contracts/`](contracts/).
 - [`score-as-a-service/`](contracts/score-as-a-service/) — DAO executors, scores, recognition and historical snapshots.
 - [`darwin-score-module/`](contracts/darwin-score-module/) — optional scoring for new journal records.
 - [`agora-governor-fork/`](contracts/agora-governor-fork/) — the Agora Governor core and its dependencies for DAO proposals, voting, and timelock execution.
-- [`integration/`](contracts/integration/) — cross-contract tests through voting snapshots. Governor execution remains pending.
+- [`wallets/`](contracts/wallets/) — named accounts with two-step controller changes.
+- [`integration/`](contracts/integration/) — local group creation, Governor voting and timelock execution.
 
 ### Read-only data access
 
@@ -50,3 +63,7 @@ it changes; see [Contributing](CONTRIBUTING.md) for the available scopes.
 
 Source code is available under the [MIT License](LICENSE). Original project
 images are available under the [image license](IMAGE-LICENSE.md).
+
+## Project map
+
+![Darwin Core Protocol architecture](.github/assets/darwin-core-map-v3.png)

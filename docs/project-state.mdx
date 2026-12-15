@@ -1,44 +1,24 @@
 ---
-title: "Status"
-description: "Honest status of the project: what is live, what is planned"
+title: "Status and plans"
+description: "What you can try now, what needs a local setup and what each part of the project still needs."
 ---
 
-<Warning>
-The project is at a **very early stage of development**. Use it for experiments only.
-</Warning>
+The guides describe the current source tree. Earlier Sepolia experiments used a different version. There is no confirmed public deployment of this full stack in the repository.
 
-## What exists today
+| Area | Working today | Next step |
+| --- | --- | --- |
+| [App](/dapp) | Explore sample profiles, findings, research and proposals | Connect these views to shared network data |
+| [Accounts](/accounts) | Register a unique nickname and transfer control on a configured network | Show account activity across devices |
+| [Groups](/groups) | Create a local DAO with equal starting scores | Make groups discoverable to all founders |
+| [Registry](/main-protocol-v1) | Create observations and change journal verification through contracts | Check a test deployment against its transaction receipts |
+| [Scoring](/journal-scoring) | Award points when a journal receives an observation | Decide how to handle repeated or low-quality submissions |
+| [Voting](/agora-governor) | Run a proposal through execution in integration tests | Show snapshot progress and real votes in the app |
+| [Data access](/graph) | Build an index and query it with the SDK | Verify a public endpoint and package installation |
 
-The project is on **Ethereum Sepolia Testnet**. Voting, the protocol and the link between them are implemented there, in a **very raw, test format**:
+## Before using real field data
 
-1. **A protocol for recording findings** using the Darwin Core system.
-2. **A DAO voting system**, built on the basis of [Agora](https://github.com/voteagora) and [LiquidDAO](/liquid-dao-v1). The LiquidDAO design is described in the [whitepaper](https://no-hive.github.io/liquid_dao_v1).
-3. **The link between the two**, a [hook](/how-it-works) that connects the protocol and the voting.
+Local chains can reset. Public networks expose names, evidence links and coordinates. Use sample observations and avoid sensitive locations. The current contracts are experimental and have not been independently audited as a system.
 
-Raw means that things work as a test, not as a finished product: expect rough edges, changes and resets.
+## Longer-term questions
 
-## Main limitations
-
-- **Testnet only.** Everything runs on a test network.
-- **No audit.**
-- **Constant, active rework.** The project is being actively reworked all the time, and this may **reset previously recorded findings**.
-- **No privacy yet.** Everything you upload is public.
-
-## How to use the protocol safely
-
-- Use the protocol **for experiments only**.
-- **Do not upload data you are afraid to lose.**
-- **Do not upload sensitive data.** There is no privacy, so anything sensitive would be exposed.
-- To try the protocol, **use the "Not a real finding" flag** and write anything you like. The system accepts it. This lets you try the protocol with no real data until it becomes stable. Such findings go into a **separate group and a separate journal**, clearly marked as not real.
-
-## Planned, not built yet
-
-These parts of the vision are **not** part of the current prototype:
-
-- **Move to Base**: day-to-day life of the project (findings, discussions, verification, voting) on Base, with the permanent registry on Ethereum mainnet. The prototype runs on Ethereum Sepolia first, and moving to Base is the next step.
-- **App rework**: simpler groups, and an invitation to the group that best matches a new person's interests.
-- **Funding**: crowdfunding and retrofunding for groups.
-- **Read-only GraphQL API and SDK**: experimental source is available for local builds. Bring your own matching Subgraph endpoint. See [Data access](/graph).
-- **Connection to research**: linking findings to scientific publications.
-- **Physical device**: hardware-based verification.
-- **Privacy**: hiding data without losing it.
+How can groups share evidence without revealing a vulnerable species' location? How should a publication link back to the exact finding it used? These are [research directions](/vision). The priorities above carry no release dates.

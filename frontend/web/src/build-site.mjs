@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { copyFileSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { articleRenderer,appRenderer } from './config/migration.mjs';
 import {contentSource} from '../cms/lib/config.mjs';
@@ -29,5 +29,13 @@ if (renderer === 'astro') {
 }
 if(selectedAppRenderer==='react')run(['src/build-app.mjs']);
 run(['src/build.mjs']);
+const groupArtifact=path.resolve(root,'../../contracts/integration/out/group.json');
+if(process.env.DWC_GROUP_NETWORK)run(['../../contracts/integration/prepare-group.mjs']);
+if(process.env.DWC_GROUP_NETWORK || process.env.DWC_INCLUDE_GROUP === 'true'){
+  copyFileSync(groupArtifact,path.join(root,'dist/group.json'));
+}
+if(process.env.DWC_GROUP_NETWORK){
+  copyFileSync(process.env.DWC_GROUP_NETWORK,path.join(root,'dist/group-network.json'));
+}
 run(['cms/scripts/delivery-manifest.mjs']);
 console.log(`Article renderer: ${renderer}; all articles (EN/ES). No QA was run by the build.`);
