@@ -26,7 +26,8 @@ Independent Foundry projects live in [`contracts/`](contracts/).
 - [`score-as-a-service/`](contracts/score-as-a-service/) — DAO executors, scores, recognition and historical snapshots.
 - [`darwin-score-module/`](contracts/darwin-score-module/) — optional scoring for new journal records.
 - [`agora-governor-fork/`](contracts/agora-governor-fork/) — the Agora Governor core and its dependencies for DAO proposals, voting, and timelock execution.
-- [`integration/`](contracts/integration/) — cross-contract tests through voting snapshots. Governor execution remains pending.
+- [`wallets/`](contracts/wallets/) — named accounts with two-step controller changes.
+- [`integration/`](contracts/integration/) — local group creation, Governor voting and timelock execution.
 
 ### Read-only data access
 
