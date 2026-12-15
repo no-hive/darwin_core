@@ -9,7 +9,13 @@
 Darwin Core is a monorepo for the Darwin Core Protocol website, application,
 tools, content studio, and smart-contract modules.
 
-CI selects checks by changed paths. [Main Protocol coverage](.github/workflows/coverage.yml) measures line coverage only for production Solidity in `contracts/main-protocol/src/`. A failed run leaves the last published result in place.
+CI selects checks by changed paths. [Coverage](.github/workflows/coverage.yml)
+shows the last successfully published line coverage on `main`.
+
+- **Smart contracts** combines Foundry unit and integration tests across
+  `contracts/*/src`, counting each executable Solidity line once.
+- **App** measures TypeScript and TSX in `frontend/app/src` with the catalog
+  tests and React hydration checks for every generated App route.
 
 Development takes place on `staging`; reviewed changes reach `main` through a pull request. See [Contributing](CONTRIBUTING.md) for the branch and release workflow.
 
