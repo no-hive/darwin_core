@@ -1,4 +1,4 @@
-import type { MouseEvent, ReactNode } from "react";
+import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { MantineProvider, createTheme } from "@mantine/core";
 import { SuccessFeedback } from "./SuccessFeedback";
 import type { Locale } from "./types";
@@ -67,7 +67,19 @@ const theme = createTheme({
 });
 const paletteVariables = () => ({
   variables: {},
-  light: {},
+  light: {
+    "--mantine-color-body": "#f4f6ef",
+    "--mantine-color-text": "#173b2a",
+    "--mantine-color-dimmed": "#4f6756",
+    "--mantine-color-anchor": "#2d6b40",
+    "--mantine-color-bright": "#173b2a",
+    "--mantine-color-border": "#9bb4a0",
+    "--mantine-color-default": "#ffffff",
+    "--mantine-color-default-hover": "#e2ece0",
+    "--mantine-color-default-color": "#173b2a",
+    "--mantine-color-default-border": "#9bb4a0",
+    "--mantine-color-placeholder": "#596f5e",
+  },
   dark: {
     "--mantine-color-body": "#0d2613",
     "--mantine-color-text": "#e8eedb",
@@ -93,10 +105,31 @@ export function AppFrame({
   onClick: (event: MouseEvent) => void;
   children: ReactNode;
 }) {
+  const [scheme, setScheme] = useState<"dark" | "light">("dark");
+  useEffect(() => {
+    try { if (localStorage.getItem("dwc-app-theme") === "light") setScheme("light"); } catch {}
+  }, []);
+  useEffect(() => {
+    document.body.dataset.appTheme = scheme;
+    try { localStorage.setItem("dwc-app-theme", scheme); } catch {}
+  }, [scheme]);
+  useEffect(() => {
+    const options = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-theme-choice]"));
+    for (const option of options) option.setAttribute("aria-pressed", String(option.dataset.themeChoice === scheme));
+    const handleChoice = (event: Event) => {
+      const value = (event.currentTarget as HTMLButtonElement).dataset.themeChoice;
+      if (value === "dark" || value === "light") setScheme(value);
+      const menu = document.querySelector(".theme-dropdown");
+      menu?.classList.remove("is-open");
+      menu?.querySelector("button")?.setAttribute("aria-expanded", "false");
+    };
+    options.forEach(option => option.addEventListener("click", handleChoice));
+    return () => options.forEach(option => option.removeEventListener("click", handleChoice));
+  }, [scheme]);
   return (
     <MantineProvider
       theme={theme}
-      forceColorScheme="dark"
+      forceColorScheme={scheme}
       cssVariablesResolver={paletteVariables}
       cssVariablesSelector=".mantine-app"
       deduplicateCssVariables={false}

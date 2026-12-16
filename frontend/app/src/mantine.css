@@ -870,3 +870,25 @@ body main.mantine-app .proposal-detail .mantine-Button-label{white-space:normal;
 @media(max-width:1050px){
   body main.mantine-app .proposal-detail .proposal-vote-aside{position:static!important;max-height:none}
 }
+
+/* Keep the right-hand panels aligned to four navigation units. */
+body.app-page{--app-panel-control:var(--nav-edge);--app-panel-unit:calc(2 * var(--app-panel-control));--app-panel-width:calc(4 * var(--app-panel-unit) + 1px)}
+@media(min-width:701px) and (max-width:1100px){
+  body.app-page{--app-panel-brand-space:195px;--app-panel-control:min(40px, calc((100vw - 2 * var(--nav-edge) - var(--app-panel-brand-space)) / 24))}
+}
+@media(min-width:701px) and (max-width:800px){
+  body.app-page{--app-panel-brand-space:120px}
+}
+@media(min-width:1051px){
+  body main.mantine-app :is(.main-feed-layout,.work-layout,.profile-findings-layout,.proposal-vote-layout,.proposal-detail-layout,.finding-create-page,.group-workspace,.research-page-canvas,.group-journal-layout){
+    grid-template-columns:minmax(0,1fr) var(--app-panel-width);
+  }
+  body main.mantine-app .finding-core-layout{grid-template-columns:minmax(0,1fr) var(--app-panel-width)!important}
+}
+@media(min-width:701px) and (max-width:1050px){
+  body main.mantine-app :is(.main-feed-sidebar,.work-context,.finding-live-preview,.proposal-vote-aside,.profile-summary-aside){
+    width:var(--app-panel-width);
+    max-width:100%;
+    justify-self:end;
+  }
+}

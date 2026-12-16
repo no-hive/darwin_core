@@ -13,6 +13,35 @@
  listen(brandToggle,'click',()=>showBrand(brandToggle.getAttribute('aria-expanded')!=='true'));
  listen(brand,'keydown',e=>{if(e.key==='Escape'){showBrand(false);brandToggle.focus();showBrand(false);}});
  }
+ const wallet=nav.querySelector('.app-wallet');
+ if(wallet){
+   const walletKey='dwc-demo-wallet-connected';
+   let connected=false;
+   try{connected=sessionStorage.getItem(walletKey)==='true';}catch{}
+   const renderWallet=()=>{
+     document.body.toggleAttribute('data-demo-wallet-connected',connected);
+     wallet.innerHTML=connected
+       ? '<span class="app-wallet-name">Alan Li</span><span class="app-wallet-address">0x7A12…B93F</span>'
+       : '<span>Connect</span>';
+     wallet.setAttribute('aria-label',connected?'Demo wallet connected: Alan Li, 0x7A12…B93F':'Connect wallet (demo)');
+     wallet.title=connected?'Demo wallet — no wallet is connected':'Demo only — no wallet will be connected';
+   };
+   renderWallet();
+   const logout=nav.querySelector('.app-wallet-logout');
+   listen(logout,'click',()=>{
+     if(!connected||!window.confirm('Disconnect the demo wallet?'))return;
+     connected=false;
+     try{sessionStorage.removeItem(walletKey);}catch{}
+     renderWallet();
+     wallet.focus();
+   });
+   listen(wallet,'click',()=>{
+     if(connected)return;
+     connected=true;
+     try{sessionStorage.setItem(walletKey,'true');}catch{}
+     renderWallet();
+   });
+ }
  const languageKey='dwc-language-confirmed-v1';
  let confirmed=false;try{confirmed=!!localStorage.getItem(languageKey);}catch{}
  let external=true;try{external=!document.referrer||new URL(document.referrer).origin!==location.origin;}catch{}
@@ -119,7 +148,7 @@
    for(const button of controls.filter(control=>control.tagName==='BUTTON'))listen(button,'click',()=>{const open=!container.classList.contains('is-open');closeMenus();container.classList.toggle('is-open',open);expanded(open);});
    listen(container,'mouseenter',()=>{if(!nav.classList.contains('is-animating')&&matchMedia('(hover:hover)').matches){closeMenus();container.classList.add('is-open');expanded(true);}});
    listen(container,'mouseleave',()=>{container.classList.remove('is-open');expanded(false);});
-   listen(trigger,'keydown',event=>{if(event.key==='ArrowDown'){event.preventDefault();container.classList.add('is-open');expanded(true);container.querySelector('.nav-menu a,.lang-menu a')?.focus();}});
+   listen(trigger,'keydown',event=>{if(event.key==='ArrowDown'){event.preventDefault();container.classList.add('is-open');expanded(true);container.querySelector('.nav-menu a,.nav-menu button,.lang-menu a')?.focus();}});
  }
  listen(document,'click',e=>{if(!e.target.closest('.nav-dropdown,.lang-dropdown'))closeMenus();});
  listen(nav,'keydown',e=>{if(e.key==='Escape'){const trigger=e.target.closest('.nav-dropdown,.lang-dropdown')?.querySelector('.nav-trigger,.lang-trigger');closeMenus();trigger?.focus();}});

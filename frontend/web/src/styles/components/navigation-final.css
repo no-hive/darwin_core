@@ -138,3 +138,88 @@ body footer,body .site-footer{background:#000000;background-image:none}
 .site-header .brand-menu-socials{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;margin-top:12px;padding:12px 0 0;border-top:1px solid var(--line)}
 .site-header .brand-menu-socials :is(a,button){width:32px;height:32px;flex:0 0 32px;padding:6px;color:var(--muted)}
 .site-header .brand-menu-socials :is(a,button):hover,.site-header .brand-menu-socials :is(a,button):focus-visible{color:var(--accent)}
+
+/* Theme and language controls use the same navigation width as their neighbours. */
+.site-nav .theme-dropdown .nav-trigger svg,.site-nav .theme-menu svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.site-nav .theme-menu button,.site-nav .language-unavailable{display:flex;align-items:center;gap:10px;width:100%;height:40px;padding:0 12px;border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));background:var(--bg);color:var(--muted);font:500 12px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase}
+.site-nav .theme-menu button{cursor:pointer}
+.site-nav .theme-menu button:hover,.site-nav .theme-menu button:focus-visible,.site-nav .theme-menu button[aria-pressed="true"]{border-color:var(--accent);color:var(--ink)}
+.site-nav .language-unavailable{opacity:.6;cursor:not-allowed}
+
+
+/* App navigation units: utility, one, two and three columns. */
+.site-nav.app-nav{--app-nav-unit:calc(2 * var(--nav-control-size))}
+.site-nav.app-nav>a:not(.app-search-link){width:calc(2 * var(--app-nav-unit));flex:0 0 calc(2 * var(--app-nav-unit))}
+.site-nav.app-nav>a.app-add-finding{width:calc(2 * var(--app-nav-unit));flex-basis:calc(2 * var(--app-nav-unit))}
+.site-nav.app-nav>.theme-dropdown,.site-nav.app-nav>.lang-dropdown{width:var(--app-nav-unit);flex:0 0 var(--app-nav-unit)}
+.site-nav.app-nav>.app-wallet-tile{position:relative;width:calc(2 * var(--app-nav-unit));flex:0 0 calc(2 * var(--app-nav-unit));height:100%}
+.site-nav.app-nav .app-wallet{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;height:100%;padding:0 6px;border:1px solid #d9ead2;background:#d9ead2;color:var(--bg);font:500 12px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.site-nav.app-nav .app-wallet-name,.site-nav.app-nav .app-wallet-address{font:inherit;letter-spacing:inherit;text-transform:inherit}
+.site-nav.app-nav .app-wallet-actions{position:absolute;inset:0;display:none;grid-template-columns:1fr 1fr}
+body[data-demo-wallet-connected] .site-nav.app-nav .app-wallet-tile:is(:hover,:focus-within) .app-wallet-actions{display:grid}
+.site-nav.app-nav .app-wallet-actions :is(a,button){display:grid;place-items:center;min-width:0;padding:0;border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));background:var(--bg);color:var(--muted);cursor:pointer}
+.site-nav.app-nav .app-wallet-actions :is(a,button):is(:hover,:focus-visible){z-index:2;border-color:var(--accent);background:var(--bg);color:var(--ink)}
+.site-nav.app-nav .app-wallet-actions svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+body.app-page:not([data-demo-wallet-connected]) .site-nav.app-nav>a.app-add-finding{background:var(--bg);border-color:color-mix(in srgb,var(--accent) 42%,var(--line));color:var(--muted)}
+body.app-page[data-demo-wallet-connected] .site-nav.app-nav .app-wallet{background:var(--bg);border-color:color-mix(in srgb,var(--accent) 42%,var(--line));color:var(--ink);cursor:default}
+@media(min-width:701px) and (max-width:1100px){
+ body .site-header .site-nav.app-nav:not(.is-collapsed){width:auto}
+}
+
+
+/* Both menus align with the combined theme and language controls. */
+.site-nav.app-nav .theme-dropdown .theme-menu{left:0;right:auto;width:calc(2 * var(--app-nav-unit))}
+.site-nav.app-nav .lang-dropdown .lang-menu{left:auto;right:0;width:calc(2 * var(--app-nav-unit))}
+.site-nav.app-nav :is(.theme-menu button,.lang-menu a,.language-unavailable){font:500 12px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase}
+.site-nav.app-nav .app-wallet{font:500 12px/1 var(--body);letter-spacing:.06em;text-transform:uppercase}
+@media(min-width:701px) and (max-width:1100px){
+  body .site-header .site-nav.app-nav{--nav-control-size:min(40px, calc((100vw - 2 * var(--nav-edge) - var(--app-brand-space)) / 24))}
+  body .site-header .site-nav.app-nav>a.app-search-link{width:var(--nav-control-size);flex:0 0 var(--nav-control-size)}
+  body .site-header .site-nav.app-nav>a.app-section-link{width:calc(2 * var(--app-nav-unit));flex:0 0 calc(2 * var(--app-nav-unit))}
+  body .site-header .site-nav.app-nav>a.app-add-finding{width:calc(2 * var(--app-nav-unit));flex:0 0 calc(2 * var(--app-nav-unit))}
+  body .site-header .site-nav.app-nav>.theme-dropdown,body .site-header .site-nav.app-nav>.lang-dropdown{width:var(--app-nav-unit);flex:0 0 var(--app-nav-unit)}
+}
+
+.site-nav.app-nav .theme-menu button{font-family:var(--body);font-size:12px;font-weight:500;line-height:1.3;letter-spacing:.06em;text-transform:uppercase}
+/* Menu labels match the main navigation, including their inner text nodes. */
+.site-header .site-nav .theme-menu button,
+.site-header .site-nav .theme-menu button span,
+.site-header .site-nav .lang-menu a,
+.site-header .site-nav .language-unavailable,
+.site-header .site-nav .app-wallet,
+.site-header .site-nav .app-wallet-name,
+.site-header .site-nav .app-wallet-address{
+  font:500 var(--nav-label-size)/1 var(--body);
+  letter-spacing:var(--nav-label-spacing);
+  text-transform:uppercase;
+}
+body.app-page[data-demo-wallet-connected] .site-header .site-nav .app-wallet{color:var(--muted)}
+body.app-page[data-app-theme="light"][data-demo-wallet-connected] .site-header .site-nav .app-wallet{color:#4f6756}
+.site-nav.app-nav>a.app-section-link{width:calc(1.5 * var(--app-nav-unit));flex:0 0 calc(1.5 * var(--app-nav-unit))}
+@media(min-width:701px) and (max-width:1100px){
+ body .site-header .site-nav.app-nav>a.app-section-link{width:calc(1.5 * var(--app-nav-unit));flex:0 0 calc(1.5 * var(--app-nav-unit))}
+}
+
+.site-nav.app-nav>a.app-search-link{width:var(--app-nav-unit);flex:0 0 var(--app-nav-unit)}
+@media(min-width:701px) and (max-width:1100px){body .site-header .site-nav.app-nav>a.app-search-link{width:var(--app-nav-unit);flex:0 0 var(--app-nav-unit)}}
+
+.site-nav.app-nav .app-wallet-actions :is(a,button),
+.site-nav.app-nav .app-wallet-actions :is(a,button) svg{
+  transition:none;
+  animation:none;
+  transform:none;
+}
+body.app-page[data-app-theme="light"] .site-header .site-nav.app-nav > a.app-add-finding,
+body.app-page[data-app-theme="light"]:not([data-demo-wallet-connected]) .site-header .site-nav.app-nav > a.app-add-finding{
+  background:#234e32;
+  border-color:#234e32;
+  color:#fff;
+}
+body.app-page[data-app-theme="light"] .site-header .site-mark:after{background:#c7ff00}
+body.app-page[data-app-theme="light"][data-demo-wallet-connected] .site-header .site-nav.app-nav > a.app-add-finding{background:#234e32;border-color:#234e32;color:#fff}
+
+@media(min-width:601px){
+  /* Start the closing stroke at the sticky panel's top, even at fractional zoom. */
+  .app-nav.is-collapsed .nav-collapse{height:calc(var(--nav-height) - 1px);border-bottom:0}
+  .app-nav.is-collapsed .nav-collapse::after{content:"";position:absolute;top:100%;left:-1px;right:-1px;border-top:1px solid;border-color:inherit;pointer-events:none}
+}

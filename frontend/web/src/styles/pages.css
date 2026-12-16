@@ -364,3 +364,36 @@ body.mantine-app-page footer.site-footer{margin-top:var(--nav-edge)}
 .ocean-page .journey-button:hover{background:color-mix(in srgb,var(--accent) 5%,transparent);border-color:var(--accent)}
 body.ocean-page{--bg:#000000;--ink:#e1f2ff;--muted:#85a9c4;--accent:#51baff;--line:#18384f}
 @media(max-width:600px){.ocean-page h1{font-size:clamp(50px,12.5vw,70px)}.ocean-study{padding-bottom:60px}.ocean-study .artwork{max-width:none}.ocean-page .intro-copy{font-size:13px}}
+
+/* App light theme uses the same mascot artwork as the dark theme. */
+body.app-page[data-app-theme="light"]{--bg:#e8efe5;--ink:#173b2a;--muted:#4f6756;--accent:#2d6b40;--line:#9bb4a0;background:#e8efe5;color-scheme:light}
+body.app-page[data-app-theme="light"]:before{background:none}
+body.app-page[data-app-theme="light"] .site-header{background:transparent}
+body.app-page[data-app-theme="light"] .site-mark{color:#2d6b40}
+body.app-page[data-app-theme="light"] .site-nav>a,body.app-page[data-app-theme="light"] .site-nav button{border-color:#8ba58f;color:#294c35}
+body.app-page[data-app-theme="light"] .site-nav .app-add-finding{background:#2d6b40;color:#fff;border-color:#2d6b40}
+body.app-page[data-app-theme="light"] .explorer-banner:before{background-image:url('/assets/search-fern-light.png');opacity:1}
+body.app-page[data-app-theme="light"] .explorer-banner{background:#eef2dd}
+body.app-page[data-app-theme="light"] .explorer-copy h1,body.app-page[data-app-theme="light"] .explorer-copy p{color:#173b2a}
+body.app-page[data-app-theme="light"] .site-header .site-nav a.app-add-finding{background:#2d6b40;color:#fff;border-color:#2d6b40}
+body.app-page[data-app-theme="light"]:not([data-demo-wallet-connected]) .site-header .site-nav a.app-add-finding{background:#e8efe5;border-color:#9bb4a0;color:#294c35}
+body.app-page[data-app-theme="light"] .site-nav.app-nav .app-wallet{background:#2d6b40;border-color:#2d6b40;color:#fff}
+body.app-page[data-app-theme="light"][data-demo-wallet-connected] .site-nav.app-nav .app-wallet{background:#e8efe5;border-color:#9bb4a0;color:#173b2a}
+
+/* Preserve the dark-theme mascot's shaded silhouette on the light canvas. */
+body.app-page[data-app-theme="light"] .site-mark:before{
+  top:calc(50% + .2645px);
+  transform:translateY(-50%);
+  height:51.06px;
+  background:#020f08;
+  -webkit-mask:url("assets/dwc-crab-crystal-mask.webp") center/auto 100% no-repeat;
+  mask:url("assets/dwc-crab-crystal-mask.webp") center/auto 100% no-repeat;
+  mask-mode:alpha;
+}
+body.app-page[data-app-theme="light"] .site-mark:after{background:#c7ff00}
+body.app-page[data-app-theme="light"] .site-header .site-nav a.app-add-finding,
+body.app-page[data-app-theme="light"]:not([data-demo-wallet-connected]) .site-header .site-nav a.app-add-finding{
+  background:#234e32;
+  border-color:#234e32;
+  color:#fff;
+}
