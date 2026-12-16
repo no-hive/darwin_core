@@ -1,5 +1,17 @@
 {
-  "through": "c535428a4e83917ef19075f871eb92c3e8fb4731",
-  "versions": {"repo": "0.0.0"},
-  "releases": []
+  "through": "85b7f62f0983416259fce7dbe798122d32b3bdec",
+  "versions": {
+    "repo": "0.1.0",
+    "app": "0.1.0"
+  },
+  "releases": [
+    {
+      "tag_name": "app/v0.1.0",
+      "body": "- add light theme and update navigation"
+    },
+    {
+      "tag_name": "repo/v0.1.0",
+      "body": "- app — add light theme and update navigation"
+    }
+  ]
 }
