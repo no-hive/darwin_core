@@ -15,6 +15,7 @@ import {prepareReactApp} from './layouts/react-app.mjs';
 import {pageMetadata} from './lib/page-metadata.mjs';
 import {renderArticle} from './layouts/article.mjs';
 import {selectPageLayout} from './redesign/layout.mjs';
+import * as informationChrome from './redesign/chrome.mjs';
 import {newsletter} from './layouts/newsletter.mjs';
 import {localize,preparePage} from './layouts/localize.mjs';
 import {SITE} from './config/site.mjs';
@@ -46,7 +47,8 @@ async function render(html,relative,lang,localized){
  const route=routeOf(relative),{document}=parseHTML(html);
  const currentArticle=localized.find(article=>route===`blog/${article.slug}/`);
  const availableLocales=(currentArticle?.availableLocales||locales).filter(locale=>locales.includes(locale));
- const layout=selectPageLayout(lang,route,availableLocales);
+ const layout=selectPageLayout(lang,route,availableLocales,informationChrome);
+ if(layout.redesigned)document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="/assets/information.css">');
  document.documentElement.lang=lang;
  document.querySelectorAll('link[rel="icon"],link[rel="shortcut icon"],link[rel="apple-touch-icon"]').forEach(n=>n.remove());
  document.head.insertAdjacentHTML('beforeend',faviconLinks);
@@ -63,7 +65,7 @@ async function render(html,relative,lang,localized){
  document.body.insertAdjacentHTML('beforeend','<script defer src="/i18n.js"></script>');
  if(document.body.classList.contains('about-scroll-page'))document.body.insertAdjacentHTML('beforeend','<script defer src="/about-scroll.js"></script>');
  localize(document,lang);preparePage(document,lang,route,localized);
- document.querySelector('.site-footer .footer-app-column').insertAdjacentHTML('afterend',newsletter(lang,'footer'));
+ document.querySelector('.site-footer .footer-app-column')?.insertAdjacentHTML('afterend',newsletter(lang,'footer'));
  if(currentArticle)document.querySelector('.article-related')?.insertAdjacentHTML('beforebegin',newsletter(lang));
  if(['community/','future/'].includes(route))document.body.insertAdjacentHTML('beforeend',`<dialog class="newsletter-dialog" aria-labelledby="newsletter-heading"><button class="newsletter-dialog-close" aria-label="${lang==='es'?'Cerrar':'Close'}">×</button>${newsletter(lang,'modal')}</dialog>`);
  document.body.insertAdjacentHTML('beforeend','<script defer src="/newsletter.js"></script>');
