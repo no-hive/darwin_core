@@ -10,7 +10,7 @@ export function sitemap(urls, origin, modified) {
   const entries = urls.map(url => {
     const parsed = new URL(url);
     if (parsed.origin !== origin || parsed.href !== url || parsed.search || parsed.hash ||
-        !/^\/(en|es)\/.+\/$/.test(parsed.pathname) || !indexable(parsed.pathname)) throw Error('Invalid sitemap URL: ' + url);
+        !/^(?:\/en\/|\/(en|es)\/.+\/)$/.test(parsed.pathname) || !indexable(parsed.pathname)) throw Error('Invalid sitemap URL: ' + url);
     const date = modified.get(parsed.pathname);
     return '<url><loc>' + escapeXml(url) + '</loc>' + (date ? '<lastmod>' + new Date(date).toISOString() + '</lastmod>' : '') + '</url>';
   });

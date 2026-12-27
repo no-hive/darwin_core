@@ -26,7 +26,7 @@ export async function generateAgentContent({output, origin, urls}) {
     const route = new URL(url).pathname;
     const html = path.join(output, route, 'index.html');
     const {document} = parseHTML(await readFile(html, 'utf8'));
-    const md = route.slice(0,-1) + '.md';
+    const md = route === '/en/' ? '/en/index.md' : route.slice(0,-1) + '.md';
     const title = clean(document.title);
     const main = document.querySelector('main') || document.body;
     const blocks = ['# ' + title, '[View the page](' + url + ')', document.querySelector('meta[name="description"]').content];
@@ -47,7 +47,7 @@ export async function generateAgentContent({output, origin, urls}) {
     }
     const body = blocks.join('\n\n') + '\n';
     await writeFile(path.join(output, md), body);
-    if (route === '/en/concept/') await writeFile(path.join(output,'index.md'), body);
+    if (route === '/en/') await writeFile(path.join(output,'index.md'), body);
     pages.push('- [' + label(title) + '](' + origin + md + ')');
     const source = await readFile(html,'utf8');
     await writeFile(html, source.replace('</head>', '<link rel="alternate" type="text/markdown" href="' + origin + md + '"></head>'));

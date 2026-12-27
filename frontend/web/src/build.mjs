@@ -1,3 +1,4 @@
+import {installRedesignedPages} from './redesign/install-pages.mjs';
 import {applyInitialPaint} from './lib/initial-paint.mjs';
 import {cp,mkdir,readdir,readFile,rm,writeFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -14,8 +15,7 @@ import {articleRenderer,appRenderer} from './config/migration.mjs';
 import {prepareReactApp} from './layouts/react-app.mjs';
 import {pageMetadata} from './lib/page-metadata.mjs';
 import {renderArticle} from './layouts/article.mjs';
-import {selectPageLayout} from './redesign/layout.mjs';
-import * as informationChrome from './redesign/chrome.mjs';
+import {renderHeader,renderFooter} from './layouts/chrome.mjs';
 import {newsletter} from './layouts/newsletter.mjs';
 import {localize,preparePage} from './layouts/localize.mjs';
 import {SITE} from './config/site.mjs';
@@ -47,15 +47,13 @@ async function render(html,relative,lang,localized){
  const route=routeOf(relative),{document}=parseHTML(html);
  const currentArticle=localized.find(article=>route===`blog/${article.slug}/`);
  const availableLocales=(currentArticle?.availableLocales||locales).filter(locale=>locales.includes(locale));
- const layout=selectPageLayout(lang,route,availableLocales,informationChrome);
- if(layout.redesigned)document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="/assets/information.css">');
  document.documentElement.lang=lang;
  document.querySelectorAll('link[rel="icon"],link[rel="shortcut icon"],link[rel="apple-touch-icon"]').forEach(n=>n.remove());
  document.head.insertAdjacentHTML('beforeend',faviconLinks);
  document.querySelectorAll('.site-header').forEach(n=>n.remove());
- document.body.insertAdjacentHTML('afterbegin',layout.header);
+ document.body.insertAdjacentHTML('afterbegin',renderHeader(lang,route,availableLocales));
  document.querySelectorAll('.lang-menu a').forEach(a=>{a.dataset.language=a.getAttribute('lang');});
- document.querySelectorAll('footer').forEach(n=>n.remove());document.body.insertAdjacentHTML('beforeend',layout.footer);
+ document.querySelectorAll('footer').forEach(n=>n.remove());document.body.insertAdjacentHTML('beforeend',renderFooter(lang));
  // Replace only the legacy navigation controllers, never feature dictionaries
  // such as workbench-i18n.js, which must load before the tools initialize.
  document.querySelectorAll('script[src]').forEach(n=>{
@@ -133,6 +131,7 @@ renderOgImages(ogImages,root,output);
 // Remove source-only unlocalized templates while retaining adjacent JS/assets.
 // The only entry-point redirects are explicitly listed in config/redirects.mjs.
 for(const file of files)await rm(path.join(output,path.relative(source,file)),{force:true});
+await installRedesignedPages({output,origin,urls});
 const publicUrls = urls.filter(url => indexable(new URL(url).pathname));
 const publishedArticles = locales.flatMap(locale => localizedArticles(locale));
 const modified = new Map(publishedArticles.map(a => ['/' + a.locale + '/blog/' + a.slug + '/', a.updatedAt || a.publishedAt]));
