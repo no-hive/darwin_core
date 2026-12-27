@@ -14,7 +14,7 @@ import {articleRenderer,appRenderer} from './config/migration.mjs';
 import {prepareReactApp} from './layouts/react-app.mjs';
 import {pageMetadata} from './lib/page-metadata.mjs';
 import {renderArticle} from './layouts/article.mjs';
-import {renderHeader,renderFooter} from './layouts/chrome.mjs';
+import {selectPageLayout} from './redesign/layout.mjs';
 import {newsletter} from './layouts/newsletter.mjs';
 import {localize,preparePage} from './layouts/localize.mjs';
 import {SITE} from './config/site.mjs';
@@ -46,13 +46,14 @@ async function render(html,relative,lang,localized){
  const route=routeOf(relative),{document}=parseHTML(html);
  const currentArticle=localized.find(article=>route===`blog/${article.slug}/`);
  const availableLocales=(currentArticle?.availableLocales||locales).filter(locale=>locales.includes(locale));
+ const layout=selectPageLayout(lang,route,availableLocales);
  document.documentElement.lang=lang;
  document.querySelectorAll('link[rel="icon"],link[rel="shortcut icon"],link[rel="apple-touch-icon"]').forEach(n=>n.remove());
  document.head.insertAdjacentHTML('beforeend',faviconLinks);
  document.querySelectorAll('.site-header').forEach(n=>n.remove());
- document.body.insertAdjacentHTML('afterbegin',renderHeader(lang,route,availableLocales));
+ document.body.insertAdjacentHTML('afterbegin',layout.header);
  document.querySelectorAll('.lang-menu a').forEach(a=>{a.dataset.language=a.getAttribute('lang');});
- document.querySelectorAll('footer').forEach(n=>n.remove());document.body.insertAdjacentHTML('beforeend',renderFooter(lang));
+ document.querySelectorAll('footer').forEach(n=>n.remove());document.body.insertAdjacentHTML('beforeend',layout.footer);
  // Replace only the legacy navigation controllers, never feature dictionaries
  // such as workbench-i18n.js, which must load before the tools initialize.
  document.querySelectorAll('script[src]').forEach(n=>{
