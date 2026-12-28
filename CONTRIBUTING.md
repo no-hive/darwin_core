@@ -2,30 +2,136 @@
 
 Use English for code, comments, documentation, and commit messages.
 
-## Branches and delivery
+## Contribution workflow
 
-Use `staging` for ongoing development and keep each commit scoped as described below. Review changes locally or in a preview deployment when one is configured. When the changes on `staging` are ready for release, open a pull request from `staging` to `main`, wait for the applicable CI checks, and merge it. `main` is the production branch.
+1. Identify the affected module and describe the problem or proposed change.
+   For substantial work, use an issue or discussion to establish context.
+2. Start from an up-to-date `staging`. Work on `staging` or use a separate
+   branch for experimental or long-running work that should not be released
+   with the rest of `staging`.
+3. Make a focused change and check affected entry points, callers and generated
+   output. Make compatibility, content and deployment changes clear to reviewers.
+4. Run the relevant checks below. Inspect `git diff --check`, `git diff` and
+   `git status --short`, including new files. Record any unavailable or failing
+   checks and their reasons.
+5. Stage the intended files, review `git diff --cached` and commit according
+   to the scope rules below. Split changes across scopes into separate commits.
+6. Share the change for review using the pull request template. Describe the
+   result, verification and any migration, CMS or deployment steps.
 
-After merging, bring `main` back into `staging` so that its merge commit and any changes made directly to `main` are included before the next release. For long-running or experimental work that should not be released with the rest of `staging`, use a separate branch and merge it into `staging` when ready. Cloudflare preview and production deployments depend on the project's external configuration; the repository CI does not deploy the site.
+When `staging` is ready for release, open a pull request from `staging` to
+`main` and wait for applicable CI checks. After merging, bring `main` back
+into `staging` before the next release. `main` is the production branch.
+Site previews and deployments depend on external Cloudflare configuration.
+Repository CI does not deploy the site.
+
+## Repository map and scopes
+
+Choose the scope for the module whose behavior or source changes. The
+`frontend/` and `contracts/` directories organize modules and do not define
+commit boundaries.
+
+| Scope | Main location or responsibility |
+| --- | --- |
+| `web` | `frontend/web/`: public pages, build, Worker, web QA and editorial delivery |
+| `app` | `frontend/app/` and App-specific changes |
+| `tools` | `frontend/tools/` and frozen data tools under `frontend/web/archive/tools/` |
+| `studio` | `frontend/studio/` and Studio-specific work |
+| `main-protocol` | `contracts/main-protocol/` |
+| `score-as-a-service` | `contracts/score-as-a-service/` |
+| `darwin-score-module` | `contracts/darwin-score-module/` |
+| `agora-governor-fork` | `contracts/agora-governor-fork/` |
+| `wallets` | `contracts/wallets/` |
+| `integration` | `contracts/integration/` |
+| `subgraph` | `subgraph/` |
+| `sdk` | `sdk/` |
+| `packages` | `packages/` |
+| `docs` | `docs/`, including published documentation |
+| `repo` | Repository-wide configuration, release tooling and shared `deployments/` configuration |
+
+When files support another module, choose the scope for the behavior changed
+and explain the relationship. Review a series of scoped commits together.
 
 ## Commits
 
-Use the format `type(scope): description`, with an imperative description and a first line no longer than 72 characters. For example: `fix(app): correct article preview`.
+Use `type(scope): description` with an imperative description in English and
+a first line of at most 72 characters. Examples:
 
-Supported types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, and `revert`. Use `!` after the scope for breaking changes and explain them in the commit body.
+```text
+fix(web): keep the observation card centered
+docs(docs): explain the contribution workflow
+feat(app): add a finding filter
+```
 
-Each commit covers one scope: `web`, `app`, `tools`, `studio`, `score-as-a-service`, `main-protocol`, `agora-governor-fork`, `darwin-score-module`, `wallets`, `integration`, `packages`, `subgraph`, `sdk`, `docs`, or `repo` for repository-wide configuration. Use `repo` for shared deployment configuration in `deployments/`. Split work touching multiple scopes into separate commits. Review the staged changes to verify the scope: the message hook validates the format, not the meaning of the changes.
+Supported types are `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`,
+`build`, `ci`, `chore` and `revert`. Put `!` after the scope for a breaking
+change and describe the migration in the body. Each commit covers one scope.
 
-Enable the local commit hook and template after cloning:
+After cloning, configure the optional local message hook and template:
 
 ```sh
 git config --local core.hooksPath .githooks
 git config --local commit.template .gitmessage
 ```
 
-## Development
+The `commit-msg` hook checks the first-line type, scope, separator and length.
+It does not inspect staged files or verify the meaning of the scope or
+description. The hook applies when enabled locally. GitHub merge commits and
+commits made without the hook can have different subjects.
 
-See [local development](frontend/web/README-LOCAL.md) for the site build. Published blog articles are managed in Sanity, not in the repository.
+## Website and editorial content
+
+`frontend/web/src/redesign/pages/` contains the authored Home, About and
+Vision pages. The public header and footer are shared in
+`frontend/web/src/redesign/`, with public styles and scripts in
+`frontend/web/src/site/assets/redesign/`. Blog and Donate use the shared
+public shell. The App has its own navigation and React sources in
+`frontend/app/`. The build assembles output in `frontend/web/dist/`.
+
+Concept, Future and Community imagery is preserved under
+`frontend/web/archive/legacy-pages/images/`; their current ideas are brought
+together on Vision. Brand Kit and Data Tools sources are
+under `frontend/web/archive/brand-kit/` and `frontend/web/archive/tools/`.
+These directories are outside the website source tree and are not published
+as pages. Preserve the existing redirects when changing retired URLs.
+`qa/frozen-pages.test.mjs` checks the assembled site for archived routes.
+
+Published blog articles are fetched from Sanity. The website build also
+applies local editorial additions from
+`frontend/web/cms/lib/local-article-improvements.mjs` to the fetched snapshot.
+Those additions do not update Sanity. Review both sources and establish how
+edits will reach the CMS before publication. `.migration/` and `dist/` are
+generated output.
+
+## Local checks
+
+For the website, use the Node.js version in `frontend/web/package.json` and
+Python with Pillow, then run:
+
+```sh
+cd frontend/web
+npm ci
+npm run build
+npm run verify
+```
+
+The build fetches published Sanity content and requires network access. It
+generates static output and does not deploy. `npm run verify` checks the
+assembled site, metadata, article links, App hydration and frozen routes.
+For browser interactions, `npm run qa:browser:public` starts the configured
+QA server and requires Playwright and a supported browser. The separate
+`npm run qa:browser` screenshot comparison requires its screenshot baseline.
+See [local development](frontend/web/README-LOCAL.md) for setup.
+
+For App changes, `npm run qa:react` in `frontend/web` provides relevant
+coverage. `npm run qa:tools` tests the frozen tool-processing library without
+publishing the tools. For Studio, Subgraph, SDK and Foundry projects, consult
+their package scripts and applicable jobs in [CI](.github/workflows/ci.yml).
+Include integration checks when affected.
+
+Do not commit secrets, tokens, private keys, local environment files or
+generated site output. Review image and third-party asset licenses before
+adding assets.
 
 ## Continuous integration
 

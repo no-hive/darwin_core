@@ -1,19 +1,15 @@
 ## Summary
 
-<!-- Describe the problem and the resulting behavior. -->
+<!-- Describe the problem and resulting behavior. Link a relevant issue if there is one. -->
 
-## Related issues
+## Affected areas
 
-<!-- Link relevant issues, if any. -->
-
-## Block and changes
-
-<!-- Identify the affected block and summarize the changes. -->
+<!-- Name modules and relevant routes, interfaces, contracts, data or editorial content. -->
 
 ## Verification
 
-<!-- List checks performed and their results, or explain why none were run. -->
+<!-- List commands and results. Note checks not run and why. -->
 
-## Notes for reviewers
+## Compatibility and release notes
 
-<!-- Include migration, deployment or compatibility details when relevant. -->
+<!-- Describe migrations, configuration, CMS synchronization, deployment or rollback steps when relevant. -->
