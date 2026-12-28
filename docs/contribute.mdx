@@ -3,29 +3,70 @@ title: "Contribute"
 description: "How to contribute code, documentation and ideas"
 ---
 
-Darwin Core Protocol is an open source monorepo. Contributions should be clear, focused and written in English. The repository's full contribution guide is in [`CONTRIBUTING.md`](https://github.com/no-hive/darwin_core/blob/main/CONTRIBUTING.md).
+Darwin Core Protocol is an open-source monorepo. Use English for code,
+documentation and commit messages. The repository's
+[contribution guide](https://github.com/no-hive/darwin_core/blob/main/CONTRIBUTING.md)
+contains the complete workflow, scope map, checks and release process.
 
-## Branches and delivery
+## Making a change
 
-Make ongoing changes on `staging`, then open a pull request from `staging` to `main` when they are ready for release. Wait for applicable CI checks and merge, then update `staging` from `main` before the next release. Long-running work can use a separate branch and be merged into `staging` when ready. Site preview and production deployments depend on the external Cloudflare configuration.
+Start from an up-to-date `staging`. Use a separate branch for work that should
+not be released with the rest of `staging`. Describe the problem, make a
+focused change, run the checks for the affected module and review your diff.
+When sharing a pull request, explain the behavior, checks and any compatibility,
+CMS or deployment steps.
 
-## Code and documentation
+Release changes go from `staging` to `main` through a pull request. After
+merging, update `staging` from `main`. Site deployments depend on the
+project's external Cloudflare configuration.
 
-Keep each commit within one project scope. The supported scopes are `web`, `app`, `tools`, `studio`, `score-as-a-service`, `main-protocol`, `agora-governor-fork`, `subgraph`, `sdk`, `docs` and `repo`. Use `repo` for shared configuration such as `deployments/`. If a task affects multiple scopes, split it into separate commits.
+## Commit messages
 
-Use Conventional Commits in the format `type(scope): description`, for example `fix(app): correct article preview`. The repository hook checks the message format and length. To enable the local hook and commit template after cloning, run:
+Use `type(scope): description`, for example
+`fix(web): keep the observation card centered`. The first line must be at most
+72 characters. Each commit covers one scope.
+
+The supported scopes are `web`, `app`, `tools`, `studio`, `main-protocol`,
+`score-as-a-service`, `darwin-score-module`, `agora-governor-fork`, `wallets`,
+`integration`, `subgraph`, `sdk`, `packages`, `docs` and `repo`. The
+[scope map](https://github.com/no-hive/darwin_core/blob/main/CONTRIBUTING.md#repository-map-and-scopes)
+explains their locations.
+
+Enable the local message hook and template after cloning:
 
 ```sh
 git config --local core.hooksPath .githooks
 git config --local commit.template .gitmessage
 ```
 
-The shared CI workflow selects checks based on changed paths. The data access job checks the deployment template, rebuilds the local manifest, and builds and tests the Subgraph and SDK. For local website setup, see the [web development guide](https://github.com/no-hive/darwin_core/blob/main/frontend/web/README-LOCAL.md).
+The hook checks the message format and length. Review staged files to confirm
+the scope. See the full guide for commit types and breaking changes.
 
-Code is distributed under the [MIT License](https://github.com/no-hive/darwin_core/blob/main/LICENSE). Original project images use a separate [image license](https://github.com/no-hive/darwin_core/blob/main/IMAGE-LICENSE.md); third-party assets retain their own licenses.
+## Website and editorial content
 
-## Articles and other ways to help
+The website, React App and Studio live under `frontend/`. Concept, Future,
+Community images, the Brand Kit and Data Tools have archived or frozen sources
+in `frontend/web/archive/`. Review the build and existing redirects before
+changing their status.
 
-Sharing the project on social media is welcome. Public article submissions are not open yet. The existing project blog is managed by the project team in Sanity; article content is not stored in this repository.
+Published blog articles are fetched from Sanity. The website build also applies
+local editorial additions from
+`frontend/web/cms/lib/local-article-improvements.mjs` to its fetched snapshot.
+Those additions do not modify Sanity. Account for both sources when reviewing
+article changes.
 
-You can also help by reporting issues or suggesting free tools. Do not include private keys or personal data in public reports. See [Project state](/project-state) for the project's current security status.
+For setup and commands, see the
+[local website guide](https://github.com/no-hive/darwin_core/blob/main/frontend/web/README-LOCAL.md)
+and the [local checks](https://github.com/no-hive/darwin_core/blob/main/CONTRIBUTING.md#local-checks).
+CI selects checks according to changed paths.
+
+## Other ways to help
+
+You can report issues, suggest free tools or share the project. Public article
+submissions are not open yet. Avoid including private keys or personal data in
+public reports. See [Project state](/project-state) for the current security
+status.
+
+Code is distributed under the [MIT License](https://github.com/no-hive/darwin_core/blob/main/LICENSE).
+Original project images have a separate
+[image license](https://github.com/no-hive/darwin_core/blob/main/IMAGE-LICENSE.md).
