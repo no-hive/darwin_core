@@ -1,20 +1,37 @@
 const sections = [
-  {id:'science',en:'Science',es:'Ciencia'},
-  {id:'tools',en:'Tools',es:'Herramientas'},
-  {id:'blockchain',en:'Blockchain',es:'Blockchain'},
+  {id:'blockchain',en:'Open Science',es:'Ciencia abierta'},
+  {id:'science',en:'Biodiversity',es:'Biodiversidad'},
+  {id:'tools',en:'Data Guides',es:'Guías de datos'},
   // Set enabled to true when project reviews are ready to appear in the blog.
   {id:'projects-reviews',en:'Projects Reviews',es:'Reseñas de proyectos',enabled:false}
 ];
+
+// Editorial groupings override the older CMS section for these published posts.
+// New posts still use their CMS section until explicitly assigned here.
+const sectionOverrides = {
+  'what-is-darwin-core-standard': 'science',
+  'darwin-core-vs-gbif': 'science',
+  'darwin-core-occurrence-event-taxon': 'science',
+  'citizen-science-biodiversity-data': 'science',
+  'prepare-biodiversity-csv-darwin-core': 'tools',
+  'darwin-core-event-date-format': 'tools',
+  'biodiversity-data-deduplication': 'tools',
+  'what-is-desci-decentralized-science': 'blockchain',
+  'biodiversity-data-commons-desci': 'blockchain',
+  'research-contributor-credit-beyond-authorship': 'blockchain',
+  'ipfs-research-data-persistence': 'blockchain',
+};
 
 // Both local and CMS content use the actual locale catalog, never row indexes.
 export function prepareBlog(document, catalog, locale) {
   const index = document.querySelector('#writing-list');
   const visibleSections = sections.filter(section => section.enabled !== false);
-  const visibleCatalog = catalog.filter(article => visibleSections.some(section => section.id === article.section));
+  const sectionFor = article => sectionOverrides[article.slug] || article.section;
+  const visibleCatalog = visibleSections.flatMap(section => catalog.filter(article => sectionFor(article) === section.id));
   document.querySelectorAll('.blog-section').forEach(section => section.remove());
   const labels = locale === 'es' ? {Article:'Artículo',Guide:'Guía',News:'Noticias'} : {Article:'Article',Guide:'Guide',News:'News'};
   for (const section of visibleSections) {
-    const articles = visibleCatalog.filter(article => article.section === section.id);
+    const articles = visibleCatalog.filter(article => sectionFor(article) === section.id);
     if (!articles.length) continue;
     const node = document.createElement('section'); node.className = 'blog-section';
     const heading = document.createElement('h2'); heading.dataset.blogSection = section.id; heading.textContent = section[locale];

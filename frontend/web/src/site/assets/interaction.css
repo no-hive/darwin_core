@@ -1,0 +1,22 @@
+/* Native and ARIA-disabled controls stay unavailable but still respond to a pointer. */
+:root :is(a, button, input:is([type="button"], [type="submit"], [type="reset"]), [role="button"], [role="link"]):is(:disabled, [aria-disabled="true"], [data-disabled]) {
+  pointer-events: auto;
+  cursor: default;
+}
+
+@keyframes interaction-highlight {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.22); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(a, button, input:is([type="button"], [type="submit"], [type="reset"]), summary, [role="button"], [role="link"]):hover {
+    animation: interaction-highlight 160ms ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(a, button, input:is([type="button"], [type="submit"], [type="reset"]), summary, [role="button"], [role="link"]):hover {
+    filter: brightness(1.22);
+  }
+}

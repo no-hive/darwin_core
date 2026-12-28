@@ -1,0 +1,67 @@
+
+/* Full-height opening section and monochrome grid */
+
+/* Black frame along the viewport edges */
+html{background:#000}
+body{box-sizing:border-box;background:#000;padding:6px 6px 0}
+
+/* Black divider between navigation and the first section */
+
+/* Navigation divider appears after the top spacing has scrolled away */
+
+
+
+
+
+/* A shared palette for the homepage */
+
+
+/* Spacious application invitation and understated footer */
+
+
+/* Compact inline update controls */
+
+/* Align the visible mark, including its animated frames. */
+
+
+.about-page{background:#171a18;color:#edf0ea;font-family:'Work Sans',sans-serif;border-top:6px solid #000}.about-wrap{max-width:920px;margin:auto;padding:clamp(48px,7vw,96px) 24px 110px}.about-wrap>h1{font-size:clamp(40px,5vw,64px);letter-spacing:-.045em;line-height:1.1;margin:0 0 42px}.about-card{display:grid;grid-template-columns:minmax(180px,1fr) 1.618fr;background:#000;gap:6px}.about-photo{min-height:260px;background:#303b33;display:grid;place-items:center;color:#a5b5a4;font-size:12px}.about-profile{background:#202620;padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.about-role{font-size:12px;color:#a8e86a;margin:0 0 16px}.about-profile h2{font-size:clamp(28px,3vw,40px);letter-spacing:-.035em;margin:0 0 16px}.about-profile>p:not(.about-role){font-size:16px;line-height:1.6;color:#bac2b9;max-width:390px;margin:0}.about-social{display:flex;gap:6px;flex-wrap:wrap;margin-top:28px}.social{height:38px;display:inline-flex;align-items:center;color:#edf0ea;text-decoration:none;background:#303b33;overflow:hidden;white-space:nowrap}.social-icon{width:38px;text-align:center;flex:none;font-size:17px}.social-label{max-width:0;opacity:0;overflow:hidden;transition:max-width .25s ease,opacity .2s ease,padding .25s ease;font-size:13px}.social:hover .social-label,.social:focus-visible .social-label,.social:focus-within .social-label{max-width:100px;opacity:1;padding-right:12px}.social:hover,.social:focus-visible{background:#425344}.social-unavailable{cursor:default}.about-sections{margin-top:70px}.about-sections section{display:grid;grid-template-columns:45px 1fr;gap:18px;border-top:1px solid #475047;padding:32px 0}.about-sections section>span{font-size:12px;color:#a8e86a;line-height:1.7}.about-sections h2{font-size:clamp(23px,2.5vw,30px);letter-spacing:-.03em;margin:0 0 16px}.about-sections p+p{margin-top:16px}.about-sections p{font-size:16px;line-height:1.7;color:#bac2b9;max-width:640px;margin:0}.about-sections a{display:inline-block;color:#a8e86a;margin-top:20px;text-decoration:none}@media(max-width:650px){.about-card{grid-template-columns:1fr}.about-photo{min-height:240px}.about-sections{margin-top:48px}.about-wrap{padding:48px 18px 80px}}@media(prefers-reduced-motion:reduce){.social-label{transition:none}}
+
+
+.about-sections{margin-top:0}
+.about-sections section:first-child{border-top:1px solid #475047}
+.about-card{grid-template-columns:112px minmax(0,1fr);gap:6px;align-items:stretch;margin:20px 0 18px}
+.about-photo{min-height:0;aspect-ratio:1;overflow:hidden;display:block;background:#def0ff}
+.about-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.about-profile{padding:14px 20px;min-width:0}
+.about-role{margin:0 0 4px;font-size:11px}
+.about-profile h3{font-size:24px;letter-spacing:-.035em;line-height:1.15;margin:0 0 5px}
+.about-profile>p:not(.about-role){font-size:14px;line-height:1.45;max-width:430px}
+.about-social{gap:6px;margin-top:10px}
+.social{height:32px;display:inline-flex;align-items:center;transition:background-color 350ms ease;border-radius:0}
+.social-icon{width:32px;height:32px;display:grid;place-items:center}
+.social-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.social-label{display:grid;grid-template-columns:0fr;max-width:none;opacity:0;padding:0;transition:grid-template-columns 450ms cubic-bezier(.22,1,.36,1),opacity 300ms ease;overflow:hidden;font-size:13px}
+.social-label>span{min-width:0;overflow:hidden}
+.social:hover .social-label,.social:focus-visible .social-label,.social:focus-within .social-label{grid-template-columns:1fr;max-width:none;opacity:1;padding:0}
+.social-label>span::after{content:'';display:inline-block;width:10px}
+.social:focus-visible{outline:1px solid #a8e86a;outline-offset:2px}
+@media(max-width:650px){.about-card{grid-template-columns:80px minmax(0,1fr)}.about-photo{min-height:0;aspect-ratio:auto}.about-profile{padding:12px}.about-sections{margin-top:0}.about-sections section{grid-template-columns:24px minmax(0,1fr);gap:10px}.about-profile>p:not(.about-role){font-size:13px}}
+@media(prefers-reduced-motion:reduce){.social,.social-label{transition:none}}
+
+/* Founder card alignment */
+.about-card{grid-template-columns:160px minmax(0,1fr);align-items:stretch}
+.about-photo{aspect-ratio:auto;min-height:160px;position:relative}
+.about-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.about-social{align-items:center}
+.about-sections .about-social .social{margin:0;display:inline-flex;vertical-align:middle;color:#edf0ea}
+.about-sections .about-social .social-icon{display:grid;place-items:center}
+@media(max-width:650px){.about-card{grid-template-columns:110px minmax(0,1fr)}.about-photo{min-height:150px}}
+
+/* Keep contact labels usable on touchscreens, where there is no reliable hover. */
+@media (hover: none) and (pointer: coarse) {
+  .about-social .social-label { grid-template-columns: 1fr; opacity: 1; }
+}
+@media (max-width: 440px) {
+  .about-card { grid-template-columns: 1fr; }
+  .about-photo { min-height: 160px; }
+}

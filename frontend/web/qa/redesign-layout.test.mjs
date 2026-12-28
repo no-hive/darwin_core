@@ -1,24 +1,27 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { selectPageLayout } from '../src/redesign/layout.mjs';
-import { renderHeader, renderFooter } from '../src/layouts/chrome.mjs';
+import { readFile } from 'node:fs/promises';
+import { parseHTML } from 'linkedom';
+import { routes } from './routes.mjs';
 
-const replacement = { renderHeader: () => 'new header', renderFooter: () => 'new footer' };
-test('legacy pages retain byte-identical chrome even when new chrome is supplied', () => {
-  for (const route of ['app/', 'app/profile/', 'concept/', 'future/', 'community/', 'brand-assets/', 'tools/date-normalizer/']) {
-    const actual = selectPageLayout('en', route, ['en'], replacement);
-    assert.equal(actual.redesigned, false);
-    assert.equal(actual.header, renderHeader('en', route, ['en']));
-    assert.equal(actual.footer, renderFooter('en'));
+test('public routes share the new shell and App retains its own', async () => {
+  const home = parseHTML(await readFile('dist/en/index.html', 'utf8')).document;
+  const publicHeader = home.querySelector('.redesign-header').outerHTML;
+  const publicFooter = home.querySelector('.redesign-footer').outerHTML;
+  assert.equal(home.querySelector('.redesign-footer .footer-bottom span:last-child').textContent, '2027');
+  for (const route of routes) {
+    const { document } = parseHTML(await readFile(`dist${route}index.html`, 'utf8'));
+    if (/^\/(en|es)\/app\//.test(route)) {
+      assert(document.querySelector('body > .app-header'), route);
+      assert(!document.querySelector('.redesign-header'), route);
+    } else {
+      assert.equal(document.querySelector('.redesign-header').outerHTML, publicHeader, route);
+      assert.equal(document.querySelector('.redesign-footer').outerHTML, publicFooter, route);
+      assert(!document.querySelector('body > .site-footer'), route);
+      if (/^\/(en|es)\/blog\//.test(route)) {
+        assert(document.querySelector('link[href="/assets/redesign/blog.css"]'), route);
+        assert(!document.querySelector('link[href^="/style.css"]'), route);
+      }
+    }
   }
-});
-test('English informational routes can receive independent chrome', () => {
-  for (const route of ['', 'vision/', 'about/', 'data-tools/', 'blog/', 'support/']) {
-    assert.deepEqual(selectPageLayout('en', route, ['en'], replacement), {
-      redesigned: true, header: 'new header', footer: 'new footer'
-    });
-  }
-});
-test('without new chrome the existing output remains unchanged', () => {
-  assert.equal(selectPageLayout('en', 'blog/', ['en']).header, renderHeader('en', 'blog/', ['en']));
 });

@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {parseHTML} from 'linkedom';
 import {renderCommunity} from '../src/layouts/community.mjs';
-const source=await readFile('src/site/about-scroll.js','utf8');
+const source=await readFile('archive/legacy-pages/about-scroll.js','utf8');
 for(const locale of ['en','es'])test(`${locale}: retain existing scenes and switch to mountaineers at the final block midpoint`,async()=>{
  const {document}=parseHTML(`<html><body class="about-scroll-page community-page">${renderCommunity(locale)}</body></html>`);
  const section=document.querySelector('[data-about-scene]'),visual=section.querySelector('.scroll-visual'),from=section.querySelector('[data-about-swap-from]'),to=section.querySelector('[data-about-swap-to]');

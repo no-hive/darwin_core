@@ -23,8 +23,9 @@ async function serve(request, {ASSETS}) {
   if (Object.hasOwn(REDIRECTS,key)) return redirect(REDIRECTS[key],url);
   const explicit = route.endsWith('.md');
   const markdown = explicit || wantsMarkdown(request.headers.get('accept'));
-  const page = /^\/(en|es)\/(?!app\/)[a-zA-Z0-9_/-]+\/$/.test(route);
-  const twin = route.slice(0,-1) + '.md';
+  const home = route === '/en/';
+  const page = home || /^\/(en|es)\/(?!app\/)[a-zA-Z0-9_/-]+\/$/.test(route);
+  const twin = home ? '/en/index.md' : route.slice(0,-1) + '.md';
   let response = await ASSETS.fetch(request);
   if (response.status === 404 && /^\/(en|es)\/blog\/[\w-]+\/?$/.test(route)) {
     const state = await ASSETS.fetch(new URL('/publication.json',url));

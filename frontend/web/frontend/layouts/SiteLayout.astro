@@ -10,12 +10,16 @@ const { locale, route, bodyClass, metadata } = Astro.props;
 ---
 <!doctype html>
 <html lang={locale}>
-  <head><SiteHead metadata={metadata} /></head>
+  <head>
+    <SiteHead metadata={metadata} />
+    <link rel="stylesheet" href="/assets/redesign/fonts.css" />
+    <link rel="stylesheet" href="/assets/redesign/chrome.css" />
+  </head>
   <body class={bodyClass} data-metrics-endpoint={SITE.metricsEndpoint || undefined}>
-    <SiteHeader locale={locale} route={route} availableLocales={metadata.alternates.filter(item => item.lang !== 'x-default').map(item => item.lang as Locale)} />
+    <SiteHeader />
     <slot />
     <script is:inline src="/metrics.js"></script>
-    <SiteFooter locale={locale} />
-    <script is:inline defer src="/i18n.js"></script>
+    <SiteFooter />
+    <script is:inline defer src="/assets/redesign/navigation.js"></script>
   </body>
 </html>

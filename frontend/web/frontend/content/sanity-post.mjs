@@ -45,7 +45,7 @@ export function renderBody(body) {
       },
       table: ({value}) => {
         const rows = Array.isArray(value.rows) ? value.rows : [];
-        return `<div class="sanity-table"><table><tbody>${rows.map((row) => `<tr>${(Array.isArray(row.cells) ? row.cells : []).map((cell) => `<td>${escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+        return `<div class="sanity-table"><table><tbody>${rows.map((row, index) => `<tr>${(Array.isArray(row.cells) ? row.cells : []).map((cell) => value.firstRowHeader && index === 0 ? `<th scope="col">${escape(cell)}</th>` : `<td>${escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
       },
     },
   }});

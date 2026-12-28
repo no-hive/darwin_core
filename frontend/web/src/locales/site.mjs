@@ -16,7 +16,7 @@ export const COPY = {
       support: ['Donate','Keep the protocol<br><em>open.</em>','A contribution helps keep the tools free, the work independent, and the protocol accessible to everyone.','Explore tools','Back to About'],
       stats: {crumbs:['Home','Stats'],kicker:'Public activity',intro:'A quiet, aggregate view of how the protocol is being explored and used.',window:'Last 30 days',labels:['Site visits','Articles read','Tool runs','Result exports'],notes:['Page views across the project','Readers reaching 60% of an article','Local processing sessions started','Files returned to visitors'],privacy:'Aggregate counts only · no cookies · no personal profiles',question:'Know what the project is missing?',action:'Send your ideas here'},
 
-      blog: {heading:'Blog',sections:['Science','Tools','Blockchain'],crumbs:['Home','Blog']},
+      blog: {heading:'Blog',sections:['Open Science','Biodiversity','Data Guides'],crumbs:['Home','Blog']},
 
     },
     es: {
@@ -36,7 +36,7 @@ export const COPY = {
       support: ['Donar','Mantén el protocolo<br><em>abierto.</em>','Una contribución ayuda a mantener las herramientas gratuitas, el trabajo independiente y el protocolo accesible para todas las personas.','Explorar herramientas','Volver a Acerca de'],
       stats: {crumbs:['Inicio','Estadísticas'],kicker:'Actividad pública',intro:'Una vista serena y agregada de cómo se explora y utiliza el protocolo.',window:'Últimos 30 días',labels:['Visitas al sitio','Artículos leídos','Usos de herramientas','Resultados exportados'],notes:['Páginas vistas en todo el proyecto','Lectores que alcanzan el 60% de un artículo','Sesiones de procesamiento local iniciadas','Archivos devueltos a los visitantes'],privacy:'Solo recuentos agregados · sin cookies · sin perfiles personales',question:'¿Sabes qué le falta al proyecto?',action:'Envíanos tus ideas'},
 
-      blog: {heading:'Blog',sections:['Ciencia','Herramientas','Blockchain'],crumbs:['Inicio','Blog']},
+      blog: {heading:'Blog',sections:['Ciencia abierta','Biodiversidad','Guías de datos'],crumbs:['Inicio','Blog']},
 
     }
   };

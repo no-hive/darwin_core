@@ -12,7 +12,7 @@ export async function applyBlogMedia(document, catalog, locale) {
     row.dataset.image=image.src;row.dataset.imageSrcset=image.srcset||'';row.dataset.imageSizes=sizes;
     row.dataset.imageWidth=String(image.width);row.dataset.imageHeight=String(image.height);
   }
-  const first=catalog[0];if(!first)return;
+  const first=byURL.get(preview.getAttribute('href')) || catalog[0];if(!first)return;
   const image=await localImage(first.image,{width:first.width,height:first.height});
   preview.setAttribute('src',image.src);
   if(image.srcset){preview.setAttribute('srcset',image.srcset);preview.setAttribute('sizes',sizes);}

@@ -1,5 +1,6 @@
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, readFileSync } from 'node:fs';
+import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
+import {applyLocalArticleImprovements} from '../cms/lib/local-article-improvements.mjs';
 import path from 'node:path';
 import { articleRenderer,appRenderer } from './config/migration.mjs';
 import {contentSource} from '../cms/lib/config.mjs';
@@ -21,6 +22,8 @@ function run(args) {
 }
 
 if (source === 'sanity') run(['cms/scripts/fetch-content.mjs']);
+const localSnapshot = applyLocalArticleImprovements(JSON.parse(readFileSync(snapshot, 'utf8')));
+writeFileSync(snapshot, JSON.stringify(localSnapshot) + '\n', {mode:0o600});
 if (renderer === 'astro') {
   run(['src/build-media.mjs']);
   const packageRoot = path.join(root, 'node_modules/astro');

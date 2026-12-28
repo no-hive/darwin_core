@@ -1,0 +1,6 @@
+
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#ededed;font-family:Arial,sans-serif;min-height:100vh}
+a:focus-visible{outline:2px solid #727272;outline-offset:2px}
+body{--chosen-font:'Work Sans';}
+:root {--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px}

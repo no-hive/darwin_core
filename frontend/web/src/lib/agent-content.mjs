@@ -18,7 +18,7 @@ function inline(node, url) {
 export async function generateAgentContent({output, origin, urls}) {
   const index = ['# ' + SITE.name, '> ' + PROJECT_DESCRIPTION, '## When to use this',
     'Use these pages to interpret an occurrence field, prepare a biodiversity CSV or explore the proposed registry. App examples are local fixtures. No public testnet endpoint or hosted API is advertised here.',
-    '## Examples', '- How do I normalize eventDate? See [Date normalizer](' + origin + '/en/tools/date-normalizer.md).\n- How do I query findings locally? See [GraphQL examples](' + links.apiGuide + ') and [local setup](' + links.localSetup + ').',
+    '## Examples', '- How do I query findings locally? See [GraphQL examples](' + links.apiGuide + ') and [local setup](' + links.localSetup + ').',
     '## Developer resources', ['docs','deploymentStatus','accessModel','sdkGuide','sdkPlans','repository'].map((key,i) =>
       '- [' + ['Documentation','Deployment status','Read access','TypeScript SDK','SDK plans','GitHub'][i] + '](' + links[key] + ')').join('\n'), '## Pages and articles'];
   const pages = [];

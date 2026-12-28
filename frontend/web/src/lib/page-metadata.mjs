@@ -27,8 +27,8 @@ export function pageMetadata({locale, route, article, fallbackTitle = '', descri
   };
   const twitter = {card: 'summary_large_image', title, description, image, 'image:alt': alt};
   const structured = [
-    {'@context': 'https://schema.org', '@type': 'WebSite', '@id': canonicalURL(locale, 'concept/') + '#website', name: SITE.name, sameAs: [PROJECT_LINKS.repository], description: PROJECT_DESCRIPTION, url: canonicalURL(locale, 'concept/'), inLanguage: locale},
-    {'@context': 'https://schema.org', '@type': 'WebPage', '@id': url + '#webpage', name: title, description, url, inLanguage: locale, isPartOf: {'@id': canonicalURL(locale, 'concept/') + '#website'}}
+    {'@context': 'https://schema.org', '@type': 'WebSite', '@id': canonicalURL('en', '') + '#website', name: SITE.name, sameAs: [PROJECT_LINKS.repository], description: PROJECT_DESCRIPTION, url: canonicalURL('en', ''), inLanguage: locale},
+    {'@context': 'https://schema.org', '@type': 'WebPage', '@id': url + '#webpage', name: title, description, url, inLanguage: locale, isPartOf: {'@id': canonicalURL('en', '') + '#website'}}
   ];
   if (route === 'developers/') structured.push({
     '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', name: SITE.name,

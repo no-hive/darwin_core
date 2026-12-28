@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import {Worker} from 'node:worker_threads';
 import {performance} from 'node:perf_hooks';
 const root=process.cwd(),scope=vm.createContext({setImmediate,setTimeout,clearTimeout,Uint8Array,ArrayBuffer,Blob,TextEncoder,TextDecoder});scope.self=scope;
-vm.runInContext(readFileSync('src/site/assets/vendor/jszip.min.js','utf8'),scope);const JSZip=scope.JSZip;
+vm.runInContext(readFileSync('archive/tools/assets/vendor/jszip.min.js','utf8'),scope);const JSZip=scope.JSZip;
 let fileSequence=0;
 function client(t){
  const worker=new Worker(new URL('./helpers/tools-thread.mjs',import.meta.url),{workerData:{root}}),jobs=new Map();let sequence=0,closed=false;

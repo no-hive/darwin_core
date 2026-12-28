@@ -7,7 +7,7 @@ import { ROOT } from './artifacts.mjs';
 if (process.env.SITES_MANAGED_LINUX_CONTAINER === '1') throw Error('Use the supported Sites preview in managed Linux.');
 const root = path.join(ROOT, 'dist');
 const port = Number(process.env.QA_PORT || 4173);
-const mime = { '.xml':'application/xml', '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon', '.woff2': 'font/woff2' };
+const mime = { '.xml':'application/xml', '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon', '.woff': 'font/woff', '.woff2': 'font/woff2', '.mp4': 'video/mp4' };
 export const ASSETS = {
   async fetch(input) {
     const request = input instanceof Request ? input : new Request(input);

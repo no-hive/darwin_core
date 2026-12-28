@@ -19,13 +19,13 @@ test('Redirects, preferences and Markdown errors',async () => {
     assert.equal(response.headers.get('Location'),new URL(to,SITE.origin).href + (to.startsWith('/')?'?ref=website':''));
   }
   for (const accept of ['*/*','text/markdown;q=0','text/html,text/markdown;q=0.2']) {
-    assert.match((await get('/en/concept/',accept)).headers.get('content-type'),/text\/html/);
+    assert.match((await get('/en/',accept)).headers.get('content-type'),/text\/html/);
   }
   const missing = await get('/not-a-page','text/markdown');
   assert.equal(missing.status,404);
   assert.match(await missing.text(),/llms\.txt/);
   assert.equal((await get('/en/blog/unpublished/')).status,404);
-  assert.equal(await (await get('/index.md')).text(),await (await get('/en/concept/','text/markdown')).text());
+  assert.equal(await (await get('/index.md')).text(),await (await get('/en/','text/markdown')).text());
 });
 
 test('Slug history follows identity, collapses chains and respects withdrawals',async () => {

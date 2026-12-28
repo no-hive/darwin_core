@@ -1,4 +1,5 @@
-import {installRedesignedPages} from './redesign/install-pages.mjs';
+import {publicPages} from './redesign/public-pages.mjs';
+import {renderPublicHeader,renderPublicFooter} from './redesign/public-shell.mjs';
 import {applyInitialPaint} from './lib/initial-paint.mjs';
 import {cp,mkdir,readdir,readFile,rm,writeFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -26,8 +27,6 @@ import {applyImageDimensions} from './lib/images.mjs';
 import {applyBlogMedia} from './lib/blog-media.mjs';
 import {finalizeDeliveryAssets} from './lib/delivery-assets.mjs';
 const root=path.resolve(import.meta.dirname,'..'),source=path.join(root,'src/site'),output=path.join(root,'dist');
-await import('./build-tools.mjs');
-const tools=JSON.parse(await readFile(path.join(root,'.migration/tools/manifest.json'),'utf8'));
 const {origin,locales}=SITE;
 if(process.env.DWC_BUILD_TARGET==='preview')throw Error('Production assembler refuses private draft preview input.');
 validateArticleTags(articles,contentTags()||undefined);
@@ -43,34 +42,37 @@ function resolveURL(value,relative,lang){
  if(!/\.[a-z0-9]+$/i.test(p)&&!p.startsWith('/assets/'))p=`/${lang}${p}`;
  return p+url.search+url.hash;
 }
-async function render(html,relative,lang,localized){
+async function render(html,relative,lang,localized,description){
  const route=routeOf(relative),{document}=parseHTML(html);
+ const app=route.startsWith('app/');
+ if(description && !document.querySelector('meta[name="description"]')){
+   const meta=document.createElement('meta');meta.name='description';meta.content=description;document.head.append(meta);
+ }
  const currentArticle=localized.find(article=>route===`blog/${article.slug}/`);
  const availableLocales=(currentArticle?.availableLocales||locales).filter(locale=>locales.includes(locale));
  document.documentElement.lang=lang;
  document.querySelectorAll('link[rel="icon"],link[rel="shortcut icon"],link[rel="apple-touch-icon"]').forEach(n=>n.remove());
- document.head.insertAdjacentHTML('beforeend',faviconLinks);
+ document.head.insertAdjacentHTML('beforeend',faviconLinks+'<link rel="stylesheet" href="/assets/interaction.css">');
  document.querySelectorAll('.site-header').forEach(n=>n.remove());
- document.body.insertAdjacentHTML('afterbegin',renderHeader(lang,route,availableLocales));
+ document.body.insertAdjacentHTML('afterbegin',app ? renderHeader(lang,route,availableLocales) : renderPublicHeader());
  document.querySelectorAll('.lang-menu a').forEach(a=>{a.dataset.language=a.getAttribute('lang');});
- document.querySelectorAll('footer').forEach(n=>n.remove());document.body.insertAdjacentHTML('beforeend',renderFooter(lang));
+ document.querySelectorAll('body > footer, .site-footer').forEach(n=>n.remove());document.body.insertAdjacentHTML('beforeend',app ? renderFooter(lang) : renderPublicFooter());
  // Replace only the legacy navigation controllers, never feature dictionaries
- // such as workbench-i18n.js, which must load before the tools initialize.
  document.querySelectorAll('script[src]').forEach(n=>{
    const src=n.getAttribute('src').split(/[?#]/)[0];
    if(/(?:^|\/)i18n\.js$/.test(src)||/(?:^|\/)assets\/site\.js$/.test(src))n.remove();
  });
- document.body.insertAdjacentHTML('beforeend','<script defer src="/i18n.js"></script>');
- if(document.body.classList.contains('about-scroll-page'))document.body.insertAdjacentHTML('beforeend','<script defer src="/about-scroll.js"></script>');
+ if(app)document.body.insertAdjacentHTML('beforeend','<script defer src="/i18n.js"></script>');
+ else {
+   document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="/assets/redesign/fonts.css"><link rel="stylesheet" href="/assets/redesign/chrome.css">');
+   document.body.insertAdjacentHTML('beforeend','<script defer src="/assets/redesign/navigation.js"></script>');
+ }
  localize(document,lang);preparePage(document,lang,route,localized);
  document.querySelector('.site-footer .footer-app-column')?.insertAdjacentHTML('afterend',newsletter(lang,'footer'));
  if(currentArticle)document.querySelector('.article-related')?.insertAdjacentHTML('beforebegin',newsletter(lang));
- if(['community/','future/'].includes(route))document.body.insertAdjacentHTML('beforeend',`<dialog class="newsletter-dialog" aria-labelledby="newsletter-heading"><button class="newsletter-dialog-close" aria-label="${lang==='es'?'Cerrar':'Close'}">×</button>${newsletter(lang,'modal')}</dialog>`);
  document.body.insertAdjacentHTML('beforeend','<script defer src="/newsletter.js"></script>');
- const tool=document.getElementById('tool-app');
- if(tool){tool.dataset.workerSrc='/assets/processing-worker.js?v='+tools.workerHash;document.querySelectorAll('script[src]').forEach(script=>{const src=script.getAttribute('src').split('?')[0],name=src.split('/').at(-1);if(src.endsWith('/vendor/jszip.min.js')){script.remove();return;}if(tools.scripts[name])script.setAttribute('src','/assets/'+name+'?v='+tools.scripts[name]);});}
  if(selectedAppRenderer==='react'&&route.startsWith('app/'))await prepareReactApp(document,lang,route);
- applyFindingWording(document,{preserveAppContent:route.startsWith('app/'),preserveMainContent:['concept/','community/','future/'].includes(route)});
+ applyFindingWording(document,{preserveAppContent:route.startsWith('app/'),preserveMainContent:Boolean(description)});
  document.querySelectorAll('link[rel="stylesheet"]').forEach(n=>{if(/(?:^|\/)style\.css(?:\?|$)/.test(n.getAttribute('href')))n.setAttribute('href',`/style.css?v=${styleVersion}`);});
  applyInitialPaint(document,route);
  const url=applyMetadata(document,lang,route,localized,ogImages);
@@ -90,7 +92,6 @@ async function render(html,relative,lang,localized){
 await rm(output,{recursive:true,force:true});
 // Source font masters stay in Git; only the WOFF2 assets belong in the deployment.
 await cp(source,output,{recursive:true,filter:file=>{const relative=path.relative(source,file);const first=relative.split(path.sep)[0];return !(['en','es'].includes(first)&&!locales.includes(first))&&! /\.(?:ttf|otf)$/.test(file)&&! /\/blog\/[^/]+\/index\.html$/.test(file);}});
-for(const name of [tools.runtime,tools.coreName,'processing-worker.js',...Object.keys(tools.scripts)])await cp(path.join(root,'.migration/tools',name),path.join(output,'assets',name));
 if(selectedAppRenderer==='react')await cp(path.join(root,'.migration/app/assets'),path.join(output,'assets/app'),{recursive:true});
 if(selectedArticleRenderer==='astro'){
  const media=JSON.parse(await readFile(path.join(root,'.migration/media/manifest.json'),'utf8'));
@@ -109,6 +110,9 @@ const files=(await walk(source)).filter(f=>f.endsWith('.html')&&!/^(en|es)\//.te
 const urls=[],ogImages=[];
 for(const lang of locales){
  const localized=localizedArticles(lang);
+ if(lang===SITE.defaultLocale){
+   for(const {source,relative,description} of publicPages())urls.push(await render(await readFile(source,'utf8'),relative,lang,localized,description));
+ }
  for(const file of files){const relative=path.relative(source,file);urls.push(await render(await readFile(file,'utf8'),relative,lang,localized));}
  for(const file of (await walk(path.join(source,lang))).filter(f=>f.endsWith('.html'))){const relative=path.relative(path.join(source,lang),file);urls.push(await render(await readFile(file,'utf8'),relative,lang,localized));}
  for(const route of prototypeRoutes){if(!files.some(file=>routeOf(path.relative(source,file))===route))urls.push(await render(await readFile(path.join(source,'app/records/index.html'),'utf8'),route+'index.html',lang,localized));}
@@ -120,7 +124,6 @@ for(const lang of locales){
      const html=await readFile(path.join(root,'.migration/astro',lang,relative),'utf8');
      const {document}=parseHTML(html);
      document.querySelector('.article-related')?.insertAdjacentHTML('beforebegin',newsletter(lang));
-     document.querySelector('.site-footer .footer-app-column')?.insertAdjacentHTML('afterend',newsletter(lang,'footer'));
      await writeFile(target,'<!doctype html>\n'+document.documentElement.outerHTML);
      const model=pageMetadata({locale:lang,route:routeOf(relative),article,classes:['article-page']});
      urls.push(model.url);ogImages.push(model.spec);
@@ -131,7 +134,6 @@ renderOgImages(ogImages,root,output);
 // Remove source-only unlocalized templates while retaining adjacent JS/assets.
 // The only entry-point redirects are explicitly listed in config/redirects.mjs.
 for(const file of files)await rm(path.join(output,path.relative(source,file)),{force:true});
-await installRedesignedPages({output,origin,urls});
 const publicUrls = urls.filter(url => indexable(new URL(url).pathname));
 const publishedArticles = locales.flatMap(locale => localizedArticles(locale));
 const modified = new Map(publishedArticles.map(a => ['/' + a.locale + '/blog/' + a.slug + '/', a.updatedAt || a.publishedAt]));

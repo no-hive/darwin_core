@@ -9,7 +9,7 @@ export function renderDonate(locale){
   const es=locale==='es';
   const pending=es?'Dirección próximamente':'Address coming soon';
   const unavailable=es?'Disponible cuando se añada la dirección':'Available once the receiving address is added';
-  return `<main class="donate-main"><h1>${es?'Apoya la ciencia descentralizada':'Support decentralized science'}</h1>
+  return `<main class="donate-main"><h1>${es?'Apoya Darwin Core Protocol':'Support Darwin Core Protocol'}</h1>
     <ul class="donation-list" aria-label="${es?'Opciones de donación':'Donation options'}">${donations.map(item=>`<li class="donation-row" data-donation-id="${item.id}">
       <div class="donation-currency">${icon(item.currencyIcon,32)}<span><strong>${item.symbol}</strong><small>${item.name}</small></span></div>
       <span class="donation-address${item.address?'':' donation-address-pending'}">${item.address?esc(item.address):pending}</span>

@@ -9,13 +9,13 @@ const bytes=result.outputFiles[0].contents,digest=createHash('sha256').update(by
 await writeFile(path.join(out,runtime),bytes);
 const scripts={};
 for(const name of ['processing-core.js','workbench.js','workbench-i18n.js']){
- const source=await readFile(path.join(root,'src/site/assets',name),'utf8');
+ const source=await readFile(path.join(root,'archive/tools/assets',name),'utf8');
  const {code}=await transform(source,{target:'es2022',legalComments:'eof',sourcefile:name});
  await writeFile(path.join(out,name),code);scripts[name]=createHash('sha256').update(code).digest('hex').slice(0,20);
 }
 const core=await readFile(path.join(out,'processing-core.js'),'utf8'),coreHash=scripts['processing-core.js'],coreName=`processing-core-${coreHash}.js`;
 await writeFile(path.join(out,coreName),core);
-const source=await readFile(path.join(root,'src/site/assets/processing-worker.js'),'utf8');
+const source=await readFile(path.join(root,'archive/tools/assets/processing-worker.js'),'utf8');
 const {code:worker}=await transform(source.replace('__TOOLS_RUNTIME__',runtime).replace('__TOOLS_CORE__',coreName),{target:'es2022',sourcefile:'processing-worker.js'});
 await writeFile(path.join(out,'processing-worker.js'),worker);
 await writeFile(path.join(out,'manifest.json'),JSON.stringify({runtime,coreName,scripts,workerHash:createHash('sha256').update(worker).digest('hex').slice(0,20)})+'\n');
