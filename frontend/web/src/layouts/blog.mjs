@@ -6,27 +6,11 @@ const sections = [
   {id:'projects-reviews',en:'Projects Reviews',es:'Reseñas de proyectos',enabled:false}
 ];
 
-// Editorial groupings override the older CMS section for these published posts.
-// New posts still use their CMS section until explicitly assigned here.
-const sectionOverrides = {
-  'what-is-darwin-core-standard': 'science',
-  'darwin-core-vs-gbif': 'science',
-  'darwin-core-occurrence-event-taxon': 'science',
-  'citizen-science-biodiversity-data': 'science',
-  'prepare-biodiversity-csv-darwin-core': 'tools',
-  'darwin-core-event-date-format': 'tools',
-  'biodiversity-data-deduplication': 'tools',
-  'what-is-desci-decentralized-science': 'blockchain',
-  'biodiversity-data-commons-desci': 'blockchain',
-  'research-contributor-credit-beyond-authorship': 'blockchain',
-  'ipfs-research-data-persistence': 'blockchain',
-};
-
 // Both local and CMS content use the actual locale catalog, never row indexes.
 export function prepareBlog(document, catalog, locale) {
   const index = document.querySelector('#writing-list');
   const visibleSections = sections.filter(section => section.enabled !== false);
-  const sectionFor = article => sectionOverrides[article.slug] || article.section;
+  const sectionFor = article => article.section;
   const visibleCatalog = visibleSections.flatMap(section => catalog.filter(article => sectionFor(article) === section.id));
   document.querySelectorAll('.blog-section').forEach(section => section.remove());
   const labels = locale === 'es' ? {Article:'Artículo',Guide:'Guía',News:'Noticias'} : {Article:'Article',Guide:'Guide',News:'News'};
