@@ -32,6 +32,7 @@ if(process.env.DWC_BUILD_TARGET==='preview')throw Error('Production assembler re
 validateArticleTags(articles,contentTags()||undefined);
 const faviconLinks=`<link rel="icon" href="/favicon.ico?v=${SITE.faviconVersion}" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=${SITE.faviconVersion}"><link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png?v=${SITE.faviconVersion}"><link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=${SITE.touchIconVersion}">`;
 async function walk(dir){return(await Promise.all((await readdir(dir,{withFileTypes:true})).map(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]))).flat();}
+async function walkOptional(dir){try{return await walk(dir);}catch(error){if(error.code==='ENOENT' && error.path===dir)return [];throw error;}}
 const routeOf=f=>f.replace(/index\.html$/,'');
 const selectedArticleRenderer=articleRenderer(process.env.DWC_ARTICLE_RENDERER||'legacy');
 const selectedAppRenderer=appRenderer(process.env.DWC_APP_RENDERER||'legacy');
@@ -114,7 +115,7 @@ for(const lang of locales){
    for(const {source,relative,description} of publicPages())urls.push(await render(await readFile(source,'utf8'),relative,lang,localized,description));
  }
  for(const file of files){const relative=path.relative(source,file);urls.push(await render(await readFile(file,'utf8'),relative,lang,localized));}
- for(const file of (await walk(path.join(source,lang))).filter(f=>f.endsWith('.html'))){const relative=path.relative(path.join(source,lang),file);urls.push(await render(await readFile(file,'utf8'),relative,lang,localized));}
+ for(const file of (await walkOptional(path.join(source,lang))).filter(f=>f.endsWith('.html'))){const relative=path.relative(path.join(source,lang),file);urls.push(await render(await readFile(file,'utf8'),relative,lang,localized));}
  for(const route of prototypeRoutes){if(!files.some(file=>routeOf(path.relative(source,file))===route))urls.push(await render(await readFile(path.join(source,'app/records/index.html'),'utf8'),route+'index.html',lang,localized));}
  for(const article of localized){
    const relative=`blog/${article.slug}/index.html`;
