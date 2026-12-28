@@ -96,12 +96,9 @@ These directories are outside the website source tree and are not published
 as pages. Preserve the existing redirects when changing retired URLs.
 `qa/frozen-pages.test.mjs` checks the assembled site for archived routes.
 
-Published blog articles are fetched from Sanity. The website build also
-applies local editorial additions from
-`frontend/web/cms/lib/local-article-improvements.mjs` to the fetched snapshot.
-Those additions do not update Sanity. Review both sources and establish how
-edits will reach the CMS before publication. `.migration/` and `dist/` are
-generated output.
+Published Media articles, categories and related links are fetched from Sanity.
+Edit them in Sanity so future builds use the latest published content.
+`.migration/` and `dist/` are generated output.
 
 ## Local checks
 
