@@ -41,22 +41,8 @@ export function MainFeed({repository,locale,articles,now}:{repository:AppReposit
  const change=(values:Partial<Preferences>)=>setPreferences(previous=>({...previous,...values}));
  const selected=groups.filter((g:any)=>!preferences.hiddenGroups.includes(g.id)).map((g:any)=>g.id);
  const nowTime=Date.parse(now),cutoff=preferences.period==='all'?-Infinity:nowTime-Number(preferences.period)*86400000;
- const source=feedEvents(app,articles),groupId=groups.find((g:any)=>!g.defaultMembership)?.id||DEFAULT_GROUP_ID;
- const examples:[FeedEvent['type'],string,string,string,string][]=[
- ['article','New research article','Nuevo artículo','Read an article shared with your community.','Lee un artículo compartido con tu comunidad.'],
- ['finding','New finding in your group','Nuevo hallazgo en tu grupo','Review a recently published observation and its supporting material.','Revisa una observación publicada y sus materiales.'],
- ['voting','Finding awaiting verification','Hallazgo pendiente de verificación','Examine the evidence and take part in verification.','Examina las pruebas y participa en la verificación.'],
- ['voting','Verification decision recorded','Decisión de verificación registrada','See the outcome and the votes behind a verification decision.','Consulta el resultado y los votos de una verificación.'],
- ['voting','Proposed change to group rules','Propuesta de cambio de reglas','Compare current and proposed rules before voting.','Compara las reglas actuales y propuestas antes de votar.'],
- ['voting','Membership request','Solicitud de adhesión','Review a request to join a group.','Revisa una solicitud para entrar en un grupo.'],
- ['voting','Community decision','Decisión de la comunidad','Review a proposal concerning shared research work.','Revisa una propuesta sobre trabajo de investigación compartido.'],
- ['voting','Batch of findings awaiting review','Lote de hallazgos pendiente de revisión','Example of a future batch verification request; no batch action is submitted.','Ejemplo de una futura verificación por lotes; no se envía ninguna acción.'],
- ['voting','Proposed participant role change','Propuesta de cambio de rol','Review a proposed change to a participant’s role.','Revisa un cambio propuesto en el rol de un participante.'],
- ['news','Group announcement','Anuncio del grupo','Read an update from the group.','Lee una actualización del grupo.'],
- ['research','Connected research project','Proyecto de investigación vinculado','Explore a research project and the observations connected to it.','Explora un proyecto y las observaciones vinculadas.'],
- ['finding','Finding shared across groups','Hallazgo compartido entre grupos','Inspect a finding connected to more than one journal.','Examina un hallazgo vinculado a varias revistas.']];
- const demoEvents:FeedEvent[]=examples.map(([type,en,es,description,descripcion],index)=>{const sample=source.find(e=>e.type===type);return {id:'activity-example-'+index,type,groupIds:[type==='article'?DEFAULT_GROUP_ID:groupId],date:new Date(Date.parse(now)-index*86400000).toISOString(),score:examples.length-index,item:{...(sample?.item||{}),demoTitle:ui(locale,en,es),demoSummary:ui(locale,description,descripcion),demo:true,demoStatus:index===3?ui(locale,'Decision recorded','Decisión registrada'):undefined}};});
- const events=demoEvents.filter(event=>{
+ const source=feedEvents(app,articles).filter(event=>['finding','verification','news'].includes(event.type)||(event.type==='voting'&&event.item.status==='active'));
+ const events=source.filter(event=>{
   const inSource=event.groupIds.some(id=>selected.includes(id));
   if(!inSource)return false;
   if(preferences.period==='all')return true;

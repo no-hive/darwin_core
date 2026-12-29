@@ -347,7 +347,7 @@ body main.mantine-app .finding-full-layout .mantine-Stack-root{gap:20px!importan
 .mantine-app .finding-preview-facts{display:grid!important;grid-template-columns:20px minmax(0,1fr)!important;align-items:center!important;gap:10px!important}.mantine-app .finding-preview-facts svg{position:static!important;margin:0!important;align-self:center}.mantine-app .finding-preview-facts p{margin:0!important}
 .mantine-app .mantine-Select-dropdown,.mantine-app .mantine-MultiSelect-dropdown,.mantine-app .mantine-Autocomplete-dropdown{padding:6px!important}
 .mantine-app .mantine-Select-option,.mantine-app .mantine-MultiSelect-option,.mantine-app .mantine-Autocomplete-option{padding:10px 12px!important;font-size:14px!important}
-.mantine-app ::-webkit-scrollbar{width:6px;height:6px}.mantine-app ::-webkit-scrollbar-button{display:none;width:0;height:0}.mantine-app .mantine-Select-section svg,.mantine-app .mantine-NativeSelect-section svg{display:none!important}.mantine-app .mantine-Select-section[data-position=right]:after,.mantine-app .mantine-NativeSelect-section[data-position=right]:after{content:'⌄';font-size:16px}
+.mantine-app ::-webkit-scrollbar{width:6px;height:6px}.mantine-app ::-webkit-scrollbar-button{display:none;width:0;height:0}
 .mantine-app .work-event{position:relative}.mantine-app .event-primary-link:after{content:'';position:absolute;inset:0;z-index:1;cursor:pointer}.mantine-app .work-event-context a,.mantine-app .work-event-date a{position:relative;z-index:2}
 .mantine-app .main-reading-area{min-width:0}.mantine-app .main-feed-sidebar{top:110px}.mantine-app .main-feed-layout{align-items:start}.mantine-app .main-reading-area .app-page-heading{margin-top:0!important;padding-top:0!important}
 body main.mantine-app table{overflow:visible!important}
@@ -642,3 +642,20 @@ body.app-page{--app-panel-control:var(--nav-edge);--app-panel-unit:calc(2 * var(
     justify-self:end;
   }
 }
+
+/* Applied search constraints remain editable inside the query field. */
+body main.mantine-app .search-query-field{display:flex;align-items:center;gap:12px;min-height:66px;padding:8px 10px 8px 16px;background:var(--app-surface);border:1px solid var(--app-border)}
+body main.mantine-app .search-query-field:focus-within{border-color:var(--app-accent)}
+body main.mantine-app .search-query-icon{display:flex;flex:none;color:var(--app-muted)}
+body main.mantine-app .search-query-content{display:flex;align-items:center;flex:1;flex-wrap:wrap;gap:6px;min-width:0}
+body main.mantine-app .explorer-search .search-query-content input{flex:1 1 180px;width:100%;min-width:120px;height:40px;min-height:40px;padding:0!important;border:0;outline:0;background:transparent;color:var(--app-text);font-size:16px;box-shadow:none}
+body main.mantine-app .search-filter-chip{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:6px 8px;background:var(--app-selected);color:var(--app-text);font-size:13px;overflow-wrap:anywhere}
+body main.mantine-app .search-filter-chip button{flex:none;border:0;background:transparent;color:inherit;cursor:pointer;font-size:17px;line-height:1;padding:0 2px}
+body main.mantine-app .search-filter-chip button:hover{color:var(--app-accent)}
+body main.mantine-app .search-author-suggestion{width:100%;border:0;text-align:left;cursor:pointer;font:inherit}
+body main.mantine-app .search-author-suggestion:hover,body main.mantine-app .search-author-suggestion:focus-visible{background:var(--app-hover)}
+
+body main.mantine-app .profile-activity-counts{display:grid;gap:0;margin-top:24px;border-top:4px solid var(--app-canvas)}
+body main.mantine-app .profile-activity-counts button{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border:0;border-bottom:1px solid var(--app-border);background:transparent;color:var(--app-text);text-align:left;cursor:pointer}
+body main.mantine-app .profile-activity-counts button:hover,body main.mantine-app .profile-activity-counts button[aria-pressed=true]{color:var(--app-accent)}
+body main.mantine-app .profile-activity-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}

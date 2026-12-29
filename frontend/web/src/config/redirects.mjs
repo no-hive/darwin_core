@@ -2,6 +2,7 @@ import {PROJECT_LINKS as links} from './site.mjs';
 
 export const REDIRECTS = Object.freeze({
   '/':'/en/', '/developers/':'/en/developers/',
+  '/app/':'/en/app/intro/', '/en/app/':'/en/app/intro/', '/es/app/':'/en/app/intro/',
   '/concept/':'/en/about/',
   '/en/concept/':'/en/about/',
   '/es/concept/':'/en/about/',

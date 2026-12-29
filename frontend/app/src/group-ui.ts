@@ -12,9 +12,9 @@ export const findingDemoStatus=(record:any)=>record.verification?.status||status
 export const statusLabels={en:{verified:'Verified',pending_verification:'Pending verification',not_verified:'Not verified'},es:{verified:'Verificado',pending_verification:'Pendiente de verificación',not_verified:'Sin verificar'}};
 export function newestEvents(events:FeedEvent[]){return [...events].sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0)||a.id.localeCompare(b.id));}
 export function eventHref(app:Model,event:FeedEvent,locale:Locale){
- return event.type==='finding'?app.link('records',event.item.id,locale):event.type==='voting'?app.proposalLink(event.item,locale):event.type==='article'?`/${locale}/blog/${event.item.slug}/`:event.type==='research'?app.link('research',event.item.id,locale):app.link('groups',event.item.groupId||event.item.id,locale);
+ return (event.type==='finding'||event.type==='verification')?app.link('records',event.item.id,locale):event.type==='voting'?app.proposalLink(event.item,locale):event.type==='article'?`/${locale}/blog/${event.item.slug}/`:event.type==='research'?app.link('research',event.item.id,locale):app.link('groups',event.item.groupId||event.item.id,locale);
 }
-export function eventTitle(event:FeedEvent){return event.type==='finding'?occurrenceTitle(event.item):event.type==='news'?text(event.item.title||event.item.news):text(event.item.title);}
+export function eventTitle(event:FeedEvent){return (event.type==='finding'||event.type==='verification')?occurrenceTitle(event.item):event.type==='news'?text(event.item.title||event.item.news):text(event.item.title);}
 export function calendarDate(value:string,locale:Locale){const date=Date.parse(value);return Number.isFinite(date)?new Intl.DateTimeFormat(locale,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(date):'—';}
 export function groupAge(value:string,now:string,locale:Locale){
  const start=Date.parse(value),end=Date.parse(now);if(!Number.isFinite(start)||!Number.isFinite(end)||start>end)return '—';

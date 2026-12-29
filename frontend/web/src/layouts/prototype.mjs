@@ -12,6 +12,6 @@ export function preparePrototype(document,lang,route){
  document.querySelector('meta[name="description"]')?.setAttribute('content',main.querySelector('.proto-head p:not(.proto-kicker),.scan-intro')?.textContent||c.scanIntro);
 }
 export const prototypeRoutes=[
- 'app/','app/records/','app/records/new/','app/records/view/','app/groups/','app/search/',
+ 'app/','app/intro/','app/feed/','app/records/','app/records/new/','app/records/view/','app/groups/','app/search/',
  ...PROTOTYPE.groups.map(g=>`app/groups/${g.id}/`),...PROTOTYPE.records.flatMap(r=>[`app/records/${r.id}/`,`app/records/${shortFindingId(r.id)}/`]),...PROTOTYPE.research.map(r=>`app/research/${r.id}/`),...PROTOTYPE.proposals.map(p=>`app/groups/${p.groupId}/proposals/${p.id}/`)
 ];

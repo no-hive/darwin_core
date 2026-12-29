@@ -183,6 +183,7 @@ header.redesign-header .bar {justify-content:center}
 
 /* Navigation divider appears after the top spacing has scrolled away */
 header.redesign-header{position:sticky;top:0;z-index:100;background:#101010;border-bottom:1px solid transparent;box-sizing:border-box}
+@media(max-width:767px){header.redesign-header{position:relative;top:auto}}
 header.redesign-header.is-scrolled{border-bottom-color:#242424}
 @media(min-width:801px){header.redesign-header{min-height:68px}}
 

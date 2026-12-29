@@ -86,7 +86,7 @@ for(const f of files.filter(f=>f.endsWith('.html'))){
  if(app){
    assert(d.querySelector('body > header.redesign-header'));
    assert(d.querySelector('body > footer.redesign-footer'));
-   assert(d.querySelector('.app-direct-nav a[href="/en/app/"]'));
+   assert(d.querySelector('.app-direct-nav a[href="/en/app/feed/"]'));
    assert(!d.querySelector('.site-nav, .redesign-header .panel'));
    assert(!d.querySelector('.lang-dropdown'));
  }else{

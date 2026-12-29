@@ -23,7 +23,7 @@ export function renderPrototype(app,route,params=new URLSearchParams(),lang='en'
  const header=(title,intro,action='',authored=false)=>`<header class="proto-head"><div><p class="proto-kicker">Darwin Core Protocol</p><h1>${authored?content(title):esc(title)}</h1>${intro?`<p>${authored?content(intro):esc(intro)}</p>`:''}</div>${action}</header>`;
  const addLink=group=>a(`/${lang}/app/records/new/${group?'?group='+group:''}`,`+ ${c.add}`,'proto-button proto-primary');
  let body='',title='';
- if(route==='app/'||route==='app/coordinate/'){
+ if(route==='app/feed/'||route==='app/coordinate/'){
   title=c.mainTitle;const events=app.feed();
   body=header(title,'')+`<div class="proto-feed">${events.length?events.map(e=>`<article class="proto-event" data-event="${e.type}" data-group="${e.groupId}"><div class="proto-event-meta">${tag(c[e.type==='voting'?'proposals':e.type])}${a(url('groups',e.groupId),groupName(e.groupId),'',true)}</div><h2>${a(e.href?app.proposalLink(e.href,lang):e.recordId?url('records',e.recordId):e.researchId?url('research',e.researchId):url('groups',e.groupId),t(e.title),'',true)}</h2><p>${e.voteChoice?esc(`${c.yourVote}: ${c[e.voteChoice]}`):content(e.description)}</p>${e.authorId?`<p class="proto-meta">${person(e.authorId)}</p>`:''}${e.status?tag(c[e.status],e.status):''}</article>`).join(''):empty(c.noGroups)}</div>`;
  }else if(route==='app/groups/'){

@@ -38,9 +38,16 @@ if(observationDemo) observationDemo.addEventListener('submit',event=>{event.prev
     sync(video.currentTime);
     requestAnimationFrame(syncPosition);
   }
-  card.hidden = false;
-  requestAnimationFrame(syncPosition);
-  video.play().catch(() => {});
+  // Wait for the page and a playable video before starting the first loop.
+  const pageReady = document.readyState === 'complete' ? Promise.resolve() : new Promise(resolve => window.addEventListener('load', resolve, {once:true}));
+  const videoReady = video.readyState >= 3 ? Promise.resolve() : new Promise(resolve => video.addEventListener('canplay', resolve, {once:true}));
+  Promise.all([pageReady, videoReady]).then(async () => {
+    try {
+      await video.play();
+      card.hidden = false;
+      requestAnimationFrame(syncPosition);
+    } catch { /* Keep the poster visible when playback is unavailable. */ }
+  });
 })();
 }
 

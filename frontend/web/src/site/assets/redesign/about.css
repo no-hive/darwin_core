@@ -65,3 +65,6 @@ body{box-sizing:border-box;background:#000;padding:6px 6px 0}
   .about-card { grid-template-columns: 1fr; }
   .about-photo { min-height: 160px; }
 }
+
+/* Show the entire portrait when the profile stacks on narrow screens. */
+@media (max-width:440px){.about-photo{aspect-ratio:1;min-height:0}.about-photo img{object-fit:contain}}

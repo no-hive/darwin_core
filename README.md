@@ -1,12 +1,12 @@
-<img width="1600" height="400" alt="Darwin_Core_GitHub_Header" src=".github/assets/readme-header.png" />
+<img width="1600" height="400" alt="Darwin Core Protocol" src=".github/assets/readme-banner.svg" />
 
 # Darwin Core Protocol
 
-[![First commit](https://img.shields.io/badge/first%20commit-Nov%202026-blue?style=flat)](https://github.com/no-hive/darwin_core/commit/0b32f50190f62d41ff52ce793ec9e4fae9daf7cd)
-[![Last commit](https://img.shields.io/github/last-commit/no-hive/darwin_core/main?style=flat&color=blue)](https://github.com/no-hive/darwin_core/commits/main/)
-[![Latest version](https://img.shields.io/badge/latest%20version-00.00.00-lightgrey?style=flat)](https://github.com/no-hive/darwin_core/releases)
+[![First commit](https://img.shields.io/badge/first%20commit-Nov%202026-3b654b?style=flat)](https://github.com/no-hive/darwin_core/commit/0b32f50190f62d41ff52ce793ec9e4fae9daf7cd)
+[![Last commit](https://img.shields.io/github/last-commit/no-hive/darwin_core/main?style=flat&color=3b654b)](https://github.com/no-hive/darwin_core/commits/main/)
+[![Latest version](https://img.shields.io/badge/latest%20version-00.00.00-3b654b?style=flat)](https://github.com/no-hive/darwin_core/releases)
 
-[![Build](https://img.shields.io/github/actions/workflow/status/no-hive/darwin_core/ci.yml?branch=main&label=build&style=flat)](https://github.com/no-hive/darwin_core/actions/workflows/ci.yml?query=branch%3Amain)
+[![Build](https://img.shields.io/github/actions/workflow/status/no-hive/darwin_core/ci.yml?branch=main&label=build&style=flat&color=3b654b)](https://github.com/no-hive/darwin_core/actions/workflows/ci.yml?query=branch%3Amain)
 [![Tests - coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fno-hive%2Fdarwin_core%2Fcoverage-report%2Fcoverage%2Fproject.json&style=flat)](https://github.com/no-hive/darwin_core/actions/workflows/coverage.yml?query=branch%3Amain)
 
 Darwin Core is a monorepo for the Darwin Core Protocol website, application,
