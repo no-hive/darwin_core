@@ -274,6 +274,68 @@ body{box-sizing:border-box;background:#000;padding:6px 6px 0}
 @media (prefers-reduced-motion: reduce) {
   #hero-frog-video { transition: none; }
 }
+
+/* Field records: a quieter, catalog-like treatment for the animated examples. */
+.home .hero-frog .frog-record {
+  padding: 16px 18px;
+  background: #19201b;
+  border: 1px solid #67786a;
+  box-shadow: 0 8px 24px #0003;
+}
+.home .hero-frog .frog-record-copy { gap: 7px; }
+.home .hero-frog .frog-record-copy strong { color: #eef1e9; font-size: 14px; font-weight: 600; letter-spacing: 0; }
+.home .hero-frog .frog-record-copy em { color: #d5ded2; font-size: 18px; font-weight: 400; }
+.home .hero-frog .frog-record-dot { flex-basis: 6px; height: 6px; background: #a8c68b; box-shadow: none; }
+.home .hero-frog .frog-details-inner { column-gap: 24px; }
+.home .hero-frog .frog-details-inner > div { border-color: #47534a; padding: 9px 0 5px; gap: 5px; }
+.home .hero-frog .frog-details-inner > div span { color: #9ca99d; font: 500 9px/1.35 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .04em; text-transform: uppercase; }
+.home .hero-frog .frog-details-inner > div b { color: #e4e9e1; font-size: 12px; font-weight: 500; }
+
+.home .story-visual { background: #131a15; }
+.home .story-visual::before { background-image: linear-gradient(#9caf9b0c 1px, transparent 1px), linear-gradient(90deg, #9caf9b0c 1px, transparent 1px); }
+.home .finding-card,
+.home .scene-submit .vote-demo { background: #202a22; border: 1px solid #627066; box-shadow: 0 12px 28px #0003; }
+.home .finding-card { width: min(100%, 360px); padding: 20px; gap: 0; }
+.home .finding-card small,
+.home .vote-caption { display: block; margin: 17px 0 12px; color: #d5e0d0; font-size: 14px; font-weight: 600; }
+.home .finding-field { align-items: baseline; gap: 12px; padding: 9px 0; border-top: 1px solid #465348; }
+.home .finding-field span { color: #aab7a9; font-size: 11px; }
+.home .finding-field strong { color: #edf0ea; font-size: 12px; font-weight: 500; }
+.home .scan-target { border-color: #a4be98; }
+.home .scan-target::before,
+.home .scan-target::after,
+.home .scan-target i { background: #a4be98; }
+.home .scan-found { background: #202a22; border: 1px solid #788a7b; color: #e5ece1; box-shadow: 0 8px 20px #0003; }
+.home .scan-found span { font-size: clamp(16px, 1.35vw, 19px); font-weight: 600; line-height: 1.25; }
+
+.home .scene-submit .vote-demo { padding: clamp(20px, 3vw, 30px); }
+.home .vote-demo h3 { color: #f0f2ec; font-size: clamp(18px, 2vw, 22px); font-weight: 500; }
+.home .vote-counts { padding-top: 12px; border-top: 1px solid #526055; }
+.home .vote-track { height: 5px; background: #465348; }
+.home .vote-for { background: #aacb91; }
+.home .vote-against { background: #ad8d84; }
+.home .vote-threshold { top: -4px; height: 13px; background: #dae3d7; }
+.home .vote-action { border: 1px solid #69796c; background: transparent; color: #e1e8de; }
+.home .vote-action.is-clicked { background: #aacb91; border-color: #aacb91; color: #172019; }
+.home .vote-action.vote-no.is-clicked { background: #ad8d84; border-color: #ad8d84; }
+.home .vote-result { background: #d9e5d2; color: #25382a; border-left: 3px solid #819d74; font-size: 12px; }
+
+.home .research-paper { background: #e7e9e2; color: #253029; border: 1px solid #bdc7bb; box-shadow: 0 12px 28px #0003; }
+.home .paper-label { margin-top: 16px; color: #66756a; }
+.home .research-paper h3 { font-family: Georgia, serif; font-weight: 400; line-height: 1.2; }
+.home .paper-lines i.with-data:after { background: #a9c59a; }
+.home .paper-certificate { background: #d4dfce; color: #2b3d2e; border: 1px solid #9baa99; }
+
+@media (max-width: 800px) {
+  .home .hero-frog .frog-record { padding: 12px 14px; }
+  .home .hero-frog .frog-record-copy strong { font-size: 13px; }
+  .home .hero-frog .frog-record-copy em { font-size: 16px; }
+  .home .finding-card { padding: 14px; }
+  .home .finding-field { padding: 6px 0; }
+  .home .finding-card small, .home .vote-caption { margin: 12px 0 8px; }
+  .home .scene-submit .vote-demo { padding: 16px; }
+  .home .paper-label { margin-top: 8px; }
+}
 /* Shared public header and footer. */
 /* Full-height opening section and monochrome grid */
 /* Black frame along the viewport edges */

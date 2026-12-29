@@ -9,9 +9,10 @@ for (const route of routes) {
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('html')).toHaveAttribute('lang', route.split('/')[1]);
     const app = /^\/(en|es)\/app\//.test(route);
-    await expect(page.locator(app ? 'body > .app-header' : 'body > .redesign-header')).toHaveCount(1);
-    await expect(page.locator(app ? 'body > .site-footer' : 'body > .redesign-footer')).toHaveCount(1);
-    await expect(page.locator(app ? '.redesign-header' : '.app-header')).toHaveCount(0);
+    await expect(page.locator('body > .redesign-header')).toHaveCount(1);
+    await expect(page.locator('body > .redesign-footer')).toHaveCount(1);
+    await expect(page.locator('.app-direct-nav')).toHaveCount(app ? 1 : 0);
+    await expect(page.locator('.app-header')).toHaveCount(0);
   });
 }
 

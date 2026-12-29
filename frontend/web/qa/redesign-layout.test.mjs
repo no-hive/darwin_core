@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { parseHTML } from 'linkedom';
 import { routes } from './routes.mjs';
 
-test('public routes share the new shell and App retains its own', async () => {
+test('public routes and App share the site shell', async () => {
   const home = parseHTML(await readFile('dist/en/index.html', 'utf8')).document;
   const publicHeader = home.querySelector('.redesign-header').outerHTML;
   const publicFooter = home.querySelector('.redesign-footer').outerHTML;
@@ -12,8 +12,9 @@ test('public routes share the new shell and App retains its own', async () => {
   for (const route of routes) {
     const { document } = parseHTML(await readFile(`dist${route}index.html`, 'utf8'));
     if (/^\/(en|es)\/app\//.test(route)) {
-      assert(document.querySelector('body > .app-header'), route);
-      assert(!document.querySelector('.redesign-header'), route);
+      assert(document.querySelector('body > .redesign-header .app-direct-nav'), route);
+      assert(!document.querySelector('.site-nav, .redesign-header .panel'), route);
+      assert.equal(document.querySelector('.redesign-footer').outerHTML, publicFooter, route);
     } else {
       assert.equal(document.querySelector('.redesign-header').outerHTML, publicHeader, route);
       assert.equal(document.querySelector('.redesign-footer').outerHTML, publicFooter, route);
@@ -23,5 +24,31 @@ test('public routes share the new shell and App retains its own', async () => {
         assert(!document.querySelector('link[href^="/style.css"]'), route);
       }
     }
+  }
+});
+
+test('developer navigation points to the corresponding documentation pages', async () => {
+  const home = parseHTML(await readFile('dist/en/index.html', 'utf8')).document;
+  const docs = JSON.parse(await readFile('../../docs/docs.json', 'utf8'));
+  const pages = new Set(docs.navigation.groups.flatMap(group => group.pages));
+  const expected = new Map([
+    ['TypeScript SDK', '/sdk'],
+    ['API Reference', '/graphql'],
+    ['Contribute', '/contribute'],
+    ['Full Documentation', '/'],
+    ['Documentation', '/'],
+  ]);
+  for (const link of home.querySelectorAll('#panel-developers a, .redesign-footer .footer-columns > div:nth-child(3) a')) {
+    const expectedPath = expected.get(link.textContent.trim());
+    if (expectedPath === undefined) continue;
+    const url = new URL(link.href);
+    assert.equal(url.origin, 'https://darwin-core.mintlify.site');
+    assert.equal(url.pathname, expectedPath);
+    assert(pages.has(expectedPath === '/' ? 'index' : expectedPath.slice(1)), expectedPath);
+    assert.equal(link.getAttribute('target'), '_blank');
+    assert.match(link.getAttribute('rel'), /noopener/);
+  }
+  for (const name of expected.keys()) {
+    assert([...home.querySelectorAll('#panel-developers a, .redesign-footer a')].some(link => link.textContent.trim() === name), name);
   }
 });

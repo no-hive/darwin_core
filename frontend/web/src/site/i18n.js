@@ -144,10 +144,11 @@
  for(const container of nav.querySelectorAll('.nav-dropdown,.lang-dropdown')){
    const trigger=container.querySelector(':scope > .nav-trigger,:scope > .lang-trigger');
    const controls=[trigger,...container.querySelectorAll('.nav-submenu-toggle')];
+   let openedByHover=false;
    const expanded=value=>controls.forEach(control=>control.setAttribute('aria-expanded',String(value)));
-   for(const button of controls.filter(control=>control.tagName==='BUTTON'))listen(button,'click',()=>{const open=!container.classList.contains('is-open');closeMenus();container.classList.toggle('is-open',open);expanded(open);});
-   listen(container,'mouseenter',()=>{if(!nav.classList.contains('is-animating')&&matchMedia('(hover:hover)').matches){closeMenus();container.classList.add('is-open');expanded(true);}});
-   listen(container,'mouseleave',()=>{container.classList.remove('is-open');expanded(false);});
+   for(const button of controls.filter(control=>control.tagName==='BUTTON'))listen(button,'click',()=>{const open=openedByHover||!container.classList.contains('is-open');openedByHover=false;closeMenus();container.classList.toggle('is-open',open);expanded(open);});
+   listen(container,'mouseenter',()=>{if(!nav.classList.contains('is-animating')&&matchMedia('(hover:hover)').matches){closeMenus();container.classList.add('is-open');openedByHover=true;expanded(true);}});
+   listen(container,'mouseleave',()=>{container.classList.remove('is-open');openedByHover=false;expanded(false);});
    listen(trigger,'keydown',event=>{if(event.key==='ArrowDown'){event.preventDefault();container.classList.add('is-open');expanded(true);container.querySelector('.nav-menu a,.nav-menu button,.lang-menu a')?.focus();}});
  }
  listen(document,'click',e=>{if(!e.target.closest('.nav-dropdown,.lang-dropdown'))closeMenus();});

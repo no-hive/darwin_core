@@ -1,5 +1,6 @@
 import {publicPages} from './redesign/public-pages.mjs';
 import {renderPublicHeader,renderPublicFooter} from './redesign/public-shell.mjs';
+import {prepareAppHeader} from './layouts/app-shell.mjs';
 import {applyInitialPaint} from './lib/initial-paint.mjs';
 import {cp,mkdir,readdir,readFile,rm,writeFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -16,7 +17,6 @@ import {articleRenderer,appRenderer} from './config/migration.mjs';
 import {prepareReactApp} from './layouts/react-app.mjs';
 import {pageMetadata} from './lib/page-metadata.mjs';
 import {renderArticle} from './layouts/article.mjs';
-import {renderHeader,renderFooter} from './layouts/chrome.mjs';
 import {newsletter} from './layouts/newsletter.mjs';
 import {localize,preparePage} from './layouts/localize.mjs';
 import {SITE} from './config/site.mjs';
@@ -55,19 +55,18 @@ async function render(html,relative,lang,localized,description){
  document.querySelectorAll('link[rel="icon"],link[rel="shortcut icon"],link[rel="apple-touch-icon"]').forEach(n=>n.remove());
  document.head.insertAdjacentHTML('beforeend',faviconLinks+'<link rel="stylesheet" href="/assets/interaction.css">');
  document.querySelectorAll('.site-header').forEach(n=>n.remove());
- document.body.insertAdjacentHTML('afterbegin',app ? renderHeader(lang,route,availableLocales) : renderPublicHeader());
+ document.body.insertAdjacentHTML('afterbegin',renderPublicHeader());
+ if(app)prepareAppHeader(document);
  document.querySelectorAll('.lang-menu a').forEach(a=>{a.dataset.language=a.getAttribute('lang');});
- document.querySelectorAll('body > footer, .site-footer').forEach(n=>n.remove());document.body.insertAdjacentHTML('beforeend',app ? renderFooter(lang) : renderPublicFooter());
+ document.querySelectorAll('body > footer, .site-footer').forEach(n=>n.remove());document.body.insertAdjacentHTML('beforeend',renderPublicFooter());
  // Replace only the legacy navigation controllers, never feature dictionaries
  document.querySelectorAll('script[src]').forEach(n=>{
    const src=n.getAttribute('src').split(/[?#]/)[0];
    if(/(?:^|\/)i18n\.js$/.test(src)||/(?:^|\/)assets\/site\.js$/.test(src))n.remove();
  });
- if(app)document.body.insertAdjacentHTML('beforeend','<script defer src="/i18n.js"></script>');
- else {
-   document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="/assets/redesign/fonts.css"><link rel="stylesheet" href="/assets/redesign/chrome.css">');
-   document.body.insertAdjacentHTML('beforeend','<script defer src="/assets/redesign/navigation.js"></script>');
- }
+ if(app)document.body.insertAdjacentHTML('beforeend','<script defer src="/app-shell.js"></script>');
+ document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="/assets/redesign/fonts.css"><link rel="stylesheet" href="/assets/redesign/chrome.css">');
+ if(!app)document.body.insertAdjacentHTML('beforeend','<script defer src="/assets/redesign/navigation.js"></script>');
  localize(document,lang);preparePage(document,lang,route,localized);
  document.querySelector('.site-footer .footer-app-column')?.insertAdjacentHTML('afterend',newsletter(lang,'footer'));
  if(currentArticle)document.querySelector('.article-related')?.insertAdjacentHTML('beforebegin',newsletter(lang));
