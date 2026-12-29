@@ -70,9 +70,9 @@ export function MainFeed({repository,locale,articles,now}:{repository:AppReposit
   return (knownA&&knownB?(preferences.sort==='oldest'?dateA-dateB:dateB-dateA):0)||a.id.localeCompare(b.id);
  });
 
- return <div className="main-timeline"><div className="main-feed-layout"><div className="main-reading-area"><Heading title={ui(locale,'Scroll to find where the world needs you','Desplázate para encontrar dónde te necesita el mundo')}/>
+ return <div className="main-timeline"><div className="main-feed-layout"><div className="main-reading-area"><Heading title={ui(locale,'Research activity','Actividad de investigación')} description={ui(locale,'Updates from your journals and research groups.','Novedades de tus revistas y grupos de investigación.')}/>
   <section className="main-timeline-column" aria-label={ui(locale,'Community feed','Actividad de la comunidad')}>
-   <Group mb="md" justify="space-between"><Text fw={600}>{ui(locale,'Things that require your attention','Cosas que requieren tu atención')}</Text><Badge className="data-count" variant="light" color="gray">{events.length}</Badge></Group>
+   <Group mb="md" justify="space-between"><Text fw={600}>{ui(locale,'Recent activity','Actividad reciente')}</Text><Badge className="data-count" variant="light" color="gray">{events.length}</Badge></Group>
    <Stack gap="md" className="main-event-list" aria-live="polite">{events.length?events.map(event=><JournalEntry key={event.id} event={event} repository={repository} locale={locale} minimal/>):<Empty>{ui(locale,'No events for these sources and dates.','No hay eventos para estas fuentes y fechas.')}</Empty>}</Stack>
   </section></div>
   <aside className="main-feed-sidebar" aria-label={ui(locale,'Groups and feed filters','Grupos y filtros de actividad')}>

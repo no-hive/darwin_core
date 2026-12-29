@@ -1,47 +1,31 @@
-import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, type MouseEvent, type ReactNode } from "react";
 import { MantineProvider, createTheme } from "@mantine/core";
 import { SuccessFeedback } from "./SuccessFeedback";
 import type { Locale } from "./types";
 
 const theme = createTheme({
-  fontFamily: "Albert Sans, system-ui, sans-serif",
+  fontFamily: "Work Sans, system-ui, sans-serif",
   headings: {
-    fontFamily: "Albert Sans, system-ui, sans-serif",
+    fontFamily: "Work Sans, system-ui, sans-serif",
     fontWeight: "600",
   },
   primaryColor: "forest",
   primaryShade: 6,
   autoContrast: true,
   luminanceThreshold: 0.3,
-  black: "#0d2613",
-  white: "#e8eedb",
+  black: "#151a17",
+  white: "#edf0ea",
   colors: {
     forest: [
-      "#f4f8df",
-      "#e7f0c8",
-      "#d9e8ad",
-      "#c9dd8d",
-      "#b8d36e",
-      "#a4c45a",
-      "#88b151",
-      "#5f8b43",
-      "#3e6e35",
-      "#1c4f28",
+      "#f2fbe8", "#e3f7ce", "#d1f2ae", "#bfed90", "#b4eb7e",
+      "#aeea74", "#a8e86a", "#87c451", "#679b3b", "#477028",
     ],
     dark: [
-      "#e8eedb",
-      "#cbd8bc",
-      "#a2b48a",
-      "#6f925f",
-      "#3f6c41",
-      "#22622e",
-      "#1c4f28",
-      "#14351c",
-      "#0d2613",
-      "#091c0e",
+      "#edf0ea", "#cdd5cd", "#aeb9ad", "#89968b", "#647368",
+      "#46544a", "#314438", "#202722", "#151a17", "#0b0e0c",
     ],
   },
-  defaultRadius: "xs",
+  defaultRadius: 0,
   components: {
     NativeSelect: {
       defaultProps: {
@@ -67,31 +51,19 @@ const theme = createTheme({
 });
 const paletteVariables = () => ({
   variables: {},
-  light: {
-    "--mantine-color-body": "#f4f6ef",
-    "--mantine-color-text": "#173b2a",
-    "--mantine-color-dimmed": "#4f6756",
-    "--mantine-color-anchor": "#2d6b40",
-    "--mantine-color-bright": "#173b2a",
-    "--mantine-color-border": "#9bb4a0",
-    "--mantine-color-default": "#ffffff",
-    "--mantine-color-default-hover": "#e2ece0",
-    "--mantine-color-default-color": "#173b2a",
-    "--mantine-color-default-border": "#9bb4a0",
-    "--mantine-color-placeholder": "#596f5e",
-  },
+  light: {},
   dark: {
-    "--mantine-color-body": "#0d2613",
-    "--mantine-color-text": "#e8eedb",
-    "--mantine-color-dimmed": "#a2b48a",
-    "--mantine-color-anchor": "#c3da75",
-    "--mantine-color-bright": "#e8eedb",
-    "--mantine-color-border": "#1c4f28",
-    "--mantine-color-default": "#14351c",
-    "--mantine-color-default-hover": "#22622e",
-    "--mantine-color-default-color": "#e8eedb",
-    "--mantine-color-default-border": "#1c4f28",
-    "--mantine-color-placeholder": "#a2b48a",
+    "--mantine-color-body": "#151a17",
+    "--mantine-color-text": "#edf0ea",
+    "--mantine-color-dimmed": "#aeb9ad",
+    "--mantine-color-anchor": "#b7dca7",
+    "--mantine-color-bright": "#edf0ea",
+    "--mantine-color-border": "#46544a",
+    "--mantine-color-default": "#202722",
+    "--mantine-color-default-hover": "#2b382e",
+    "--mantine-color-default-color": "#edf0ea",
+    "--mantine-color-default-border": "#46544a",
+    "--mantine-color-placeholder": "#a0ada0",
   },
 });
 
@@ -105,31 +77,13 @@ export function AppFrame({
   onClick: (event: MouseEvent) => void;
   children: ReactNode;
 }) {
-  const [scheme, setScheme] = useState<"dark" | "light">("dark");
   useEffect(() => {
-    try { if (localStorage.getItem("dwc-app-theme") === "light") setScheme("light"); } catch {}
+    document.body.dataset.appTheme = "dark";
   }, []);
-  useEffect(() => {
-    document.body.dataset.appTheme = scheme;
-    try { localStorage.setItem("dwc-app-theme", scheme); } catch {}
-  }, [scheme]);
-  useEffect(() => {
-    const options = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-theme-choice]"));
-    for (const option of options) option.setAttribute("aria-pressed", String(option.dataset.themeChoice === scheme));
-    const handleChoice = (event: Event) => {
-      const value = (event.currentTarget as HTMLButtonElement).dataset.themeChoice;
-      if (value === "dark" || value === "light") setScheme(value);
-      const menu = document.querySelector(".theme-dropdown");
-      menu?.classList.remove("is-open");
-      menu?.querySelector("button")?.setAttribute("aria-expanded", "false");
-    };
-    options.forEach(option => option.addEventListener("click", handleChoice));
-    return () => options.forEach(option => option.removeEventListener("click", handleChoice));
-  }, [scheme]);
   return (
     <MantineProvider
       theme={theme}
-      forceColorScheme={scheme}
+      forceColorScheme="dark"
       cssVariablesResolver={paletteVariables}
       cssVariablesSelector=".mantine-app"
       deduplicateCssVariables={false}

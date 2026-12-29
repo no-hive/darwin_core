@@ -17,7 +17,7 @@ export function Application({bootstrap,repository:provided}:{bootstrap:Bootstrap
  useEffect(()=>{
   document.querySelectorAll<HTMLAnchorElement>('.lang-menu a').forEach(link=>{const target=new URL(link.href,window.location.href);target.pathname=`/${target.pathname.split('/')[1]}/${route}`;target.search=location.search;target.hash=location.hash;link.href=target.pathname+target.search+target.hash;});
   // Keep the existing header and its original navigation rules during in-App links.
-  document.querySelectorAll<HTMLAnchorElement>('.site-nav>a,.site-nav .nav-trigger,.records-dropdown .nav-menu a').forEach(link=>{
+  document.querySelectorAll<HTMLAnchorElement>('.app-direct-nav a').forEach(link=>{
    const path=new URL(link.href,window.location.href).pathname.replace(/^\/(en|es)\//,'');
    let active=path==='app/'?route==='app/':path==='app/groups/'?route.startsWith(path):path==='app/records/'?route.startsWith(path):path==='app/search/'?route==='app/search/'||route.startsWith('app/research/'):path===route;
    if(link.closest('.nav-menu')){active=path==='app/records/new/'&&path===route;link.classList.toggle('current',active);}else link.classList.toggle('active',active);
