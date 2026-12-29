@@ -20,7 +20,7 @@ console.log(page.data.map(row => row.id))
 
 Run `node --env-file=.env example.mjs` for a check against a populated deployment, or `npm run smoke` with exported variables. It checks status, filters, history, and a snapshot against raw GraphQL and prints a citation. For local consumption run `npm install /absolute/path/to/sdk` in the consuming application after building, then import from `darwin-core-sdk`.
 
-See [the SDK guide](../docs/typescript-sdk.mdx) for the API, units and failure modes. The 0.x interface can change.
+See [the SDK guide](../docs/sdk.mdx) for the API, units and failure modes. The 0.x interface can change.
 
 Run `npm pack` to create a local archive; the prepack step builds and tests it. Install the resulting `.tgz` in a consumer with `npm install /absolute/path/to/darwin-core-sdk-0.1.0.tgz`. The package remains private until its npm name and ownership are confirmed.
 
