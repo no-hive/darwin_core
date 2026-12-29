@@ -12,7 +12,7 @@ function files(dir) {
     .map(name => resolve(dir,name));
 }
 
-const tools = [...files('../tools/src'), ...files('src/site/assets').filter(path=>/\/(processing-|workbench)/.test(path))];
+const tools = [...files('../tools/src'), ...files('archive/tools/assets').filter(path=>/\/(processing-|workbench)/.test(path))];
 const modules = {
   web:files('src').filter(path=>!tools.includes(path) && !/\/src\/(build[^/]*|check|verify-[^/]*)\.mjs$/.test(path)),
   sdk:files('../../sdk/src'),
@@ -27,7 +27,7 @@ const suites = {
 };
 
 async function workerBundle(dir) {
-  symlinkSync(resolve('src/site/assets/vendor'),join(dir,'vendor'),'dir');
+  symlinkSync(resolve('archive/tools/assets/vendor'),join(dir,'vendor'),'dir');
   await build({
     entryPoints:['../tools/src/runtime.js'],outfile:join(dir,'runtime.js'),
     nodePaths:[resolve('node_modules')],bundle:true,globalName:'DwcToolRuntime',external:['stream'],
@@ -38,7 +38,7 @@ async function workerBundle(dir) {
     }}]
   });
   for (const file of ['processing-core.js','processing-worker.js']) {
-    const code = instrument(resolve('src/site/assets',file)).contents;
+    const code = instrument(resolve('archive/tools/assets',file)).contents;
     writeFileSync(join(dir,file),code.replace('__TOOLS_CORE__','processing-core.js').replace('__TOOLS_RUNTIME__','runtime.js'));
   }
 }

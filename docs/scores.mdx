@@ -3,7 +3,8 @@ title: "Score and delegation"
 description: "How Score Storage keeps group balances, recognizes other communities and counts delegated votes."
 ---
 
-![Mia owns six points and delegates them to Sam, who owns three. Sam can cast nine votes while the total stays nine.](/diagrams/scores.svg)
+<img className="block dark:hidden" src="/diagrams/scores-light.svg" alt="Mia owns six points and delegates them to Sam, who owns three. Sam can cast nine votes while the total stays nine." />
+<img className="hidden dark:block" src="/diagrams/scores.svg" alt="Mia owns six points and delegates them to Sam, who owns three. Sam can cast nine votes while the total stays nine." />
 
 ## One balance per group
 
@@ -22,4 +23,4 @@ Delegation applies to one DAO at a time. If Sam delegates his own points to Jo, 
 
 These are contract capabilities. The current creation form starts an independent group.
 
-**Next step.** Measure the cost of [preparing a vote](/agora-governor) as more groups and participants join. The current calculation scans participants across all DAOs, so even a small group can face expensive preparation.
+**Next step.** Measure the cost of [preparing a vote](/voting) as more groups and participants join. The current calculation scans participants across all DAOs, so even a small group can face expensive preparation.

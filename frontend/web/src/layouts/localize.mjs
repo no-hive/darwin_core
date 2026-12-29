@@ -16,13 +16,11 @@ export function localize(document,lang){
  for(const node of nodes){if(['SCRIPT','STYLE','SVG','PATH'].includes(node.tagName)||node.closest('[data-object-content],[translate="no"]'))continue;const source=node.innerHTML.trim();if(pairs[source])node.innerHTML=pairs[source];for(const attr of ['placeholder','title','aria-label']){const value=node.getAttribute(attr);if(pairs[value])node.setAttribute(attr,pairs[value]);}}
 }
 export function preparePage(document,lang,route,articles){
- if(route==='developers/'){
-   for(const link of document.querySelectorAll('a[data-project-link]')){
-     const key=link.dataset.projectLink;
-     if(!Object.hasOwn(PROJECT_LINKS,key))throw Error(`Unknown project link: ${key}`);
-     link.href=PROJECT_LINKS[key];
-     link.removeAttribute('data-project-link');
-   }
+ for(const link of document.querySelectorAll('a[data-project-link]')){
+   const key=link.dataset.projectLink;
+   if(!Object.hasOwn(PROJECT_LINKS,key))throw Error(`Unknown project link: ${key}`);
+   link.href=PROJECT_LINKS[key];
+   link.removeAttribute('data-project-link');
  }
  const es=lang==='es';
  if(route==='support/'){

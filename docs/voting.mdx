@@ -3,7 +3,8 @@ title: "Voting and execution"
 description: "Follow a proposal from a fixed snapshot to an executed change in the journal."
 ---
 
-![A proposal fixes a block. Participants prepare the snapshot, activate voting and queue an approved action for delayed execution.](/diagrams/voting.svg)
+<img className="block dark:hidden" src="/diagrams/voting-light.svg" alt="A proposal fixes a block. Participants prepare the snapshot, activate voting and queue an approved action for delayed execution." />
+<img className="hidden dark:block" src="/diagrams/voting.svg" alt="A proposal fixes a block. Participants prepare the snapshot, activate voting and queue an approved action for delayed execution." />
 
 Suppose the bird survey proposes raising the award from one point to five. The local integration test runs this decision through Agora Governor and the group's timelock. The app's sample voting screens do not yet send these transactions.
 

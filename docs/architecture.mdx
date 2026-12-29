@@ -3,7 +3,8 @@ title: "System map"
 description: "Follow the two paths from a journal submission to a research citation and a group decision."
 ---
 
-![A journal submission creates a registry event for the research index and can also award score for governance.](/diagrams/system.svg)
+<img className="block dark:hidden" src="/diagrams/system-light.svg" alt="A journal submission creates a registry event for the research index and can also award score for governance." />
+<img className="hidden dark:block" src="/diagrams/system.svg" alt="A journal submission creates a registry event for the research index and can also award score for governance." />
 
 The bird survey team shares one registry with other groups. It controls its own journal decisions and scoring rules. A researcher can follow the observation history without running any voting software.
 
@@ -12,11 +13,11 @@ The bird survey team shares one registry with other groups. It controls its own 
 | Decision | Who makes it | Where it takes effect |
 | --- | --- | --- |
 | Which wallet controls a nickname? | The current and incoming wallets | [Account Registry](/accounts) |
-| Whether to submit to a journal | The observer | [Darwin Core](/main-protocol-v1) |
-| Whether to verify a finding | The journal DAO's current executor | [Registry status](/main-protocol-v1) |
-| How many points a new record earns | The DAO executor | [Darwin Score Module](/journal-scoring) |
-| Who exercises a participant's votes | The participant, through delegation | [Score Storage](/liquid-dao-v1) |
-| When an approved change takes effect | The group's timelock after its delay and an execution call | [Agora Governor](/agora-governor) |
+| Whether to submit to a journal | The observer | [Darwin Core](/registry) |
+| Whether to verify a finding | The journal DAO's current executor | [Registry status](/registry) |
+| How many points a new record earns | The DAO executor | [Darwin Score Module](/journal-rewards) |
+| Who exercises a participant's votes | The participant, through delegation | [Score Storage](/scores) |
+| When an approved change takes effect | The group's timelock after its delay and an execution call | [Agora Governor](/voting) |
 
 ## A stable registry and replaceable services
 

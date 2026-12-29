@@ -44,8 +44,8 @@ for(const f of files.filter(f=>f.endsWith('.html'))){
  assert(d.querySelector('link[rel="icon"][sizes="96x96"]'),`Search favicon: ${route}`);
  const ids=[...d.querySelectorAll('[id]')].map(n=>n.id);
  assert.equal(ids.length,new Set(ids).size,`Unique element IDs: ${route}`);
- const navigationScript=app ? '/i18n.js' : '/assets/redesign/navigation.js';
- const otherScript=app ? '/assets/redesign/navigation.js' : '/i18n.js';
+ const navigationScript=app ? '/app-shell.js' : '/assets/redesign/navigation.js';
+ const otherScript=app ? '/i18n.js' : '/app-shell.js';
  assert.equal(d.querySelectorAll(`script[src="${navigationScript}"]`).length,1,`One navigation script: ${route}`);
  assert(!d.querySelector(`script[src="${otherScript}"]`),`Isolated navigation script: ${route}`);
  for(const image of d.querySelectorAll('img')){
@@ -84,10 +84,11 @@ for(const f of files.filter(f=>f.endsWith('.html'))){
  assert.equal(d.querySelectorAll('body > header').length,1,`One top-level header: ${route}`);
  assert.equal(d.querySelectorAll('body > footer').length,1,`One top-level footer: ${route}`);
  if(app){
-   assert(d.querySelector('body > header.site-header'));
-   assert(d.querySelector('body > footer.site-footer .footer-app-column .footer-mascot'));
-   assert(d.querySelector('.newsletter-card--footer'));
-   assert.equal(d.querySelector('.nav-collapse')?.getAttribute('aria-expanded'),'true');
+   assert(d.querySelector('body > header.redesign-header'));
+   assert(d.querySelector('body > footer.redesign-footer'));
+   assert(d.querySelector('.app-direct-nav a[href="/en/app/"]'));
+   assert(!d.querySelector('.site-nav, .redesign-header .panel'));
+   assert(!d.querySelector('.lang-dropdown'));
  }else{
    assert(d.querySelector('body > header.redesign-header .menu-toggle[aria-expanded="false"]'));
    assert(d.querySelector('body > footer.redesign-footer'));

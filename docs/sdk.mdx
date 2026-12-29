@@ -9,7 +9,7 @@ Use Node 24. In the [SDK directory](https://github.com/no-hive/darwin_core/tree/
 
 ## Read and cite an observation
 
-Set the three environment variables using the [deployment settings](/graph). Keep credentials server-side.
+Set the three environment variables using the [deployment settings](/subgraph). Keep credentials server-side.
 
 ```ts
 import { DarwinCore } from "darwin-core-sdk"
@@ -57,7 +57,7 @@ if (first) {
 
 Both list methods return `{ data, nextCursor }`. Pass `limit` from 1 to 100 (default 20) and reuse the returned cursor with the same filters or parent. A null cursor ends the list. Pages follow the advancing index.
 
-Use `findingId(context, author, recordId)` and `versionId(id, transactionHash, logIndex)` to build [canonical IDs](/graph). Context contains chainId and contractAddress. Pass context as the optional second argument to `parseFindingId` or `parseVersionId` to reject IDs from another deployment.
+Use `findingId(context, author, recordId)` and `versionId(id, transactionHash, logIndex)` to build [canonical IDs](/subgraph). Context contains chainId and contractAddress. Pass context as the optional second argument to `parseFindingId` or `parseVersionId` to reject IDs from another deployment.
 
 ## Values and errors
 
@@ -75,4 +75,4 @@ Catch `DarwinCoreError` and inspect its `code`. The client does not retry automa
 | INVALID_RESPONSE | Invalid JSON, missing fields or inconsistent values |
 | INDEXING_ERROR | Indexing failure reported while reading data |
 
-For a populated deployment, run `npm run smoke` in the SDK directory with the environment variables exported. The example compares a snapshot with a direct [GraphQL query](/graphql-api).
+For a populated deployment, run `npm run smoke` in the SDK directory with the environment variables exported. The example compares a snapshot with a direct [GraphQL query](/graphql).

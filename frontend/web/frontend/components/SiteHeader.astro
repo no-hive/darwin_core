@@ -1,4 +1,5 @@
 ---
 import markup from '../../src/redesign/header.html?raw';
+import {bindProjectLinks} from '../../src/redesign/project-links.mjs';
 ---
-<Fragment set:html={markup} />
+<Fragment set:html={bindProjectLinks(markup)} />

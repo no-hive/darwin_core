@@ -1,0 +1,169 @@
+/* Darwin Core App: one dark scientific workbench, based on the approved UI references. */
+@font-face{font-family:'Work Sans';src:url('/assets/redesign/media/font-81d529ce3953.woff') format('woff');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Work Sans';src:url('/assets/redesign/media/font-559c808dd335.woff') format('woff');font-style:normal;font-weight:600;font-display:swap}
+body.app-page{
+  --app-canvas:#0b0e0c; --app-surface:#151a17; --app-raised:#202722;
+  --app-hover:#2b382e; --app-selected:#314438; --app-border:#46544a;
+  --app-border-strong:#7b8e80; --app-text:#edf0ea; --app-muted:#aeb9ad;
+  --app-accent:#a8e86a; --app-accent-soft:#b7dca7; --app-warm:#d49c74; --app-danger:#ee9186;
+  --bg:var(--app-canvas); --ink:var(--app-text); --muted:var(--app-muted);
+  --accent:var(--app-accent); --line:var(--app-border);
+  --body:'Work Sans',system-ui,sans-serif; --headline:var(--body);
+  background:var(--app-canvas);color:var(--app-text);
+}
+/* The public footer and header retain the shared site shell. */
+body.app-page > footer.redesign-footer{width:100%;max-width:none;margin:0;letter-spacing:normal;line-height:normal}
+body.app-page > footer.redesign-footer :is(.footer-main,.footer-columns,.footer-columns>div){font-size:14px}
+body.app-page > footer.redesign-footer .footer-bottom span{font:inherit}
+body.app-page .app-direct-nav .trigger{text-decoration:none;transition:color 160ms ease}
+body.app-page .app-direct-nav .trigger[aria-current=page]{color:var(--app-accent)}
+body.app-page .app-account{position:absolute;right:24px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:12px;z-index:3}
+body.app-page .app-account .app-account-icon[hidden]{display:none}
+body.app-page .app-account .app-connect{padding:0;border:0;background:transparent;color:var(--app-accent);font:400 14px/20px 'Work Sans',sans-serif;cursor:pointer;white-space:nowrap}
+body.app-page .app-account[data-connected] .app-connect{color:var(--app-text)}
+body.app-page .app-account .app-account-icon{display:grid;place-items:center;width:32px;height:32px;padding:6px;border:0;background:transparent;color:var(--app-muted);cursor:pointer;transition:color 160ms ease,background-color 160ms ease}
+body.app-page .app-account .app-account-icon:is(:hover,:focus-visible){color:var(--app-accent);background:var(--app-raised)}
+body.app-page .app-account-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+body.app-page .app-account :is(a,button):focus-visible{outline:2px solid var(--app-accent);outline-offset:2px}
+@media(min-width:768px) and (max-width:1100px){body.app-page .app-public-header nav{padding-left:150px;padding-right:215px}body.app-page .app-direct-nav{gap:clamp(10px,1.5vw,18px)}}
+@media(max-width:767px){body.app-page .app-public-header nav{width:100%;overflow-x:auto}body.app-page .app-public-header .app-direct-nav{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:18px}}
+
+/* Foundations and typography. */
+body main.mantine-app{
+  --ui-canvas:var(--app-canvas);--ui-surface:var(--app-surface);--ui-panel:var(--app-raised);
+  --ui-hover:var(--app-hover);--ui-selected:var(--app-selected);--ui-accent:var(--app-accent);
+  --ui-link:var(--app-accent-soft);--ui-ink:var(--app-text);--ui-muted:var(--app-muted);
+  --ui-line:var(--app-border);--ui-control-line:var(--app-border-strong);--ui-focus:var(--app-accent);--ui-error:var(--app-danger);
+  --bg:var(--app-canvas);--ink:var(--app-text);--muted:var(--app-muted);--accent:var(--app-accent);--line:var(--app-border);
+  --panel:var(--app-surface);--panel-hover:var(--app-hover);--panel-active:var(--app-selected);--rule:var(--app-border);--radius:0;--motion:160ms ease;
+  background:var(--app-canvas);color:var(--app-text);color-scheme:dark;border-radius:0;font:400 15px/1.6 'Work Sans',system-ui,sans-serif
+}
+body main.mantine-app :is(button,input,textarea,select,h1,h2,h3,h4,label){font-family:'Work Sans',system-ui,sans-serif;letter-spacing:normal}
+body main.mantine-app :is(h1,h2,h3,h4){color:var(--app-text);font-weight:600}
+body main.mantine-app .app-page-heading h1{font-size:clamp(27px,2.6vw,36px);line-height:1.2}
+body main.mantine-app :is(.mantine-Text-root[data-dimmed],.mantine-Input-description,.mantine-InputWrapper-description,.mantine-Input-label + small){color:var(--app-muted)}
+body main.mantine-app :is(a,.text-link){color:var(--app-accent-soft);text-decoration:none}
+body main.mantine-app :is(a,.text-link):hover{color:var(--app-accent)}
+body main.mantine-app :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--app-accent);outline-offset:2px}
+
+/* Buttons: solid primary, outlined secondary, quiet text action. */
+body main.mantine-app :is(.mantine-Button-root,.mantine-ActionIcon-root,.table-pagination button,.table-pagination select){border:1px solid var(--app-border-strong);border-radius:0;background:transparent;color:var(--app-accent);box-shadow:none;font-weight:600;transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease}
+body main.mantine-app :is(.mantine-Button-root,.mantine-ActionIcon-root):not([data-variant]),
+body main.mantine-app .mantine-Button-root[data-variant=filled]{background:var(--app-accent);border-color:var(--app-accent);color:#111910}
+body main.mantine-app :is(.mantine-Button-root,.mantine-ActionIcon-root)[data-variant=default]{background:var(--app-raised);border-color:var(--app-border);color:var(--app-text)}
+body main.mantine-app :is(.mantine-Button-root,.mantine-ActionIcon-root)[data-variant=subtle]{background:transparent;border-color:transparent;color:var(--app-accent)}
+body main.mantine-app :is(.mantine-Button-root,.mantine-ActionIcon-root,.table-pagination button):not(:disabled):hover{background:var(--app-hover);border-color:var(--app-accent);color:var(--app-text)}
+body main.mantine-app .mantine-Button-root:not([data-variant]):not(:disabled):hover,body main.mantine-app .mantine-Button-root[data-variant=filled]:not(:disabled):hover{background:#bdf28b;border-color:#bdf28b;color:#111910}
+body main.mantine-app :is(button,input,select,textarea):disabled{opacity:.48;cursor:not-allowed}
+
+/* Panels and labelled sections. */
+body main.mantine-app :is(.mantine-Paper-root,.mantine-Card-root,.work-context,.finding-preview-card,.profile-summary-card,.finding-materials,.group-page-header,.group-widget,.group-tile,.group-search-tile,.group-member-table,.finding-simple-form,.finding-advanced,.explorer-banner){--paper-bg:var(--app-surface);background:var(--app-surface);color:var(--app-text);border:1px solid var(--app-border);border-radius:0;box-shadow:none}
+body main.mantine-app :is(.work-context,.finding-preview-card,.profile-summary-card,.feed-controls-frame){background:var(--app-canvas);border:1px solid var(--app-border)}
+body main.mantine-app .feed-controls-frame{padding:0;background:transparent;border:0}
+body main.mantine-app :is(.finding-materials,.finding-simple-form,.finding-advanced){overflow:hidden}
+body main.mantine-app :is(.finding-material-header,.finding-materials-header,.finding-section-heading){background:var(--app-raised);border-bottom:1px solid var(--app-border)}
+body main.mantine-app :is(.finding-materials [class*=footer],.finding-material-list:not(:empty),.finding-link-entry){border-top:1px solid var(--app-border)}
+body main.mantine-app :is(.work-context-body>a,.form-section-nav>button){background:transparent;color:var(--app-muted);border:0;border-bottom:1px solid var(--app-border);border-radius:0;text-decoration:none}
+body main.mantine-app :is(.work-context-body>a,.form-section-nav>button):is(:hover,:focus-visible,[aria-current=page],[data-active]){color:var(--app-text);background:var(--app-raised);box-shadow:inset 3px 0 var(--app-accent)}
+body main.mantine-app :is(.group-tile,.group-search-tile,.group-widget):is(:hover,:focus-within){background:var(--app-hover);border-color:var(--app-accent)}
+
+/* Fields, choices, menus and chips. */
+body main.mantine-app :is(.mantine-Input-input,.group-filter-dropdown>summary,.table-pagination select){background:var(--app-surface);color:var(--app-text);border:1px solid var(--app-border);border-radius:0;box-shadow:none}
+body main.mantine-app .mantine-Input-input::placeholder{color:var(--app-muted);opacity:1}
+body main.mantine-app :is(.mantine-Input-input,.group-filter-dropdown>summary):is(:hover,:focus,:focus-within){border-color:var(--app-accent)}
+body main.mantine-app .mantine-Input-input option{background:var(--app-surface);color:var(--app-text)}
+body main.mantine-app :is(.mantine-Checkbox-input,.mantine-Radio-radio,.mantine-Switch-track){background:var(--app-surface);border:1px solid var(--app-border-strong)}
+body main.mantine-app :is(.mantine-Checkbox-input,.mantine-Radio-radio):checked,body main.mantine-app .mantine-Switch-input:checked+.mantine-Switch-track{background:var(--app-accent);border-color:var(--app-accent)}
+body main.mantine-app :is(.mantine-Checkbox-icon,.mantine-Radio-icon){color:var(--app-canvas)}
+body main.mantine-app :is(.mantine-Chip-label,.category-choice,.finding-choice,.mode-choice){border:1px solid var(--app-border);border-radius:0;background:var(--app-raised);color:var(--app-text);box-shadow:none;transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease}
+body main.mantine-app :is(.mantine-Chip-label,.category-choice,.finding-choice,.mode-choice):hover{background:var(--app-hover);border-color:var(--app-border-strong)}
+body main.mantine-app :is(.mantine-Chip-label[data-checked],.category-choice[data-active],.finding-choice[data-active],.mode-choice[data-active]){background:var(--app-selected);border-color:var(--app-accent);color:var(--app-text)}
+body main.mantine-app .mantine-Chip-iconWrapper{display:none}
+body main.mantine-app .mantine-Chip-label[data-checked]{padding-inline:var(--chip-padding)}
+body main.mantine-app :is(.mantine-Select-dropdown,.mantine-MultiSelect-dropdown,.mantine-Autocomplete-dropdown,.mantine-Menu-dropdown,.mantine-Modal-content,.mantine-Modal-header,.group-filter-options,.finding-choice-list,.search-suggestion-panel){background:var(--app-surface);color:var(--app-text);border:1px solid var(--app-border);border-radius:0;box-shadow:none}
+body main.mantine-app :is(.mantine-Select-option,.mantine-MultiSelect-option,.mantine-Autocomplete-option,.mantine-Menu-item,.group-filter-options>.mantine-Checkbox-root,.finding-choice-list>button,.suggestion-item){background:var(--app-surface);color:var(--app-text);border-radius:0}
+body main.mantine-app :is(.mantine-Select-option,.mantine-MultiSelect-option,.mantine-Autocomplete-option,.mantine-Menu-item,.group-filter-options>.mantine-Checkbox-root,.finding-choice-list>button,.suggestion-item):is(:hover,[data-hovered],[data-checked]){background:var(--app-hover);color:var(--app-text)}
+body main.mantine-app :is(.mantine-InputWrapper-error,.mantine-Input-error){color:var(--app-danger)}
+
+/* Tags and status are restrained; lime marks actions and selected states. */
+body main.mantine-app .mantine-Badge-root{background:var(--app-raised);color:var(--app-text);border:1px solid var(--app-border);border-radius:0;font-weight:600;letter-spacing:normal;text-transform:none}
+body main.mantine-app .data-count{background:var(--app-selected);color:var(--app-text);border-color:var(--app-border);border-radius:0}
+body main.mantine-app :is(.mantine-Progress-section,.group-activity-chart>span,.vote-for,[data-status=verified]){background:var(--app-accent)}
+body main.mantine-app :is(.vote-against,[data-status=pending_verification]){background:var(--app-warm)}
+body main.mantine-app [data-status=not_verified]{background:var(--app-border-strong)}
+body main.mantine-app :is(.mantine-Progress-root,.group-status-bar,.main-vote-bar){background:var(--app-raised);border-radius:0}
+body main.mantine-app .radar-ring,body main.mantine-app .radar-axis{fill:none;stroke:var(--app-border)}
+body main.mantine-app .radar-shape{fill:#a8e86a26;stroke:var(--app-accent)}
+body main.mantine-app .mantine-radar text{fill:var(--app-muted);font-family:'Work Sans',sans-serif}
+
+/* Tables: consistent header, cell rules, row hover and sort affordances. */
+body main.mantine-app :is(table,.mantine-Table-table){border-collapse:collapse;border:1px solid var(--app-border);color:var(--app-text)}
+body main.mantine-app :is(th,td){border:1px solid var(--app-border);background:var(--app-surface);color:var(--app-text)}
+body main.mantine-app thead th{background:var(--app-raised);color:var(--app-muted);font-weight:600}
+body main.mantine-app tbody tr:hover> :is(th,td){background:var(--app-hover)}
+body main.mantine-app tbody tr[data-selected]> :is(th,td){background:var(--app-selected)}
+body main.mantine-app .data-table-scroll thead th:first-child{background:var(--app-raised)}
+body main.mantine-app .data-table-scroll tbody td:first-child{background:var(--app-surface)}
+body main.mantine-app .data-table-scroll tbody tr:hover td:first-child{background:var(--app-hover)}
+body main.mantine-app .table-sort{color:inherit;background:transparent;border:0;font:inherit;text-align:inherit;cursor:pointer}
+body main.mantine-app .sort-triangles svg{fill:var(--app-border-strong)}
+body main.mantine-app .sort-triangles .sort-active{fill:var(--app-accent)}
+body main.mantine-app .table-pagination{background:var(--app-surface);border:1px solid var(--app-border);border-top:0}
+
+/* Activity, search and discovery follow the same surfaces and hover treatment. */
+body main.mantine-app .main-event-list{border-top:1px solid var(--app-border)}
+body main.mantine-app .main-activity-record{background:var(--app-surface);border:0;border-bottom:1px solid var(--app-border);box-shadow:none;transition:background-color 160ms ease}
+body main.mantine-app .main-activity-record:is(:hover,:focus-within){background:var(--app-hover);box-shadow:inset 3px 0 var(--app-accent)}
+body main.mantine-app .activity-record-type{color:var(--app-accent)}
+body main.mantine-app :is(.activity-record-heading time,.activity-record-facts dt){color:var(--app-muted)}
+body main.mantine-app :is(.main-activity-record h2 a,.activity-record-facts dd,.activity-record-facts a){color:var(--app-text)}
+body main.mantine-app .activity-record-action{color:var(--app-accent);text-decoration:underline;text-underline-offset:3px}
+body main.mantine-app .explorer-banner{aspect-ratio:auto;min-height:220px;background:var(--app-surface)}
+body main.mantine-app .explorer-banner:before{display:none}
+body main.mantine-app .explorer-copy h1{font:600 clamp(28px,3vw,40px)/1.15 'Work Sans',sans-serif}
+body main.mantine-app .explorer-copy p{color:var(--app-muted)}
+body main.mantine-app .explorer-search .mantine-ActionIcon-root{background:var(--app-accent);color:var(--app-canvas);border-color:var(--app-accent)}
+body main.mantine-app :is(.entity-icon,.main-event-icon){background:var(--app-raised);color:var(--app-accent);border:1px solid var(--app-border);border-radius:0}
+body main.mantine-app :is(.finding-materials[data-dragging],.group-tile:has(a:focus-visible)){outline:2px solid var(--app-accent);outline-offset:2px}
+body main.mantine-app .success-feedback{background:var(--app-raised);color:var(--app-text);border:1px solid var(--app-accent)}
+@media(prefers-reduced-motion:reduce){body main.mantine-app *,body.app-page .app-account *{transition:none!important}}
+
+/* Native and purpose-built controls share the component system. */
+body main.mantine-app fieldset{border:0;min-width:0}
+body main.mantine-app .feed-filter-set{padding:0;margin:0}
+body main.mantine-app .feed-filter-set legend{color:var(--app-muted)}
+body main.mantine-app :is(.materials-actions button,button.copy-id,.profile-add-finding,.finding-preview-toggle){background:transparent;color:var(--app-accent);border:1px solid var(--app-border-strong);border-radius:0;font:500 14px/1.4 'Work Sans',sans-serif;cursor:pointer;transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease}
+body main.mantine-app :is(.materials-actions button,button.copy-id,.profile-add-finding,.finding-preview-toggle):hover{background:var(--app-hover);border-color:var(--app-accent);color:var(--app-text)}
+body main.mantine-app .copy-id code{background:transparent;color:var(--app-muted);font:inherit}
+body main.mantine-app .materials-section-heading{background:var(--app-raised);border-bottom:1px solid var(--app-border)}
+body main.mantine-app .materials-section-heading h2{font-size:16px;line-height:1.4}
+body main.mantine-app :is(.materials-file-count,.materials-upload-hint,.materials-local-note,.work-event-summary,.catalog-start p){color:var(--app-muted)}
+body main.mantine-app .materials-local-note{border-top:1px solid var(--app-border)}
+body main.mantine-app .finding-core-section+.finding-core-section{border-top:1px solid var(--app-border)}
+body main.mantine-app .finding-mode-section .mantine-SegmentedControl-root{background:transparent;border-radius:0}
+body main.mantine-app .finding-mode-section .mantine-SegmentedControl-indicator{display:none}
+body main.mantine-app .finding-mode-section .mantine-SegmentedControl-control{border:0}
+body main.mantine-app .finding-mode-section .mantine-SegmentedControl-label{background:var(--app-surface);color:var(--app-muted);border:1px solid var(--app-border);border-radius:0;cursor:pointer;transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease}
+body main.mantine-app .finding-mode-section .mantine-SegmentedControl-label:hover{background:var(--app-hover);border-color:var(--app-border-strong);color:var(--app-text)}
+body main.mantine-app .finding-mode-section .mantine-SegmentedControl-label[data-active]{background:var(--app-selected);border-color:var(--app-accent);box-shadow:inset 4px 0 var(--app-accent);color:var(--app-text)}
+body main.mantine-app .finding-mode-section .mantine-SegmentedControl-input:focus-visible+.mantine-SegmentedControl-label{outline:2px solid var(--app-accent);outline-offset:2px}
+body main.mantine-app .publication-paragraph :is(strong,em){color:var(--app-accent-soft)}
+body main.mantine-app .publication-paragraph [data-empty]{color:var(--app-warm)}
+body main.mantine-app .publication-actions{border-top:1px solid var(--app-border)}
+body main.mantine-app .finding-core-form .mantine-Input-input[data-error]{border-color:var(--app-danger)}
+body main.mantine-app .group-page-header h1{font-size:clamp(1.5rem,2.5vw,2rem);line-height:1.2}
+body main.mantine-app .work-context :is(h2,h3){font-size:15px;line-height:1.4}
+body main.mantine-app .main-activity-record h2{font-size:19px;line-height:1.4}
+body main.mantine-app .activity-record-type{font-size:12px}
+/* Authored scientific names and titles inherit their surrounding component typography. */
+body main.mantine-app .authored{font:inherit;color:inherit}
+body main.mantine-app button:not([class]){background:transparent;border:1px solid var(--app-border);border-radius:0;color:var(--app-accent);font:500 14px/1.4 'Work Sans',sans-serif;cursor:pointer;transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease}
+body main.mantine-app button:not([class]):hover{background:var(--app-hover);border-color:var(--app-accent);color:var(--app-text)}
+body main.mantine-app hr{height:0;margin:0;border:0;border-top:1px solid var(--app-border)}
+body main.mantine-app .work-context-body>p{margin:0;padding:12px 20px;color:var(--app-muted)}
+body main.mantine-app .work-context-body>.mantine-Stack-root{padding:0 20px 14px}
+
+/* Related activities open alongside the current group. */
+body main.mantine-app .work-context-body>a.related-activity-link{gap:12px}
+body main.mantine-app .related-activity-arrow{margin-left:auto;color:var(--app-accent);font-size:16px;line-height:1;transition:transform 160ms ease}
+body main.mantine-app .related-activity-link:is(:hover,:focus-visible) .related-activity-arrow{transform:translate(2px,-2px)}

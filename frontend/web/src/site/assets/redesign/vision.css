@@ -67,7 +67,12 @@ body{box-sizing:border-box;background:#000;padding:6px 6px 0}
 .vision-paper li{border-color:#394941}
 .vision-label,.vision-paper .vision-label,.vision-paper li span,.vision-paper a{color:#51baff}
 .vision-cover{background:#000}
+.vision-cover img{object-position:center center}
 .vision-cta{background:#51baff;color:#101820}
 .vision-cta p{color:#173a50}
 .vision-cta input,.vision-cta button{background:#171a18;color:#edf0ea}
 .vision-cta input::placeholder{color:#bac2b9}
+
+/* Section labels keep the same role above each question. */
+.vision-header .vision-label{color:#51baff;font-size:13px;font-weight:600;margin:0 0 18px}
+.vision-cta .vision-label{color:#173a50;font-size:13px;font-weight:600;margin:0 0 18px}
