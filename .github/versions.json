@@ -1,5 +1,32 @@
 {
-  "through": "c535428a4e83917ef19075f871eb92c3e8fb4731",
-  "versions": {"repo": "0.0.0"},
-  "releases": []
+  "through": "9ccd56d9a28244343672019f64978158c7f94024",
+  "versions": {
+    "repo": "0.1.0",
+    "app": "0.1.0",
+    "web": "0.1.0",
+    "studio": "0.0.1",
+    "docs": "0.1.0"
+  },
+  "releases": [
+    {
+      "tag_name": "app/v0.1.0",
+      "body": "- add light theme and update navigation\n- unify research workspace design"
+    },
+    {
+      "tag_name": "repo/v0.1.0",
+      "body": "- app — add light theme and update navigation\n- web — classify redesigned information routes\n- web — isolate exact informational routes and preserve legacy URLs\n- web — introduce isolated informational layout interface\n- web — add English informational navigation and footer foundation\n- web — scope informational chrome styling independently of app\n- web — activate isolated English chrome in static assembler\n- web — refresh public site and archive retired pages\n- web — build when optional locale folders are absent\n- web — use Sanity editorial content without overrides\n- studio — align Media categories and internal links\n- docs — refine documentation design and routes\n- app — unify research workspace design\n- web — refresh site navigation and vision"
+    },
+    {
+      "tag_name": "web/v0.1.0",
+      "body": "- classify redesigned information routes\n- isolate exact informational routes and preserve legacy URLs\n- introduce isolated informational layout interface\n- add English informational navigation and footer foundation\n- scope informational chrome styling independently of app\n- activate isolated English chrome in static assembler\n- refresh public site and archive retired pages\n- build when optional locale folders are absent\n- use Sanity editorial content without overrides\n- refresh site navigation and vision"
+    },
+    {
+      "tag_name": "studio/v0.0.1",
+      "body": "- align Media categories and internal links"
+    },
+    {
+      "tag_name": "docs/v0.1.0",
+      "body": "- refine documentation design and routes"
+    }
+  ]
 }
