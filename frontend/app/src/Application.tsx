@@ -19,7 +19,7 @@ export function Application({bootstrap,repository:provided}:{bootstrap:Bootstrap
   // Keep the existing header and its original navigation rules during in-App links.
   document.querySelectorAll<HTMLAnchorElement>('.app-direct-nav a').forEach(link=>{
    const path=new URL(link.href,window.location.href).pathname.replace(/^\/(en|es)\//,'');
-   let active=path==='app/'?route==='app/':path==='app/groups/'?route.startsWith(path):path==='app/records/'?route.startsWith(path):path==='app/search/'?route==='app/search/'||route.startsWith('app/research/'):path===route;
+   let active=path==='app/feed/'?route==='app/feed/':path==='app/groups/'?route.startsWith(path):path==='app/records/'?route.startsWith(path):path==='app/search/'?route==='app/search/'||route.startsWith('app/research/'):path===route;
    if(link.closest('.nav-menu')){active=path==='app/records/new/'&&path===route;link.classList.toggle('current',active);}else link.classList.toggle('active',active);
    if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
   });
@@ -30,6 +30,7 @@ export function Application({bootstrap,repository:provided}:{bootstrap:Bootstrap
   const link=(event.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
   if(!link||link.target||link.hasAttribute('download'))return;
   const target=new URL(link.href,window.location.href);if(target.origin!==window.location.origin||!target.pathname.startsWith(`/${locale}/app/`))return;
+  if(target.pathname===`/${locale}/app/`)return;
   if(target.pathname===location.pathname&&target.search===location.search&&target.hash)return;event.preventDefault();navigate(target.pathname+target.search+target.hash);if(target.pathname!==location.pathname)window.scrollTo({top:0,behavior:'instant'});
  };
  return <AppFrame locale={locale} onClick={click}>

@@ -42,7 +42,9 @@ export function MantineWorkspace({repository,locale,location,navigate,articles,n
  const people=(ids:string[])=><SimpleGrid cols={{base:1,sm:2}}>{ids.map(id=>{const p=app.profile(id);return p?<Paper key={id} withBorder radius="md" p="md"><Person profileKey={p.key} name={p.name} id={p.id} href={url('profiles',id)}/><Text c="dimmed" size="sm" mt="sm"><Source>{text(p.job)}</Source></Text></Paper>:null;})}</SimpleGrid>;
 
  let body;
- if(route==='app/'||route==='app/coordinate/'){
+ if(route==='app/intro/'){
+  body=<div className="app-intro"><Heading title="Introduction" description="Explore how to use Darwin Core Protocol."/><Stack gap="lg"><Paper withBorder p="xl"><Title order={2}>Find your way around</Title><Text mt="md">Search the catalogue for findings, scientists and groups. Your feed brings together updates from groups you follow.</Text></Paper><Paper withBorder p="xl"><Title order={2}>Contribute an observation</Title><Text mt="md">Open New finding to describe an observation, add evidence and choose a journal. Groups review submissions according to their own rules.</Text></Paper><Paper withBorder p="xl"><Title order={2}>Learn more</Title><Text mt="md">Visit the documentation for details about the project, its current features and how to contribute.</Text></Paper></Stack></div>;
+ }else if(route==='app/feed/'||route==='app/coordinate/'){
   body=<MainFeed repository={repository} locale={locale} articles={articles} now={now}/>;
  }else if(route==='app/search/'){
   const types=['profiles','records','groups','research'],chosen=(params.get('types')||'').split(',').filter(t=>types.includes(t)),hasSearch=Boolean(params.get('q')?.trim()||chosen.length||params.get('group')||params.get('author')||params.get('scope')==='mine');
