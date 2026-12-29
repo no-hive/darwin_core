@@ -76,3 +76,6 @@ body{box-sizing:border-box;background:#000;padding:6px 6px 0}
 /* Section labels keep the same role above each question. */
 .vision-header .vision-label{color:#51baff;font-size:13px;font-weight:600;margin:0 0 18px}
 .vision-cta .vision-label{color:#173a50;font-size:13px;font-weight:600;margin:0 0 18px}
+
+.newsletter-trap{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+[data-turnstile-container]:not(:empty){flex-basis:100%;max-width:360px}

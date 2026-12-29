@@ -18,7 +18,7 @@ test('Groups keep previews closed and expose a single metrics row',async ({page}
 });
 
 test('Group filter closes when the pointer moves away',async ({page})=>{
-  await page.goto('/en/app/');
+  await page.goto('/en/app/feed/');
   const menu=page.locator('.main-feed-sidebar details.group-filter-dropdown');
   await menu.locator('summary').click();
   await menu.locator('label').first().click();

@@ -143,9 +143,7 @@ export const PROTOTYPE={
       "groupIds": [
         "pacific"
       ],
-      "researchIds": [
-        "pacific-atlas"
-      ],
+      "researchIds": [],
       "evidence": "Camera transect still and field notebook reference PFC-001. Synthetic example.",
       "status": "verified",
       "createdAt": "2026-11-08T10:00:00Z"
@@ -162,10 +160,7 @@ export const PROTOTYPE={
         "pacific",
         "mollusks"
       ],
-      "researchIds": [
-        "pacific-atlas",
-        "mollusk-atlas"
-      ],
+      "researchIds": [],
       "evidence": "Survey photograph and habitat sheet MRC-002. Synthetic example.",
       "status": "verified",
       "createdAt": "2026-11-09T10:00:00Z"
@@ -182,9 +177,7 @@ export const PROTOTYPE={
         "pacific",
         "mollusks"
       ],
-      "researchIds": [
-        "mollusk-atlas"
-      ],
+      "researchIds": [],
       "evidence": "Macro photograph and observation log MRC-003. Synthetic example.",
       "status": "review",
       "createdAt": "2026-11-10T10:00:00Z"
@@ -200,43 +193,13 @@ export const PROTOTYPE={
       "groupIds": [
         "pacific"
       ],
-      "researchIds": [
-        "pacific-atlas"
-      ],
+      "researchIds": [],
       "evidence": "Quadrat survey note and photograph PFC-004. Synthetic example.",
       "status": "verified",
       "createdAt": "2026-11-11T10:00:00Z"
     }
   ],
-  "research": [
-    {
-      "id": "pacific-atlas",
-      "title": "Pacific biodiversity atlas",
-      "description": "Connect observations across habitats to build a small, verifiable regional atlas.",
-      "groupIds": [
-        "pacific"
-      ],
-      "memberIds": [
-        "alan-li",
-        "maya",
-        "leo"
-      ],
-      "createdAt": "2026-11-01T09:00:00Z"
-    },
-    {
-      "id": "mollusk-atlas",
-      "title": "Pacific mollusk evidence atlas",
-      "description": "Compare field findings, habitat context, and photographic evidence for marine mollusk research.",
-      "groupIds": [
-        "mollusks"
-      ],
-      "memberIds": [
-        "maya",
-        "ines"
-      ],
-      "createdAt": "2026-11-02T09:00:00Z"
-    }
-  ],
+  "research": [],
   "proposals": [
     {
       "id": "expedition-fund",

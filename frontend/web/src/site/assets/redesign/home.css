@@ -375,3 +375,31 @@ body{box-sizing:border-box;background:#000;padding:6px 6px 0}
 .updates-project-link{display:inline-flex;align-items:center;gap:28px;padding:14px 18px;background:#171a18;color:#edf0ea;text-decoration:none;font:600 14px/1.4 'Work Sans',sans-serif;transition:background-color .16s ease}
 .updates-project-link:hover,.updates-project-link:focus-visible{background:#303b33}
 @media(prefers-reduced-motion:reduce){.updates-project-link{transition:none}}
+
+/* Keep the illustrated step and its copy inside short mobile viewports. */
+@media (max-width:767px) and (prefers-reduced-motion:no-preference){
+ .story-ready .protocol-story-sticky{top:0;height:calc(100svh - 12px);grid-template-rows:minmax(200px,43%) minmax(0,1fr)}
+ .story-ready .story-visual{min-height:0;overflow:hidden}
+ .story-ready .story-copy{min-height:0;padding:clamp(12px,3vw,22px)}
+ .story-ready .story-heading{margin-bottom:10px}
+ .story-ready .story-slide{padding:10px 0}
+ .story-ready .story-number{margin-bottom:8px}
+ .home .story-ready .story-slide h2{font-size:clamp(23px,6vw,32px);margin-bottom:10px}
+ .home .story-ready .story-slide p{font-size:clamp(13px,3.8vw,16px);line-height:1.4}
+ .story-ready .story-progress{margin-top:12px}
+ .story-ready .scene-record .scan-area{min-height:60px}
+ .story-ready .finding-card{padding:10px;gap:4px}
+}
+@media (max-width:767px) and (max-height:560px){
+ .protocol-story.story-ready{height:auto}
+ .story-ready .protocol-story-sticky{position:relative;height:auto;grid-template-rows:minmax(220px,45svh) auto}
+ .story-ready .story-slides{display:block}
+ .story-ready .story-slide{opacity:1;visibility:visible;transform:none}
+ .story-ready .story-progress{display:none}
+}
+.subscribe-form button{transition:background-color .2s ease,color .2s ease}
+.subscribe-form button:hover{background:#303b33;color:#fff}
+@media(prefers-reduced-motion:reduce){.subscribe-form button{transition:none}}
+
+.newsletter-trap{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+[data-turnstile-container]:not(:empty){flex-basis:100%;max-width:360px}

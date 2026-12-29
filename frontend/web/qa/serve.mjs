@@ -28,9 +28,16 @@ export const ASSETS = {
     } catch { return new Response('Not found',{status:404}); }
   }
 };
-if (import.meta.main || process.argv[1]?.endsWith('/start-local.mjs')) http.createServer(async (request, response) => {
-  const url = new URL(request.url,'http://127.0.0.1:' + port);
-  const result = await worker.fetch(new Request(url,{method:request.method,headers:request.headers}),{ASSETS});
-  response.writeHead(result.status,Object.fromEntries(result.headers));
-  response.end(Buffer.from(await result.arrayBuffer()));
-}).listen(port, '127.0.0.1', () => console.log(`QA preview: http://127.0.0.1:${port}`));
+if (import.meta.main || process.argv[1]?.endsWith('/start-local.mjs')) {
+  if(process.argv[1]?.endsWith('/start-local.mjs')) {
+    try { process.loadEnvFile(path.join(ROOT,'.dev.vars')); } catch (error) { if (error.code !== 'ENOENT') throw error; }
+  }
+  http.createServer(async (request, response) => {
+    const url = new URL(request.url,'http://127.0.0.1:' + port);
+    const options={method:request.method,headers:request.headers};
+    if(request.method!=='GET' && request.method!=='HEAD'){options.body=request;options.duplex='half';}
+    const result = await worker.fetch(new Request(url,options),{ASSETS,RESEND_API_KEY:process.env.RESEND_API_KEY,TURNSTILE_SECRET:process.env.TURNSTILE_SECRET,TURNSTILE_SITE_KEY:process.env.TURNSTILE_SITE_KEY});
+    response.writeHead(result.status,Object.fromEntries(result.headers));
+    response.end(Buffer.from(await result.arrayBuffer()));
+  }).listen(port, '127.0.0.1', () => console.log(`QA preview: http://127.0.0.1:${port}`));
+}

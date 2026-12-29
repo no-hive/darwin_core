@@ -1,6 +1,6 @@
 import {publicPages} from './redesign/public-pages.mjs';
 import {renderPublicHeader,renderPublicFooter} from './redesign/public-shell.mjs';
-import {prepareAppHeader} from './layouts/app-shell.mjs';
+import {prepareAppHeader,prepareAppFooter} from './layouts/app-shell.mjs';
 import {applyInitialPaint} from './lib/initial-paint.mjs';
 import {cp,mkdir,readdir,readFile,rm,writeFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -59,6 +59,7 @@ async function render(html,relative,lang,localized,description){
  if(app)prepareAppHeader(document);
  document.querySelectorAll('.lang-menu a').forEach(a=>{a.dataset.language=a.getAttribute('lang');});
  document.querySelectorAll('body > footer, .site-footer').forEach(n=>n.remove());document.body.insertAdjacentHTML('beforeend',renderPublicFooter());
+ if(app)prepareAppFooter(document);
  // Replace only the legacy navigation controllers, never feature dictionaries
  document.querySelectorAll('script[src]').forEach(n=>{
    const src=n.getAttribute('src').split(/[?#]/)[0];
