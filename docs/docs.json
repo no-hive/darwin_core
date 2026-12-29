@@ -1,19 +1,19 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "willow",
+  "theme": "aspen",
   "name": "Darwin Core Protocol",
   "colors": {
-    "primary": "#B3CF66",
-    "light": "#B3CF66",
-    "dark": "#48582D"
+    "primary": "#075D92",
+    "light": "#51BAFF",
+    "dark": "#064C78"
   },
   "appearance": {
     "default": "dark"
   },
   "background": {
     "color": {
-      "light": "#F8F9F2",
-      "dark": "#08150D"
+      "light": "#F7F9FC",
+      "dark": "#0B1015"
     }
   },
   "logo": {
@@ -27,14 +27,14 @@
         "group": "Start here",
         "pages": [
           "index",
-          "project-state",
-          "how-it-works"
+          "status",
+          "architecture"
         ]
       },
       {
         "group": "Using the app",
         "pages": [
-          "dapp",
+          "app",
           "accounts",
           "groups"
         ]
@@ -42,24 +42,24 @@
       {
         "group": "Observations",
         "pages": [
-          "main-protocol-v1",
-          "journal-scoring"
+          "registry",
+          "journal-rewards"
         ]
       },
       {
         "group": "Group governance",
         "pages": [
-          "liquid-dao-v1",
-          "agora-governor"
+          "scores",
+          "voting"
         ]
       },
       {
         "group": "Research and data",
         "pages": [
-          "graph",
-          "graphql-api",
-          "typescript-sdk",
-          "sdk-plans"
+          "subgraph",
+          "graphql",
+          "sdk",
+          "data-plans"
         ]
       },
       {
@@ -104,23 +104,23 @@
     },
     {
       "source": "/technical/state",
-      "destination": "/project-state"
+      "destination": "/status"
     },
     {
       "source": "/technical/voting-stack",
-      "destination": "/agora-governor"
+      "destination": "/voting"
     },
     {
       "source": "/technical/protocol",
-      "destination": "/main-protocol-v1"
+      "destination": "/registry"
     },
     {
       "source": "/technical/hook",
-      "destination": "/journal-scoring"
+      "destination": "/journal-rewards"
     },
     {
       "source": "/technical/free-tools",
-      "destination": "/how-it-works"
+      "destination": "/architecture"
     },
     {
       "source": "/contribute/developers",
@@ -129,6 +129,64 @@
     {
       "source": "/contribute/authors",
       "destination": "/contribute"
+    },
+    {
+      "source": "/project-state",
+      "destination": "/status"
+    },
+    {
+      "source": "/how-it-works",
+      "destination": "/architecture"
+    },
+    {
+      "source": "/dapp",
+      "destination": "/app"
+    },
+    {
+      "source": "/main-protocol-v1",
+      "destination": "/registry"
+    },
+    {
+      "source": "/journal-scoring",
+      "destination": "/journal-rewards"
+    },
+    {
+      "source": "/liquid-dao-v1",
+      "destination": "/scores"
+    },
+    {
+      "source": "/agora-governor",
+      "destination": "/voting"
+    },
+    {
+      "source": "/graph",
+      "destination": "/subgraph"
+    },
+    {
+      "source": "/graphql-api",
+      "destination": "/graphql"
+    },
+    {
+      "source": "/typescript-sdk",
+      "destination": "/sdk"
+    },
+    {
+      "source": "/sdk-plans",
+      "destination": "/data-plans"
     }
-  ]
+  ],
+  "fonts": {
+    "heading": {
+      "family": "Work Sans",
+      "source": "/fonts/work-sans-semibold.woff",
+      "format": "woff",
+      "weight": 600
+    },
+    "body": {
+      "family": "Work Sans",
+      "source": "/fonts/work-sans-regular.woff",
+      "format": "woff",
+      "weight": 400
+    }
+  }
 }

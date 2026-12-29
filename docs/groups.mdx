@@ -3,7 +3,8 @@ title: "Create a group"
 description: "Start a DAO with a public profile, equal founding scores and its own voting rules."
 ---
 
-![The creator selects nicknames. One deployment registers a DAO, assigns equal scores and hands control to a timelock.](/diagrams/groups.svg)
+<img className="block dark:hidden" src="/diagrams/groups-light.svg" alt="The creator selects nicknames. One deployment registers a DAO, assigns equal scores and hands control to a timelock." />
+<img className="hidden dark:block" src="/diagrams/groups.svg" alt="The creator selects nicknames. One deployment registers a DAO, assigns equal scores and hands control to a timelock." />
 
 ## Start a bird survey
 
@@ -19,7 +20,7 @@ If three people start the survey, each account receives one point. The creator h
 The deployment creates the voting adapter, Governor and timelock. It revokes the temporary permission to issue founding points and hands execution to the timelock. If setup fails, the transaction rolls back. The team can later vote to change its profile or scoring rule.
 
 <Note>
-  Choosing founders sets the initial distribution. Anyone can submit to the journal. Read [how awards work](/journal-scoring) before relying on the resulting vote weights.
+  Choosing founders sets the initial distribution. Anyone can submit to the journal. Read [how awards work](/journal-rewards) before relying on the resulting vote weights.
 </Note>
 
 **Next step.** Make deployed groups visible to participants across devices and show the effective rules alongside each group.

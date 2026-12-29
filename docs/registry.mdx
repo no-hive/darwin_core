@@ -3,7 +3,8 @@ title: "Observation registry"
 description: "Choose whether a finding belongs to a journal and follow its verification history."
 ---
 
-![A standalone record stays unverified. A journal record can be verified and later returned to unverified status.](/diagrams/registry.svg)
+<img className="block dark:hidden" src="/diagrams/registry-light.svg" alt="A standalone record stays unverified. A journal record can be verified and later returned to unverified status." />
+<img className="hidden dark:block" src="/diagrams/registry.svg" alt="A standalone record stays unverified. A journal record can be verified and later returned to unverified status." />
 
 ## Where should a sighting go?
 
@@ -17,7 +18,7 @@ The registry checks executor authority. Groups created through [the app](/groups
 
 The author address and personal sequence number identify a finding within one registry. The original observation and journal choice stay fixed. A second submission creates another finding. The registry keeps the latest status and emits an event for each change.
 
-For example, the survey verifies a raven sighting and later withdraws verification when the photograph proves inconclusive. The [index](/graph) can still show all three versions. A researcher can cite the exact one they inspected.
+For example, the survey verifies a raven sighting and later withdraws verification when the photograph proves inconclusive. The [index](/subgraph) can still show all three versions. A researcher can cite the exact one they inspected.
 
 <Accordion title="Field conventions for integrations">
   Call `createRecord` with `journalEnabled` to choose the mode. Standalone records store a zero journal ID. Always read the flag. The initial `RecordUpdated` event carries `verified=false`.

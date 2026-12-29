@@ -3,7 +3,8 @@ title: "Journal rewards"
 description: "See when a journal awards score and how a group can change that rule."
 ---
 
-![The registry calls the configured Darwin Score Module. The module applies the journal rule and writes a contribution to Score Storage.](/diagrams/scoring.svg)
+<img className="block dark:hidden" src="/diagrams/scoring-light.svg" alt="The registry calls the configured Darwin Score Module. The module applies the journal rule and writes a contribution to Score Storage." />
+<img className="hidden dark:block" src="/diagrams/scoring.svg" alt="The registry calls the configured Darwin Score Module. The module applies the journal rule and writes a contribution to Score Storage." />
 
 ## One rule per journal
 
@@ -19,4 +20,4 @@ The **Darwin Score Module** can serve many journals. Each group decides whether 
 
 The DAO authorizes the module in Score Storage, connects it in the registry and sets the award rule. A failed callback rolls back the submission, including the new record number. The executor can disconnect a faulty module or switch to another one. Disconnecting stops new awards and preserves previous contributions. Standalone records skip this path entirely.
 
-**Next step.** Evaluate which actions should earn points and whether review should precede an award. See [how score becomes votes](/liquid-dao-v1).
+**Next step.** Evaluate which actions should earn points and whether review should precede an award. See [how score becomes votes](/scores).
