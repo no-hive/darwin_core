@@ -18,7 +18,7 @@ test('public routes and App share the site shell', async () => {
       const reference = home.querySelector('.redesign-footer');
       for (let index = 1; index <= 3; index++) assert.equal(footer.querySelector(`.footer-columns > div:nth-child(${index})`).outerHTML, reference.querySelector(`.footer-columns > div:nth-child(${index})`).outerHTML, route);
       assert.equal(footer.querySelector('.footer-bottom').outerHTML, reference.querySelector('.footer-bottom').outerHTML, route);
-      for (const label of ['Intro','Search','Feed','Groups','New finding','Docs','My profile','Data Tools']) assert([...footer.querySelectorAll('.footer-columns > div:last-child a')].some(link => link.textContent.includes(label)), `${route}: ${label}`);
+      for (const label of ['Intro','Search','Feed','Groups','New observation','Docs','My profile','Data Tools']) assert([...footer.querySelectorAll('.footer-columns > div:last-child a')].some(link => link.textContent.includes(label)), `${route}: ${label}`);
     } else {
       assert.equal(document.querySelector('.redesign-header').outerHTML, publicHeader, route);
       assert.equal(document.querySelector('.redesign-footer').outerHTML, publicFooter, route);

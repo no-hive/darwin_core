@@ -425,28 +425,6 @@ body:is(.blog-page, .article-page) {
   font-size: 24px;
 }
 
-.newsletter-action {
-  display: flex;
-  gap: 6px;
-}
-
-.newsletter-action input,
-.newsletter-action button {
-  border: 1px solid var(--public-raised);
-  background: var(--public-canvas);
-  color: var(--public-muted);
-  padding: 8px 12px;
-  font: inherit;
-}
-
-.newsletter-sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
 @media (max-width: 700px) {
   .related-grid { grid-template-columns: 1fr; }
 }

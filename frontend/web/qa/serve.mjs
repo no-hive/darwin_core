@@ -36,7 +36,7 @@ if (import.meta.main || process.argv[1]?.endsWith('/start-local.mjs')) {
     const url = new URL(request.url,'http://127.0.0.1:' + port);
     const options={method:request.method,headers:request.headers};
     if(request.method!=='GET' && request.method!=='HEAD'){options.body=request;options.duplex='half';}
-    const result = await worker.fetch(new Request(url,options),{ASSETS,RESEND_API_KEY:process.env.RESEND_API_KEY,TURNSTILE_SECRET:process.env.TURNSTILE_SECRET,TURNSTILE_SITE_KEY:process.env.TURNSTILE_SITE_KEY});
+    const result = await worker.fetch(new Request(url,options),{ASSETS});
     response.writeHead(result.status,Object.fromEntries(result.headers));
     response.end(Buffer.from(await result.arrayBuffer()));
   }).listen(port, '127.0.0.1', () => console.log(`QA preview: http://127.0.0.1:${port}`));

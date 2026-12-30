@@ -29,8 +29,7 @@ test('hero starts only after page load and playable media, then synchronizes eve
 
 test('homepage contains the subscription form and partner links',async()=>{
  const {document}=parseHTML(await readFile('dist/en/index.html','utf8'));
- assert(document.querySelector('#home-subscribe input[type=email][required]'));
- assert(document.querySelector('#home-subscribe button[type=submit]'));
+ assert(document.querySelector('.updates-cta script[data-beehiiv-form]'));
  assert(document.querySelector('#hero-frog-video[poster]'));
  assert(!document.querySelector('#hero-frog-video[autoplay]'));
  assert.equal([...document.querySelectorAll('a')].filter(link=>link.textContent.trim()==='Become a Partner'&&link.getAttribute('href')==='https://tally.so/r/PRl6pQ').length,2);

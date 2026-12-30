@@ -10,8 +10,7 @@
   "main": "src/worker.mjs",
   "keep_vars": true,
   "vars": {
-    "PUBLIC_ORIGIN": "https://darwin-core.no-hive.workers.dev",
-    "TURNSTILE_SITE_KEY": "0x4AAAAAAHIGif5YUW0kMCO7"
+    "PUBLIC_ORIGIN": "https://darwin-core.no-hive.workers.dev"
   },
   "previews": {
     "vars": {

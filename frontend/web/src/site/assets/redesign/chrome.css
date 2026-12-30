@@ -193,6 +193,8 @@ header.redesign-header.is-scrolled{border-bottom-color:#242424}
 
 /* A shared palette for the homepage */
 .redesign-footer{background:var(--public-surface);color:var(--public-text)}
+.beehiiv-embed-slot{min-height:44px;width:min(100%,440px);background:transparent!important;color:inherit}
+.newsletter-card:has(.beehiiv-embed-slot){background:transparent!important;color:inherit}
 
 
 .redesign-footer{display:block;padding:0;background:#000;border-top:6px solid #000;color:var(--public-text)}
