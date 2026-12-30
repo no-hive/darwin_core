@@ -1,6 +1,6 @@
 ---
-title: "Create a group"
-description: "Start a DAO with a public profile, equal founding scores and its own voting rules."
+title: "Groups & Governance"
+description: "Create a group and understand scores, delegation and voting."
 ---
 
 <img className="block dark:hidden" src="/diagrams/groups-light.svg" alt="The creator selects nicknames. One deployment registers a DAO, assigns equal scores and hands control to a timelock." />
@@ -8,7 +8,7 @@ description: "Start a DAO with a public profile, equal founding scores and its o
 
 ## Start a bird survey
 
-1. Open **Groups → Create Group** and connect a [registered wallet](/accounts). You are already on the founder list.
+1. Open **Groups → Create Group** and connect a [registered wallet](/app). You are already on the founder list.
 2. Enter the public group name and description. Add each additional founder by exact registered nickname. Remove a name with the × button before signing.
 3. Review the list and choose **Deploy group**. Your wallet shows the network cost. The app uses compiled contracts from the same repository as the app.
 4. After confirmation, save the transaction hash, group address and DAO ID. **Created on this device** is a browser history. Other founders do not yet get a shared group listing.
@@ -20,7 +20,43 @@ If three people start the survey, each account receives one point. The creator h
 The deployment creates the voting adapter, Governor and timelock. It revokes the temporary permission to issue founding points and hands execution to the timelock. If setup fails, the transaction rolls back. The team can later vote to change its profile or scoring rule.
 
 <Note>
-  Choosing founders sets the initial distribution. Anyone can submit to the journal. Read [how awards work](/journal-rewards) before relying on the resulting vote weights.
+  Choosing founders sets the initial distribution. Anyone can submit to the journal. Read [how awards work](/registry) before relying on the resulting vote weights.
 </Note>
 
-**Next step.** Make deployed groups visible to participants across devices and show the effective rules alongside each group.
+
+
+## One balance per group
+
+Score Storage gives each DAO an ID and records its executor. Authorized modules contribute to a participant's score within that DAO. The same account can have six points in the bird survey and none in a plant survey.
+
+## Delegating a vote
+
+Mia has six points and Sam has three. Mia delegates her full voting weight to Sam. She keeps her six points. At the next snapshot Sam can cast nine votes and Mia can cast zero. The quorum calculation still uses nine as the total.
+
+Delegation applies to one DAO at a time. If Sam delegates his own points to Jo, Mia's six still go to Sam. Mia can restore her own votes by delegating to herself.
+
+## Working with other groups
+
+- **Recognition** lets the survey count a share of another group's score. At 50% recognition, seven points contribute three because each link rounds down.
+- **Forking** lets a new DAO start from a finalized parent snapshot. Founding balances carry over and delegates reset. The groups can then evolve independently.
+
+These are contract capabilities. The current creation form starts an independent group.
+
+Preparing a vote scans participants across all DAOs, so even a small group can face expensive preparation.
+
+
+Suppose the bird survey proposes raising the award from one point to five. The local integration test runs this decision through Agora Governor and the group's timelock. The app's sample voting screens do not yet send these transactions.
+
+## How a proposal becomes a rule
+
+1. **Propose.** The initial threshold is zero. The Governor selects the next block for the snapshot. Scores and delegations through the end of that block count.
+2. **Prepare.** Anyone can start the calculation after that block and process participants in batches. The caller pays for each transaction. If nobody finishes, the proposal can stay pending indefinitely.
+3. **Activate and vote.** Once the snapshot is final, anyone can activate the proposal. The voting adapter reads the frozen weights. Voters have 21,600 blocks, even if preparation took longer than expected.
+4. **Queue and execute.** A successful vote can enter the timelock. After 24 hours someone must call execution. The new rule then applies to future submissions.
+
+## How many votes are enough?
+
+The starting quorum is 50% of the total snapshot score, rounded down. With nine points, four votes meet quorum. For, against and abstain all count toward participation. Support must exceed opposition, so two for, one against and one abstention passes. A tie fails.
+
+The deployment hands control to the timelock. The person who created the group has no special vote or shortcut to execution.
+

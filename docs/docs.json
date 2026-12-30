@@ -24,50 +24,26 @@
   "navigation": {
     "groups": [
       {
-        "group": "Start here",
+        "group": "Overview",
         "pages": [
           "index",
-          "status",
-          "architecture"
+          "status"
         ]
       },
       {
-        "group": "Using the app",
+        "group": "Protocol",
         "pages": [
           "app",
-          "accounts",
+          "registry",
           "groups"
         ]
       },
       {
-        "group": "Observations",
+        "group": "Developers",
         "pages": [
-          "registry",
-          "journal-rewards"
-        ]
-      },
-      {
-        "group": "Group governance",
-        "pages": [
-          "scores",
-          "voting"
-        ]
-      },
-      {
-        "group": "Research and data",
-        "pages": [
-          "subgraph",
+          "architecture",
           "graphql",
           "sdk",
-          "data-plans"
-        ]
-      },
-      {
-        "group": "Project",
-        "pages": [
-          "vision",
-          "team",
-          "contribute",
           "changelog"
         ]
       }
@@ -76,31 +52,31 @@
   "redirects": [
     {
       "source": "/concept/community",
-      "destination": "/vision"
+      "destination": "/"
     },
     {
       "source": "/concept/future",
-      "destination": "/vision"
+      "destination": "/"
     },
     {
       "source": "/concept/philosophy",
-      "destination": "/vision"
+      "destination": "/"
     },
     {
       "source": "/concept/public-profile",
-      "destination": "/vision"
+      "destination": "/"
     },
     {
       "source": "/concept/research-link",
-      "destination": "/vision"
+      "destination": "/"
     },
     {
       "source": "/concept/what-is-darwin-core",
-      "destination": "/vision"
+      "destination": "/"
     },
     {
       "source": "/concept/what-sets-us-apart",
-      "destination": "/vision"
+      "destination": "/"
     },
     {
       "source": "/technical/state",
@@ -108,7 +84,7 @@
     },
     {
       "source": "/technical/voting-stack",
-      "destination": "/voting"
+      "destination": "/groups"
     },
     {
       "source": "/technical/protocol",
@@ -116,7 +92,7 @@
     },
     {
       "source": "/technical/hook",
-      "destination": "/journal-rewards"
+      "destination": "/registry"
     },
     {
       "source": "/technical/free-tools",
@@ -124,11 +100,11 @@
     },
     {
       "source": "/contribute/developers",
-      "destination": "/contribute"
+      "destination": "https://github.com/no-hive/darwin_core/blob/main/CONTRIBUTING.md"
     },
     {
       "source": "/contribute/authors",
-      "destination": "/contribute"
+      "destination": "https://github.com/no-hive/darwin_core/blob/main/CONTRIBUTING.md"
     },
     {
       "source": "/project-state",
@@ -148,19 +124,19 @@
     },
     {
       "source": "/journal-scoring",
-      "destination": "/journal-rewards"
+      "destination": "/registry"
     },
     {
       "source": "/liquid-dao-v1",
-      "destination": "/scores"
+      "destination": "/groups"
     },
     {
       "source": "/agora-governor",
-      "destination": "/voting"
+      "destination": "/groups"
     },
     {
       "source": "/graph",
-      "destination": "/subgraph"
+      "destination": "/graphql"
     },
     {
       "source": "/graphql-api",
@@ -172,7 +148,43 @@
     },
     {
       "source": "/sdk-plans",
-      "destination": "/data-plans"
+      "destination": "/status"
+    },
+    {
+      "source": "/vision",
+      "destination": "/"
+    },
+    {
+      "source": "/team",
+      "destination": "/"
+    },
+    {
+      "source": "/contribute",
+      "destination": "https://github.com/no-hive/darwin_core/blob/main/CONTRIBUTING.md"
+    },
+    {
+      "source": "/accounts",
+      "destination": "/app#register-an-account"
+    },
+    {
+      "source": "/journal-rewards",
+      "destination": "/registry#journal-rewards"
+    },
+    {
+      "source": "/scores",
+      "destination": "/groups#one-balance-per-group"
+    },
+    {
+      "source": "/voting",
+      "destination": "/groups#how-a-proposal-becomes-a-rule"
+    },
+    {
+      "source": "/subgraph",
+      "destination": "/graphql#connect-to-an-index"
+    },
+    {
+      "source": "/data-plans",
+      "destination": "/status"
     }
   ],
   "fonts": {

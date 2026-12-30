@@ -1,6 +1,6 @@
 ---
-title: "Observation registry"
-description: "Choose whether a finding belongs to a journal and follow its verification history."
+title: "Observations & Journals"
+description: "Understand standalone findings, journal verification and rewards."
 ---
 
 <img className="block dark:hidden" src="/diagrams/registry-light.svg" alt="A standalone record stays unverified. A journal record can be verified and later returned to unverified status." />
@@ -18,7 +18,7 @@ The registry checks executor authority. Groups created through [the app](/groups
 
 The author address and personal sequence number identify a finding within one registry. The original observation and journal choice stay fixed. A second submission creates another finding. The registry keeps the latest status and emits an event for each change.
 
-For example, the survey verifies a raven sighting and later withdraws verification when the photograph proves inconclusive. The [index](/subgraph) can still show all three versions. A researcher can cite the exact one they inspected.
+For example, the survey verifies a raven sighting and later withdraws verification when the photograph proves inconclusive. The [index](/graphql) can still show all three versions. A researcher can cite the exact one they inspected.
 
 <Accordion title="Field conventions for integrations">
   Call `createRecord` with `journalEnabled` to choose the mode. Standalone records store a zero journal ID. Always read the flag. The initial `RecordUpdated` event carries `verified=false`.
@@ -26,4 +26,19 @@ For example, the survey verifies a raven sighting and later withdraws verificati
   Coordinates use WGS 84 in millionths of a degree. Latitude runs from −90° to 90° and longitude from −180° to 180°. Observation time uses Unix seconds UTC, from zero through the creation block timestamp. This is distinct from the time a transaction was included.
 </Accordion>
 
-**Next step.** Compare indexed versions with receipts from a test deployment before publishing a dataset.
+
+
+## Journal rewards
+
+The bird survey starts with one point per submission. If Mia has one founding point and submits two findings through her account, she now has three points. Verifying either finding or cancelling verification leaves those three points intact.
+
+The **Darwin Score Module** can serve many journals. Each group decides whether it awards points and how many. If the survey changes its award from one to five, only later submissions earn five.
+
+<Warning>
+  Anyone can submit unverified observations repeatedly and accumulate voting power under the current rule. The local example demonstrates the mechanics. A live group needs a policy for abuse and review.
+</Warning>
+
+## What happens if scoring fails?
+
+The DAO authorizes the module in Score Storage, connects it in the registry and sets the award rule. A failed callback rolls back the submission, including the new record number. The executor can disconnect a faulty module or switch to another one. Disconnecting stops new awards and preserves previous contributions. Standalone records skip this path entirely.
+

@@ -9,7 +9,7 @@ Use Node 24. In the [SDK directory](https://github.com/no-hive/darwin_core/tree/
 
 ## Read and cite an observation
 
-Set the three environment variables using the [deployment settings](/subgraph). Keep credentials server-side.
+Set the three environment variables using the [deployment settings](/graphql). Keep credentials server-side.
 
 ```ts
 import { DarwinCore } from "darwin-core-sdk"
@@ -57,7 +57,7 @@ if (first) {
 
 Both list methods return `{ data, nextCursor }`. Pass `limit` from 1 to 100 (default 20) and reuse the returned cursor with the same filters or parent. A null cursor ends the list. Pages follow the advancing index.
 
-Use `findingId(context, author, recordId)` and `versionId(id, transactionHash, logIndex)` to build [canonical IDs](/subgraph). Context contains chainId and contractAddress. Pass context as the optional second argument to `parseFindingId` or `parseVersionId` to reject IDs from another deployment.
+Use `findingId(context, author, recordId)` and `versionId(id, transactionHash, logIndex)` to build [canonical IDs](/graphql). Context contains chainId and contractAddress. Pass context as the optional second argument to `parseFindingId` or `parseVersionId` to reject IDs from another deployment.
 
 ## Values and errors
 
