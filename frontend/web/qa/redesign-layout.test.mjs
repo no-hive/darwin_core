@@ -38,7 +38,7 @@ test('developer navigation points to the corresponding documentation pages', asy
   const expected = new Map([
     ['TypeScript SDK', '/sdk'],
     ['API Reference', '/graphql'],
-    ['Contribute', '/contribute'],
+    
     ['Full Documentation', '/'],
     ['Documentation', '/'],
   ]);
@@ -52,7 +52,13 @@ test('developer navigation points to the corresponding documentation pages', asy
     assert.equal(link.getAttribute('target'), '_blank');
     assert.match(link.getAttribute('rel'), /noopener/);
   }
-  for (const name of expected.keys()) {
+  for (const link of home.querySelectorAll('#panel-developers a, .redesign-footer .footer-columns > div:nth-child(3) a')) {
+    if (link.textContent.trim() !== 'Contribute') continue;
+    assert.equal(link.href, 'https://github.com/no-hive/darwin_core/blob/main/CONTRIBUTING.md');
+    assert.equal(link.getAttribute('target'), '_blank');
+    assert.match(link.getAttribute('rel'), /noopener/);
+  }
+  for (const name of [...expected.keys(), 'Contribute']) {
     assert([...home.querySelectorAll('#panel-developers a, .redesign-footer a')].some(link => link.textContent.trim() === name), name);
   }
 });
