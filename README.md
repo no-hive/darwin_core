@@ -51,7 +51,7 @@ Independent Foundry projects live in [`contracts/`](contracts/).
 - [`sdk/`](sdk/) — read-only TypeScript client for the Subgraph.
 - [`deployments/`](deployments/) — public configuration templates for test deployments.
 
-Use a matching Subgraph deployment to run the [read-only examples](docs/subgraph.mdx). No public endpoint is bundled.
+Use a matching Subgraph deployment to run the [read-only examples](docs/graphql.mdx). No public endpoint is bundled.
 
 ### Documentation
 

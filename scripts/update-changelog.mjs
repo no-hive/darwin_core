@@ -24,10 +24,10 @@ let content = readFileSync(path, 'utf8');
 if (content.includes(marker)) {
   console.log(`Release ${module}/${version} already recorded.`);
 } else {
-  const tab = `<Tab title="${modules.get(module)}">\n`;
-  if (!content.includes(tab)) throw new Error(`Missing tab for ${module}.`);
-  const entry = `${marker}\n## ${version} — ${date}\n\n${lines.map(line => `- ${escape(line.replace(/^-\s+/, ''))}`).join('\n')}\n\n`;
-  content = content.replace(tab, tab + entry).replace(`${tab}${entry}No releases yet.\n`, tab + entry);
+  const anchor = '<!-- releases -->\n';
+  if (!content.includes(anchor)) throw new Error('Missing releases anchor.');
+  const entry = `${marker}\n## ${modules.get(module)} ${version} — ${date}\n\n${lines.map(line => `- ${escape(line.replace(/^-\s+/, ''))}`).join('\n')}\n\n`;
+  content = content.replace(anchor, anchor + entry).replace('No releases yet.\n', '');
   writeFileSync(path, content);
   console.log(`Added ${module}/${version}.`);
 }
