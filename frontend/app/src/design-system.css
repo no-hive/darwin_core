@@ -119,7 +119,7 @@ body main.mantine-app :is(.activity-record-heading time,.activity-record-facts d
 body main.mantine-app :is(.main-activity-record h2 a,.activity-record-facts dd,.activity-record-facts a){color:var(--app-text)}
 body main.mantine-app .activity-record-action{color:var(--app-accent);text-decoration:underline;text-underline-offset:3px}
 body main.mantine-app .explorer-banner{aspect-ratio:auto;min-height:220px;background:var(--app-surface)}
-body main.mantine-app .explorer-banner:before{display:block;background:url('/assets/search-fern-data-mosaic.webp') center/cover no-repeat;opacity:.2;filter:saturate(.65)}
+body main.mantine-app .explorer-banner:before{display:block;background:url('/assets/search-fern-data-mosaic.webp') center/cover no-repeat;opacity:.25;filter:saturate(.8) brightness(1.08)}
 body main.mantine-app .explorer-copy h1{font:600 clamp(28px,3vw,40px)/1.15 'Work Sans',sans-serif}
 body main.mantine-app .explorer-copy p{color:var(--app-muted)}
 body main.mantine-app .explorer-search .mantine-ActionIcon-root{background:var(--app-accent);color:var(--app-canvas);border-color:var(--app-accent)}

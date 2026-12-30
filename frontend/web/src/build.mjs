@@ -71,7 +71,6 @@ async function render(html,relative,lang,localized,description){
  localize(document,lang);preparePage(document,lang,route,localized);
  document.querySelector('.site-footer .footer-app-column')?.insertAdjacentHTML('afterend',newsletter(lang,'footer'));
  if(currentArticle)document.querySelector('.article-related')?.insertAdjacentHTML('beforebegin',newsletter(lang));
- document.body.insertAdjacentHTML('beforeend','<script defer src="/newsletter.js"></script>');
  if(selectedAppRenderer==='react'&&route.startsWith('app/'))await prepareReactApp(document,lang,route);
  applyFindingWording(document,{preserveAppContent:route.startsWith('app/'),preserveMainContent:Boolean(description)});
  document.querySelectorAll('link[rel="stylesheet"]').forEach(n=>{if(/(?:^|\/)style\.css(?:\?|$)/.test(n.getAttribute('href')))n.setAttribute('href',`/style.css?v=${styleVersion}`);});

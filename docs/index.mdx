@@ -1,31 +1,17 @@
 ---
-title: "Darwin Core Protocol"
-description: "Record observations of living organisms, organize a field group and cite a finding as it appeared at a specific time."
+title: "Intro"
+description: "An introduction to Darwin Core Protocol."
 ---
 
-Imagine a bird survey team finds a raven nesting outside its usual range. The observer wants credit, the team wants to review the sighting, and a researcher wants to cite exactly what the team saw. Each of them needs a different part of the same record.
+Darwin Core Protocol brings observations onchain using the Darwin Core standard to create a universal, verifiable, open database of living species observations. Observers can publish observation records, groups can review them, and researchers can inspect their history.
+
+The project uses concepts from the [Darwin Core biodiversity data standard](https://dwc.tdwg.org/). It is independent of TDWG and stores a selection of fields from that standard.
+
+The project is experimental. The app contains sample data, and network actions require a configured deployment. Check [Status](/status) before using it.
 
 <CardGroup cols={2}>
-  <Card title="Explore the app" icon="compass" href="/app">
-    Try the sample workspace and see which actions use a wallet.
-  </Card>
-  <Card title="Start a field group" icon="users" href="/groups">
-    Choose founders by nickname and see how the first votes are distributed.
-  </Card>
-  <Card title="Follow a finding" icon="leaf" href="/registry">
-    Compare a personal observation with a journal submission.
-  </Card>
-  <Card title="Read the vision" icon="eye" href="/vision">
-    Understand the project and its long-term direction.
-  </Card>
+  <Card title="Use the app" icon="compass" href="/app">Explore observations, accounts and groups.</Card>
+  <Card title="Build with data" icon="code" href="/graphql">Query observations or use the TypeScript SDK.</Card>
 </CardGroup>
 
-<Note>
-  The current version is an alpha. You can explore sample data and test groups on a configured local network. See [what works today](/status) before choosing a workflow.
-</Note>
-
-## Where the name comes from
-
-Darwin Core is a biodiversity data standard maintained by TDWG. This independent project uses concepts from that standard and adds an observation registry and tools for community decisions. The registry stores a selection of fields.
-
-[See how the systems fit together →](/architecture) · [Read the vision →](/vision)
+Read the [project vision](https://darwin-core.no-hive.workers.dev/en/vision/) or the [whitepaper](https://no-hive.gwei.limo/blog/darwin-core-protocol-whitepaper-v1) for more context.

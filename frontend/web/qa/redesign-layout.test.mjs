@@ -18,7 +18,7 @@ test('public routes and App share the site shell', async () => {
       const reference = home.querySelector('.redesign-footer');
       for (let index = 1; index <= 3; index++) assert.equal(footer.querySelector(`.footer-columns > div:nth-child(${index})`).outerHTML, reference.querySelector(`.footer-columns > div:nth-child(${index})`).outerHTML, route);
       assert.equal(footer.querySelector('.footer-bottom').outerHTML, reference.querySelector('.footer-bottom').outerHTML, route);
-      for (const label of ['Intro','Search','Feed','Groups','New finding','Docs','My profile','Data Tools']) assert([...footer.querySelectorAll('.footer-columns > div:last-child a')].some(link => link.textContent.includes(label)), `${route}: ${label}`);
+      for (const label of ['Intro','Search','Feed','Groups','New observation','Docs','My profile','Data Tools']) assert([...footer.querySelectorAll('.footer-columns > div:last-child a')].some(link => link.textContent.includes(label)), `${route}: ${label}`);
     } else {
       assert.equal(document.querySelector('.redesign-header').outerHTML, publicHeader, route);
       assert.equal(document.querySelector('.redesign-footer').outerHTML, publicFooter, route);
@@ -38,7 +38,7 @@ test('developer navigation points to the corresponding documentation pages', asy
   const expected = new Map([
     ['TypeScript SDK', '/sdk'],
     ['API Reference', '/graphql'],
-    ['Contribute', '/contribute'],
+    
     ['Full Documentation', '/'],
     ['Documentation', '/'],
   ]);
@@ -52,7 +52,13 @@ test('developer navigation points to the corresponding documentation pages', asy
     assert.equal(link.getAttribute('target'), '_blank');
     assert.match(link.getAttribute('rel'), /noopener/);
   }
-  for (const name of expected.keys()) {
+  for (const link of home.querySelectorAll('#panel-developers a, .redesign-footer .footer-columns > div:nth-child(3) a')) {
+    if (link.textContent.trim() !== 'Contribute') continue;
+    assert.equal(link.href, 'https://github.com/no-hive/darwin_core/blob/main/CONTRIBUTING.md');
+    assert.equal(link.getAttribute('target'), '_blank');
+    assert.match(link.getAttribute('rel'), /noopener/);
+  }
+  for (const name of [...expected.keys(), 'Contribute']) {
     assert([...home.querySelectorAll('#panel-developers a, .redesign-footer a')].some(link => link.textContent.trim() === name), name);
   }
 });

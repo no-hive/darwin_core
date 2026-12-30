@@ -34,4 +34,4 @@ export function Banner({kind='information',children,onDismiss}:{kind?:'informati
 export function Person({name,id,href,profileKey}:{profileKey:string;name:string;id?:string;href?:string}){return <Group gap="sm" wrap="nowrap"><Identity seed={profileKey} size={32}/><Box miw={0}>{href?<Anchor href={href} fw={500}><Source>{name}</Source></Anchor>:<Text size="sm" fw={500}><Source>{name}</Source></Text>}{id&&<CopyId value={id}/>}</Box></Group>;}
 
 /** Test mode does not replace the record's scientific verification status. */
-export function FindingModeBadge({isTest,locale}:{isTest?:boolean;locale:Locale}){return isTest?<Badge className="finding-test-badge" variant="outline" color="orange" tt="none">{ui(locale,'Test finding','Hallazgo de prueba')}</Badge>:null;}
+export function FindingModeBadge({isTest,locale}:{isTest?:boolean;locale:Locale}){return isTest?<Badge className="finding-test-badge" variant="outline" color="orange" tt="none">{ui(locale,'Test observation','Hallazgo de prueba')}</Badge>:null;}

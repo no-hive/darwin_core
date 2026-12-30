@@ -655,7 +655,39 @@ body main.mantine-app .search-filter-chip button:hover{color:var(--app-accent)}
 body main.mantine-app .search-author-suggestion{width:100%;border:0;text-align:left;cursor:pointer;font:inherit}
 body main.mantine-app .search-author-suggestion:hover,body main.mantine-app .search-author-suggestion:focus-visible{background:var(--app-hover)}
 
-body main.mantine-app .profile-activity-counts{display:grid;gap:0;margin-top:24px;border-top:4px solid var(--app-canvas)}
-body main.mantine-app .profile-activity-counts button{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border:0;border-bottom:1px solid var(--app-border);background:transparent;color:var(--app-text);text-align:left;cursor:pointer}
-body main.mantine-app .profile-activity-counts button:hover,body main.mantine-app .profile-activity-counts button[aria-pressed=true]{color:var(--app-accent)}
 body main.mantine-app .profile-activity-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+
+/* Compact, grouped search filters */
+body main.mantine-app .catalog-advanced{background:var(--app-surface);border:1px solid var(--app-border)}
+body main.mantine-app .catalog-advanced>summary{padding:12px 16px;gap:12px;font-size:14px}
+body main.mantine-app .catalog-advanced-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:16px;background:var(--app-canvas)}
+body main.mantine-app .catalog-advanced-grid>fieldset{min-width:0;padding:14px;margin:0;border:1px solid var(--app-border);background:var(--app-surface)}
+body main.mantine-app .catalog-advanced-grid legend{padding:0 6px;margin:0 0 8px;color:var(--app-text);font-size:13px;font-weight:600}
+body main.mantine-app .catalog-advanced-grid>fieldset:first-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body main.mantine-app .catalog-advanced-grid>fieldset:first-child .filter-help{grid-column:1/-1}
+body main.mantine-app .catalog-advanced-grid .mantine-InputWrapper-root+.mantine-InputWrapper-root{margin-top:8px}
+body main.mantine-app .catalog-advanced-grid>fieldset:first-child .mantine-InputWrapper-root+.mantine-InputWrapper-root{margin-top:0}
+body main.mantine-app .catalog-advanced-grid .mantine-InputWrapper-label{font-size:12px;margin-bottom:4px}
+body main.mantine-app .catalog-advanced-grid .mantine-Input-input,body main.mantine-app .catalog-advanced .group-filter-dropdown>summary{min-height:38px;height:38px;font-size:13px}
+body main.mantine-app .catalog-advanced .group-filter-dropdown>summary{padding:8px 10px}
+body main.mantine-app .catalog-advanced .filter-help{font-size:12px;line-height:1.4;margin:0 0 8px;color:var(--app-muted)}
+body main.mantine-app .catalog-advanced .filter-help:last-child{margin:8px 0 0}
+body main.mantine-app .catalog-advanced .column-settings{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 20px}
+body main.mantine-app .catalog-advanced .column-settings legend{float:none;width:auto}
+body main.mantine-app .catalog-advanced .column-settings .mantine-Checkbox-root{margin:0}
+body main.mantine-app .catalog-advanced .column-settings .mantine-Checkbox-label{font-size:13px}
+body main.mantine-app .advanced-apply-bar{padding:12px 16px;gap:12px;flex-wrap:wrap}
+body main.mantine-app .advanced-apply-bar p{font-size:12px;color:var(--app-muted);flex:1 1 240px}
+body main.mantine-app .advanced-apply-bar [role=alert]{flex-basis:100%;padding:0;color:var(--app-danger)}
+body main.mantine-app .advanced-apply-bar button{min-width:140px}
+@media(max-width:900px){body main.mantine-app .catalog-advanced-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body main.mantine-app .catalog-advanced .column-settings{grid-column:1/-1}}
+@media(max-width:560px){body main.mantine-app .catalog-advanced-grid{grid-template-columns:minmax(0,1fr);gap:10px;padding:10px}body main.mantine-app .catalog-advanced .column-settings{grid-column:auto}body main.mantine-app .advanced-apply-bar button{width:100%}}
+
+/* Search chips separate filter names from their values. */
+body main.mantine-app .search-filter-chip{gap:0;padding:0;background:var(--app-raised);border:1px solid var(--app-border);color:var(--app-text);font-size:13px;min-height:32px}
+body main.mantine-app .search-chip-label{padding:6px 8px;color:var(--app-muted);border-right:1px solid var(--app-border);white-space:nowrap}
+body main.mantine-app .search-chip-value{padding:6px 8px;font-weight:500;overflow-wrap:anywhere}
+body main.mantine-app .search-filter-chip button{align-self:stretch;display:grid;place-items:center;width:30px;padding:0;border-left:1px solid var(--app-border);color:var(--app-muted);font-size:18px}
+body main.mantine-app .search-filter-chip button:hover{background:var(--app-hover);color:var(--app-accent)}
+body main.mantine-app .search-filter-chip button:focus-visible{outline:2px solid var(--app-accent);outline-offset:-2px}
+body main.mantine-app .catalog-export-bar{gap:8px;margin-top:0;padding:16px 0}

@@ -1,25 +1,39 @@
 ---
-title: "Explore the app"
-description: "Start in the sample workspace, then try a wallet-backed action in Groups."
+title: "Using the App"
+description: "Explore sample data, use an account and try network actions."
 ---
 
 ## Try the sample workspace
 
-Open **Search** and look for a species or a group. Open a finding to see its author, observation details and journal context. Follow the author to their profile or open the group to explore its journal, rules and proposals.
+Open **Search** and look for a species or a group. Open an observation to see its author, observation details and journal context. Follow the author to their profile or open the group to explore its journal, rules and proposals.
 
-**Add a finding** lets you try recording evidence. Changes to demo profiles, findings and votes belong to the prototype in your browser. A saved form or a changed vote count here gives you no transaction receipt.
+The app labels its observation form **Add observation**. It lets you try recording evidence. Changes to demo profiles, observations and votes belong to the prototype in your browser. A saved form or a changed vote count here gives you no transaction receipt.
 
 ## Try a network action
 
 On a configured build, open **Groups → Create Group** beneath **Recommended Groups**. Connect a browser wallet and check the chain and address shown. The app uses the network's account registry for this flow.
 
-<CardGroup cols={2}>
-  <Card title="First visit" icon="user" href="/accounts">Register a nickname or accept a transfer from another wallet.</Card>
-  <Card title="Already registered" icon="users" href="/groups">Choose founders and deploy a group.</Card>
-</CardGroup>
+Register an account below before [creating a group](/groups).
 
 If the app says no network is configured, the site has no deployment addresses for this flow. The [local setup guide](https://github.com/no-hive/darwin_core/tree/staging/contracts/integration) describes the Anvil environment.
 
-## What comes next
 
-The next app milestone is a shared group view where every founder can find the same journal and follow an actual proposal from preparation to execution.
+
+## Register an account
+
+In **Groups → Create Group**, connect your wallet, enter a nickname such as `raven_team` and choose **Register account**. Confirm the transaction. Names use 3–32 lowercase letters, digits or underscores. Each registry accepts a name once and allows one active account per controlling wallet.
+
+The shared factory creates a **Darwin Account**, a small contract with its own address. A group looks up this address by nickname when assigning starting score. Your browser wallet authorizes calls through the account.
+
+## Change the signing wallet
+
+1. Open **Account → Change wallet** with your current wallet. Enter the new address and request the transfer.
+2. Switch to the destination wallet. Enter the existing nickname and choose **Accept wallet transfer**. The destination must still be free.
+3. Check the new controller. The old wallet loses access immediately. You can cancel a pending request before acceptance.
+
+<Warning>
+  Keep access to the original wallet until you request the transfer. There is no recovery process for a lost key without a pending request.
+</Warning>
+
+Records and votes made through the account keep its address. Activity sent directly from a personal wallet stays with that wallet. A sample profile with the same display name has no claim to the registered account.
+

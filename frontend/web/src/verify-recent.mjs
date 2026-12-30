@@ -6,6 +6,7 @@ for(const file of fs.readdirSync('dist',{recursive:true}).filter(file=>/^(en|es)
  assert.equal(d.querySelector('meta[property="og:image:width"]').content,'1200');assert(d.title.endsWith('. Darwin Core Protocol.'));
 
 }
-for(const verb of ['Record your finding','You can record shared findings','You record an endangered species','a black box that records how'])assert.equal(findingNouns(verb),verb);
-assert.equal(findingNouns('Your records and a record.'),'Your findings and a finding.');
+for(const verb of ['Record your observation','You record an endangered species','a black box that records how'])assert.equal(findingNouns(verb),verb);
+assert.equal(findingNouns('Your findings and a finding.'),'Your observations and an observation.');
+assert.equal(findingNouns('Your records and a record.'),'Your records and a record.');
 console.log(`OK: ${count} OG images and metadata, noun/verb wording.`);

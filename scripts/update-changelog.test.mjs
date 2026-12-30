@@ -25,7 +25,7 @@ test('records releases in their module, preserves history and rejects invalid no
     const badges = readFileSync(readme, 'utf8');
     assert.equal(badges, 'latest%20version-00.00.00-lightgrey');
     const first = readFileSync(page, 'utf8');
-    assert.match(first, /## v1\.0\.0 — 2026-12-06\n\n- Added &lt;feature&gt; &amp; support/);
+    assert.match(first, /## App v1\.0\.0 — 2026-12-06\n\n- Added &lt;feature&gt; &amp; support/);
     assert.equal(run('app/v1.0.0').status, 0);
     assert.equal(readFileSync(page, 'utf8'), first);
     assert.equal(run('app/v1.1.0', '- Improved search').status, 0);
@@ -38,9 +38,9 @@ test('records releases in their module, preserves history and rejects invalid no
     assert.equal(readFileSync(readme, 'utf8'), 'latest%20version-01.02.03-blue');
     const result = readFileSync(page, 'utf8');
     assert.ok(result.indexOf('release:app/v1.1.0') < result.indexOf('release:app/v1.0.0'));
-    assert.match(result, /<Tab title="SDK">\n<!-- release:sdk\/v0\.1\.0 -->/);
-    assert.match(result, /<Tab title="Subgraph">\n<!-- release:subgraph\/v0\.1\.0 -->/);
-    assert.match(result, /<Tab title="Main Protocol">\n<!-- release:main-protocol\/v1\.0\.0 -->/);
+    assert.ok(result.includes('<!-- release:sdk/v0.1.0 -->'));
+    assert.ok(result.includes('<!-- release:subgraph/v0.1.0 -->'));
+    assert.ok(result.includes('<!-- release:main-protocol/v1.0.0 -->'));
     assert.notEqual(run('app/v2.0.0', '## Notes\n- Invalid').status, 0);
     assert.notEqual(run('unknown/v1.0.0').status, 0);
     assert.equal(readFileSync(page, 'utf8'), result);

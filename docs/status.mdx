@@ -1,35 +1,23 @@
 ---
-title: "Status and plans"
-description: "What you can try now, what needs a local setup and what each part of the project still needs."
+title: "Status"
+description: "What is available, what is in development and the current limitations."
 ---
 
-The guides describe the current source tree. Earlier Sepolia experiments used a different version. There is no confirmed public deployment of this full stack in the repository.
+Darwin Core Protocol is an alpha. The guides describe the current source tree; earlier Sepolia experiments used a different version. There is no confirmed public deployment of the full stack in the repository.
 
-| Area | Working today | Next step |
-| --- | --- | --- |
-| [App](/app) | Explore sample profiles, findings, research and proposals in the browser | Connect these views to shared network data |
-| [Accounts](/accounts) | Register a unique nickname and transfer control on a configured network | Show account activity across devices |
-| [Groups](/groups) | Create a local DAO with equal starting scores | Make groups discoverable to all founders |
-| [Registry](/registry) | Create observations and change journal verification through contracts | Check a test deployment against its transaction receipts |
-| [Scoring](/journal-rewards) | Award points when a journal receives an observation | Decide how to handle repeated or low-quality submissions |
-| [Voting](/voting) | Run a proposal through execution in integration tests | Show snapshot progress and real votes in the app |
-| [Data access](/subgraph) | Build an index and query it with the SDK | Verify a public endpoint and package installation |
+## Available in a configured environment
 
-## Website and editorial content
+- Explore sample observations, profiles, groups and proposals in the app. Changes to sample data stay in the browser.
+- Register an account and create a group on a configured network.
+- Create observations and change journal verification through contracts.
+- Build a Subgraph and query it using GraphQL or the SDK. You must supply a matching deployment; no public endpoint or published SDK package is confirmed.
 
-The public site includes Home, About, Vision, Blog and Donate. Its English
-pages are enabled in the current build. The older Concept, Community and
-Future pages have been consolidated into Vision. The Brand Kit and Data Tools
-are frozen and are not published as pages.
+## In development
 
-Published articles are fetched from Sanity. The current website build also
-applies local editorial additions from the repository. Those additions do not
-update Sanity. See [Contribute](/contribute) for the source locations.
+Shared network-backed app views, group discovery, real proposal transactions, a verified public data endpoint and SDK package release are not yet available. Governance execution is exercised in local integration tests. Priorities have no release dates.
 
-## Before using real field data
+## Limitations
 
-Local chains can reset. Public networks expose names, evidence links and coordinates. Use sample observations and avoid sensitive locations. The current contracts are experimental and have not been independently audited as a system.
+Local chains can reset. Public networks expose submitted names, evidence links and coordinates. Use sample data and avoid sensitive locations or personal information. The contracts are experimental and have not been independently audited as a system. Verification is a protocol status, not proof of scientific peer review.
 
-## Longer-term questions
-
-How can groups share evidence without revealing a vulnerable species' location? How should a publication link back to the exact finding it used? These are [research directions](/vision). The priorities above carry no release dates.
+See [Using the App](/app), [Observations & Journals](/registry), or [GraphQL API](/graphql) for the relevant workflow.

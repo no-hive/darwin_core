@@ -103,7 +103,7 @@ export const PROTOTYPE={
         "ines"
       ],
       "description": "Three researchers, one shared view of Pacific biodiversity. We connect field observations, review evidence, and fund work together.",
-      "rules": "Open membership. Members can attach their own findings and vote on active proposals. Authorship stays with the contributor.",
+      "rules": "Open membership. Members can attach their own observations and vote on active proposals. Authorship stays with the contributor.",
       "tags": [
         "Pacific",
         "Biodiversity"
@@ -121,7 +121,7 @@ export const PROTOTYPE={
         "ines"
       ],
       "description": "A small circle studying marine mollusks through shared evidence and careful verification.",
-      "rules": "Open membership. Join to contribute findings and participate in the group’s decisions.",
+      "rules": "Open membership. Join to contribute observations and participate in the group’s decisions.",
       "tags": [
         "Mollusks",
         "Marine taxonomy"
@@ -168,9 +168,9 @@ export const PROTOTYPE={
     {
       "id": "nudibranch",
       "authorId": "ines",
-      "title": "Nudibranch field finding",
+      "title": "Nudibranch field observation",
       "scientificName": "Chromodoris sp.",
-      "description": "A photographic finding of a nudibranch, submitted for a joint review of color patterns and habitat.",
+      "description": "A photographic observation of a nudibranch, submitted for a joint review of color patterns and habitat.",
       "date": "2026-11-06",
       "location": "Western Pacific · intertidal zone",
       "groupIds": [
@@ -219,7 +219,7 @@ export const PROTOTYPE={
       "id": "evidence-format",
       "groupId": "pacific",
       "title": "Adopt a common observation evidence format",
-      "description": "Use one evidence checklist for the group’s photographic findings and field notes. This decision has already been implemented.",
+      "description": "Use one evidence checklist for the group’s photographic observations and field notes. This decision has already been implemented.",
       "status": "executed",
       "votes": {
         "alan-li": "for",
@@ -245,7 +245,7 @@ export const PROTOTYPE={
     {
       "id": "universal-threshold",
       "groupId": "mollusks",
-      "title": "Use a single threshold for every finding",
+      "title": "Use a single threshold for every observation",
       "description": "The circle rejected a universal threshold and kept case-by-case review.",
       "status": "defeated",
       "votes": {

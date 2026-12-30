@@ -11,7 +11,7 @@ export function Radar({scores,locale,label}:{scores:number[];locale:Locale;label
 }
 export function Verdict({scores,locale}:{scores:number[];locale:Locale}){
   const es=locale==='es',top=axes(es).map((name,i)=>({name,value:scores[i]})).sort((a,b)=>b.value-a.value);
-  let title=es?'Observador de campo curioso':'Curious field observer',copy=es?'El enfoque toma forma mientras se llena el cuaderno.':'Still finding the focus. The notebook is filling up.';
+  let title=es?'Observador de campo curioso':'Curious field observer',copy=es?'El enfoque toma forma mientras se llena el cuaderno.':'Still observation the focus. The notebook is filling up.';
   if(top[0].value>=8&&top[1].value<6){title=es?`Especialista en ${top[0].name.toLowerCase()}`:`Pure ${top[0].name.toLowerCase()} scientist`;copy=es?'El protocolo tiene un rumbo claro.':'The protocol has a clear direction.';}
   else if(top[0].value>=7&&top[1].value>=7){title=`${es?'Explorador híbrido':'Hybrid explorer'}: ${top[0].name} × ${top[1].name}`;copy=es?'Explora más de un hábitat.':'Refuses to pick a single habitat.';}
   return <><strong>{title}</strong><span>{copy}</span></>;

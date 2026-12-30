@@ -133,7 +133,7 @@ body{box-sizing:border-box;background:#000;padding:6px 6px 0}
 .protocol-story-sticky{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.618fr);gap:6px;background:#000}
 .story-copy{display:flex;flex-direction:column;justify-content:center;min-height:440px;box-sizing:border-box}
 .story-heading{font-size:14px;color:var(--home-muted);margin-bottom:36px}
-.story-slide{padding:18px 0;border-top:1px solid #465047}
+.story-slide{padding:18px 0}
 .story-number{display:block;font-size:13px;color:var(--home-accent);margin-bottom:22px}
 .home .story-slide h2{margin:0 0 20px}
 .home .story-slide p{max-width:540px}
@@ -159,13 +159,6 @@ body{box-sizing:border-box;background:#000;padding:6px 6px 0}
 /* Compact inline update controls */
 
 
-.subscribe-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.subscribe-form input,.subscribe-form button{box-sizing:border-box;border:0;border-radius:0;height:44px;font:400 14px/20px 'Work Sans',sans-serif;padding:0 16px}
-.subscribe-form input{background:#101510;color:#edf0ea;width:240px;max-width:100%}
-.subscribe-form input::placeholder{color:#b6bfb4;opacity:1}
-.subscribe-form button{background:#171a18;color:#edf0ea;font-weight:600;cursor:pointer}
-.subscribe-form input:focus-visible,.subscribe-form button:focus-visible{outline:2px solid #171a18;outline-offset:3px}
-@media(max-width:440px){.subscribe-form input{width:100%}}
 
 
 .story-visual{position:relative;overflow:hidden;min-height:440px;background:#303b33;display:grid;place-items:center;padding:24px;box-sizing:border-box}
@@ -198,7 +191,7 @@ body{box-sizing:border-box;background:#000;padding:6px 6px 0}
 .home .story-visual:before{background-image:linear-gradient(#71847566 2px,transparent 2px),linear-gradient(90deg,#71847566 2px,transparent 2px)}
 .home .scene-card,.home .vote-demo{background:#263129}
 .home .shared-data-art{background:#263129}
-.home .home-app-cta{background:#94d35d}
+.home .home-app-cta{background:var(--home-accent)}
 
 
 /* Hero color balance and card image layout */
@@ -318,7 +311,7 @@ body{box-sizing:border-box;background:#000;padding:6px 6px 0}
 .home .vote-action { border: 1px solid #69796c; background: transparent; color: #e1e8de; }
 .home .vote-action.is-clicked { background: #aacb91; border-color: #aacb91; color: #172019; }
 .home .vote-action.vote-no.is-clicked { background: #ad8d84; border-color: #ad8d84; }
-.home .vote-result { background: #d9e5d2; color: #25382a; border-left: 3px solid #819d74; font-size: 12px; }
+.home .vote-result { background: var(--home-accent); color: #101510; border-left: 4px solid #101510; font-size: 15px; font-weight: 700; }
 
 .home .research-paper { background: #e7e9e2; color: #253029; border: 1px solid #bdc7bb; box-shadow: 0 12px 28px #0003; }
 .home .paper-label { margin-top: 16px; color: #66756a; }
@@ -347,24 +340,19 @@ body{box-sizing:border-box;background:#000;padding:6px 6px 0}
 .footer-email-row input::placeholder{color:#aeb8ad}
 .footer-email-row button{border:0;border-radius:0;background:var(--home-accent);color:#101510;font:600 20px 'Work Sans',sans-serif;width:52px;cursor:pointer}
 .footer-email-row input:focus-visible,.footer-email-row button:focus-visible{outline:2px solid var(--home-accent);outline-offset:2px}
-.footer-newsletter .footer-form-message{font-size:12px;line-height:1.5;color:var(--home-muted);margin:12px 0 0}
 /* Spacious application invitation and understated footer */
 .footer-email-row{gap:0;border-bottom:1px solid #6a6d68}
 .footer-email-row input{border:0;background:transparent;padding:10px 0;font-size:14px}
 .footer-email-row button{width:38px;background:transparent;color:#ededed;font-size:20px}
-.footer-newsletter .footer-form-message{font-size:11px;color:#929692}
 .home-app-cta .footer-email-row{border-bottom:1px solid #35572e}
 .home-app-cta .footer-email-row input{color:#101510}
 .home-app-cta .footer-email-row input::placeholder{color:#476140}
 .home-app-cta .footer-email-row button{color:#101510}
-.home-app-cta .cta-newsletter .footer-form-message{font-size:12px;line-height:1.5;color:#35572e;margin:12px 0 0}
 .updates-actions .footer-form-message{font-size:12px;margin:8px 0 0;color:#283b25}
 .updates-actions .footer-form-message:empty{display:none}
 .updates-actions .footer-form-message:empty{display:none}
 /* Compact inline update controls */
 .updates-actions .footer-form-message:not(:empty){flex-basis:100%;order:2}
-.subscribe-form .footer-form-message{flex-basis:100%;color:#283b25;font-size:12px;margin:0}
-.subscribe-form .footer-form-message:empty{display:none}
 /* Align the visible mark, including its animated frames. */
 /* Experimental palette */
 /* Hero color balance and card image layout */
@@ -397,9 +385,7 @@ body{box-sizing:border-box;background:#000;padding:6px 6px 0}
  .story-ready .story-slide{opacity:1;visibility:visible;transform:none}
  .story-ready .story-progress{display:none}
 }
-.subscribe-form button{transition:background-color .2s ease,color .2s ease}
-.subscribe-form button:hover{background:#303b33;color:#fff}
-@media(prefers-reduced-motion:reduce){.subscribe-form button{transition:none}}
 
-.newsletter-trap{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
-[data-turnstile-container]:not(:empty){flex-basis:100%;max-width:360px}
+.observation-field select{width:100%;min-width:0;box-sizing:border-box;background:#171a18;border:1px solid #566256;border-radius:0;color:var(--home-text);font:400 16px/1.4 'Work Sans',sans-serif;padding:13px 14px;color-scheme:dark;cursor:pointer}
+.observation-field select:invalid{color:#aeb8ad}
+.observation-field select:focus-visible{outline:2px solid var(--home-accent);outline-offset:2px}

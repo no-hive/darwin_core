@@ -24,4 +24,4 @@ Start the first manual run with bootstrap enabled only if publication.json has n
 
 ### Newsletter subscriptions
 
-Newsletter signups use Resend Contacts and server-validated Cloudflare Turnstile. See [NEWSLETTER_SETUP.md](../../NEWSLETTER_SETUP.md) for the required secrets, public site key and local testing. The forms fail closed until configured.
+Newsletter signup areas on the homepage and Vision page use a Beehiiv embed. See [NEWSLETTER_SETUP.md](../../NEWSLETTER_SETUP.md) for the connection point.

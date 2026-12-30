@@ -11,6 +11,10 @@ These instructions apply to changes in `docs/`, including its MDX pages, configu
 - Embed both versions in MDX using the existing theme classes: `block dark:hidden` for light and `hidden dark:block` for dark. Give both images the same meaningful `alt` text describing the relationship or process, not just the title. Do not rely on color alone to convey meaning.
 - Check the diagram against the actual implementation and surrounding text. Distinguish current behavior from planned ideas, and avoid implying guarantees the project does not provide. Inspect both themes at desktop and mobile widths; check labels, arrows, contrast and any clipping. Validate the documentation after changing MDX or configuration.
 
+## Terminology
+
+- Use **observation** for a recorded observation, **group** for the people organized around shared work, and **group journal** for observations submitted to that group. Use **standalone observation** and **journal observation** to distinguish submission modes. Explain DAO as the governance mechanism behind a group when relevant. Avoid “community journal” as a feature name. See `registry.mdx` for the full definitions.
+
 ## Future documentation rules
 
 Add further guidance here as the project develops, grouped by topic. Keep instructions specific to documentation work and update them when the documentation's conventions change.

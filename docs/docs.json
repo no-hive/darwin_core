@@ -24,157 +24,31 @@
   "navigation": {
     "groups": [
       {
-        "group": "Start here",
+        "group": "Overview",
         "pages": [
           "index",
-          "status",
-          "architecture"
+          "status"
         ]
       },
       {
-        "group": "Using the app",
+        "group": "Protocol",
         "pages": [
           "app",
-          "accounts",
+          "registry",
           "groups"
         ]
       },
       {
-        "group": "Observations",
+        "group": "Developers",
         "pages": [
-          "registry",
-          "journal-rewards"
-        ]
-      },
-      {
-        "group": "Group governance",
-        "pages": [
-          "scores",
-          "voting"
-        ]
-      },
-      {
-        "group": "Research and data",
-        "pages": [
-          "subgraph",
+          "architecture",
           "graphql",
           "sdk",
-          "data-plans"
-        ]
-      },
-      {
-        "group": "Project",
-        "pages": [
-          "vision",
-          "team",
-          "contribute",
           "changelog"
         ]
       }
     ]
   },
-  "redirects": [
-    {
-      "source": "/concept/community",
-      "destination": "/vision"
-    },
-    {
-      "source": "/concept/future",
-      "destination": "/vision"
-    },
-    {
-      "source": "/concept/philosophy",
-      "destination": "/vision"
-    },
-    {
-      "source": "/concept/public-profile",
-      "destination": "/vision"
-    },
-    {
-      "source": "/concept/research-link",
-      "destination": "/vision"
-    },
-    {
-      "source": "/concept/what-is-darwin-core",
-      "destination": "/vision"
-    },
-    {
-      "source": "/concept/what-sets-us-apart",
-      "destination": "/vision"
-    },
-    {
-      "source": "/technical/state",
-      "destination": "/status"
-    },
-    {
-      "source": "/technical/voting-stack",
-      "destination": "/voting"
-    },
-    {
-      "source": "/technical/protocol",
-      "destination": "/registry"
-    },
-    {
-      "source": "/technical/hook",
-      "destination": "/journal-rewards"
-    },
-    {
-      "source": "/technical/free-tools",
-      "destination": "/architecture"
-    },
-    {
-      "source": "/contribute/developers",
-      "destination": "/contribute"
-    },
-    {
-      "source": "/contribute/authors",
-      "destination": "/contribute"
-    },
-    {
-      "source": "/project-state",
-      "destination": "/status"
-    },
-    {
-      "source": "/how-it-works",
-      "destination": "/architecture"
-    },
-    {
-      "source": "/dapp",
-      "destination": "/app"
-    },
-    {
-      "source": "/main-protocol-v1",
-      "destination": "/registry"
-    },
-    {
-      "source": "/journal-scoring",
-      "destination": "/journal-rewards"
-    },
-    {
-      "source": "/liquid-dao-v1",
-      "destination": "/scores"
-    },
-    {
-      "source": "/agora-governor",
-      "destination": "/voting"
-    },
-    {
-      "source": "/graph",
-      "destination": "/subgraph"
-    },
-    {
-      "source": "/graphql-api",
-      "destination": "/graphql"
-    },
-    {
-      "source": "/typescript-sdk",
-      "destination": "/sdk"
-    },
-    {
-      "source": "/sdk-plans",
-      "destination": "/data-plans"
-    }
-  ],
   "fonts": {
     "heading": {
       "family": "Work Sans",

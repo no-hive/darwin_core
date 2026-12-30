@@ -25,11 +25,11 @@ export const PROJECT_LINKS = Object.freeze({
   docs,
   architecture: docs + '/architecture',
   deploymentStatus: docs + '/status',
-  accessModel: docs + '/subgraph',
-  contribute: docs + '/contribute',
+  accessModel: docs + '/graphql',
+  contribute: repository + '/blob/main/CONTRIBUTING.md',
   apiGuide: docs + '/graphql',
   sdkGuide: docs + '/sdk',
-  sdkPlans: docs + '/data-plans',
+  sdkPlans: docs + '/status',
   localSetup: repository + '/blob/staging/frontend/web/README-LOCAL.md',
   sdkSource: repository + '/tree/staging/sdk',
   subgraphSource: repository + '/tree/staging/subgraph',
@@ -41,7 +41,7 @@ export const PROJECT_DESCRIPTION = 'Darwin Core Protocol is a shared registry fo
 
 /** @type {Record<string, Record<string, string>>} */
 export const PAGE_TITLES = {
-  en: {'developers/':'Developer guides and integration status','brand-assets/':'Brand Kit','concept/':'A shared registry for biodiversity observations','community/':'Community','future/':'Future','tools/':'Tools','app/':'Main','app/intro/':'Intro','app/feed/':'Feed','app/records/':'Findings','app/records/new/':'Add a finding','app/records/view/':'Finding','app/search/':'Search','blog/':'Media','support/':'Donate','app/groups/':'Groups','app/profile/':'Profile'},
+  en: {'developers/':'Developer guides and integration status','brand-assets/':'Brand Kit','concept/':'A shared registry for biodiversity observations','community/':'Community','future/':'Future','tools/':'Tools','app/':'Main','app/intro/':'Intro','app/feed/':'Feed','app/records/':'Observations','app/records/new/':'Add an observation','app/records/view/':'Observation','app/search/':'Search','blog/':'Media','support/':'Donate','app/groups/':'Groups','app/profile/':'Profile'},
   es: {'developers/':'Desarrolladores','brand-assets/':'Kit de marca','concept/':'Concepto','community/':'Comunidad','future/':'Futuro','tools/':'Herramientas','app/':'Inicio','app/intro/':'Intro','app/feed/':'Feed','app/records/':'Hallazgos','app/records/new/':'Añadir un hallazgo','app/records/view/':'Hallazgo','app/search/':'Buscar','blog/':'Media','support/':'Donar','app/groups/':'Grupos','app/profile/':'Perfil'}
 };
 

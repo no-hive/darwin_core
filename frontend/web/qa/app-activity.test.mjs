@@ -15,14 +15,15 @@ test('app introduction redirects and navigation are consistent',async()=>{
  const {document}=parseHTML(await readFile('dist/en/app/intro/index.html','utf8'));
  assert.match(document.querySelector('main').textContent,/Introduction/);
  const profile=parseHTML(await readFile('dist/en/app/profile/index.html','utf8')).document;
- for(const label of ['Findings','Votings','Verifications'])assert(profile.querySelector('.profile-activity-counts').textContent.includes(label),label);
+ for(const label of ['Observations','Votings','Verifications'])assert(profile.querySelector('.profile-activity-tabs').textContent.includes(label),label);
+ assert(!profile.querySelector('.profile-activity-counts'));
  assert(!profile.querySelector('.profile-summary-radar'));
  const feed=parseHTML(await readFile('dist/en/app/feed/index.html','utf8')).document;
  const kinds=new Set([...feed.querySelectorAll('.main-activity-record')].map(node=>node.getAttribute('data-event')));
  assert([...kinds].every(kind=>['news','voting','finding','verification'].includes(kind)));
 
- assert.deepEqual([...document.querySelectorAll('.app-direct-nav a')].map(a=>a.textContent.trim()),['Intro','Search','Feed','Groups','New finding +','Docs ↗']);
- for(const name of ['Intro','Search','Feed','Groups','New finding','Docs','My profile','Data Tools'])assert([...document.querySelectorAll('.redesign-footer a')].some(a=>a.textContent.includes(name)),name);
+ assert.deepEqual([...document.querySelectorAll('.app-direct-nav a')].map(a=>a.textContent.trim()),['Intro','Search','Feed','Groups','New observation +']);
+ for(const name of ['Intro','Search','Feed','Groups','New observation','Docs','My profile','Data Tools'])assert([...document.querySelectorAll('.redesign-footer a')].some(a=>a.textContent.includes(name)),name);
 });
 
 test('sample research is removed and activity derives from recorded actions',()=>{

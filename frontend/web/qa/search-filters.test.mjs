@@ -23,15 +23,15 @@ test('applied search constraints appear as independent removable chips',async()=
  try{
   await React.act(async()=>root.render(React.createElement(Application,{bootstrap})));
   const chips=()=>[...document.querySelectorAll('.search-filter-chip')].map(n=>n.textContent);
-  assert(chips().some(s=>s.includes('From: Maya Rivers')));
-  assert(chips().some(s=>s.includes('After: 2020-01-01')));
-  assert(chips().some(s=>s.includes('Journal: Pacific Field Collective')));
+  assert(chips().some(s=>s.includes('FromMaya Rivers')));
+  assert(chips().some(s=>s.includes('After2020-01-01')));
+  assert(chips().some(s=>s.includes('JournalPacific Field Collective')));
   const remove=document.querySelector('button[aria-label="Remove filter: From: Maya Rivers"]');assert(remove);
   await React.act(async()=>remove.click());
   assert.equal(new URL(w.location.href).searchParams.has('author'),false);
   assert.equal(new URL(w.location.href).searchParams.get('from'),'2020-01-01');
   assert.equal(new URL(w.location.href).searchParams.get('journals'),'pacific');
-  assert(!chips().some(s=>s.includes('From: Maya Rivers')));
+  assert(!chips().some(s=>s.includes('FromMaya Rivers')));
   const input=document.querySelector('#app-search-query');
   await React.act(async()=>{Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype,'value').set.call(input,'maya');input.dispatchEvent(new w.Event('input',{bubbles:true}));});
   const author=document.querySelector('.search-author-suggestion');assert(author,'matching scientists can be selected from search');
