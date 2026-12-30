@@ -1,6 +1,6 @@
 ---
 title: "Observations & Journals"
-description: "Understand standalone findings, journal verification and rewards."
+description: "Understand standalone observations, journal verification and rewards."
 ---
 
 <img className="block dark:hidden" src="/diagrams/registry-light.svg" alt="A standalone record stays unverified. A journal record can be verified and later returned to unverified status." />
@@ -8,15 +8,17 @@ description: "Understand standalone findings, journal verification and rewards."
 
 ## Where should a sighting go?
 
-A **standalone finding** is useful when an observer wants to publish independently. The registry ignores the supplied journal ID and skips scoring and verification services. A standalone observation is still public.
+An **observation** is what a person observed; an **observation record** is its saved representation. A **verified observation** is a journal observation verified by the group's authorized executor. Verification is a protocol status and does not by itself imply scientific peer review.
 
-A **journal finding** goes to an existing DAO. Anyone can submit the raven observation to the survey journal. It starts unverified. Only the current DAO executor can verify it or cancel verification. If the executor changes, the new one controls future decisions about earlier records too.
+A **standalone observation** is useful when an observer wants to publish independently. The registry ignores the supplied journal ID and skips scoring and verification services. A standalone observation is still public.
+
+A **journal observation** goes to an existing DAO. Anyone can submit the raven observation to the survey journal. It starts unverified. Only the current DAO executor can verify it or cancel verification. If the executor changes, the new one controls future decisions about earlier records too.
 
 The registry checks executor authority. Groups created through [the app](/groups) use a timelock. Other DAOs can appoint a wallet directly, so a verification event alone cannot establish how a community reached its decision.
 
 ## What stays in the record?
 
-The author address and personal sequence number identify a finding within one registry. The original observation and journal choice stay fixed. A second submission creates another finding. The registry keeps the latest status and emits an event for each change.
+The author address and personal sequence number identify a record within one registry. The original observation and journal choice stay fixed. A second submission creates another record. The registry keeps the latest status and emits an event for each change.
 
 For example, the survey verifies a raven sighting and later withdraws verification when the photograph proves inconclusive. The [index](/graphql) can still show all three versions. A researcher can cite the exact one they inspected.
 
@@ -30,7 +32,7 @@ For example, the survey verifies a raven sighting and later withdraws verificati
 
 ## Journal rewards
 
-The bird survey starts with one point per submission. If Mia has one founding point and submits two findings through her account, she now has three points. Verifying either finding or cancelling verification leaves those three points intact.
+The bird survey starts with one point per submission. If Mia has one founding point and submits two observations through her account, she now has three points. Verifying either observation or cancelling verification leaves those three points intact.
 
 The **Darwin Score Module** can serve many journals. Each group decides whether it awards points and how many. If the survey changes its award from one to five, only later submissions earn five.
 
