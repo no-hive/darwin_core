@@ -61,8 +61,10 @@ body.public-site .developer-copy p {
   line-height: 1.6;
 }
 body.public-site .vision-header > p:last-child {
-  font-size: var(--public-type-small);
+  font-size: var(--public-type-body);
+  font-weight: 400;
   line-height: 1.5;
+  letter-spacing: 0;
 }
 body.public-site .vision-cta .vision-label,
 body.public-site .vision-section-number,
