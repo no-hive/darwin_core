@@ -6,7 +6,7 @@ export const post = defineType({
   type: 'document',
   icon: DocumentTextIcon,
   fields: [
-    defineField({name: 'legacyId', title: 'Translation group', type: 'string', description: 'The same identifier links translations of an article.'}),
+    defineField({name: 'translationGroup', title: 'Translation group', type: 'string', description: 'The same identifier links translations of an article.'}),
     defineField({name: 'locale', title: 'Language', type: 'string', initialValue: 'en', options: {list: [{title: 'English', value: 'en'}, {title: 'Español', value: 'es'}]}, validation: (rule) => rule.required()}),
     defineField({name: 'kind', title: 'Type', type: 'string', initialValue: 'Article', options: {list: ['Article', 'Guide', 'News']}, validation: (rule) => rule.required()}),
     defineField({name: 'section', title: 'Media section', type: 'string', initialValue: 'science', options: {list: [{title: 'Open Science', value: 'blockchain'}, {title: 'Biodiversity', value: 'science'}, {title: 'Data Guides', value: 'tools'}, {title: 'Projects Reviews (not published)', value: 'projects-reviews'}]}, validation: (rule) => rule.required()}),

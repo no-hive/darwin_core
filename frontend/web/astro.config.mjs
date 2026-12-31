@@ -6,7 +6,7 @@ import { SITE } from './src/config/site.mjs';
 export default defineConfig({
   srcDir: './frontend',
   publicDir: './frontend/public',
-  outDir: process.env.DWC_BUILD_TARGET === 'preview' ? './.migration/preview' : './.migration/astro',
+  outDir: process.env.DWC_BUILD_TARGET === 'preview' ? './.build/preview' : './.build/astro',
   cacheDir: './node_modules/.astro',
   output: 'static',
   site: SITE.origin,

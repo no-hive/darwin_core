@@ -5,13 +5,13 @@ import {compileStyles} from './styles.mjs';
 import {imageDimensions} from './images.mjs';
 
 // Build-time filesystem access must use the source root, not the location of
-// Astro's bundled prerender chunks under .migration/astro/.prerender/.
+// Astro's bundled prerender chunks under .build/astro/.prerender/.
 const root = path.resolve(process.env.DWC_SOURCE_ROOT || process.cwd());
 let styleURL;
 const images = new Map();
 let mediaManifest;
 async function responsiveManifest(){
-  mediaManifest??=readFile(path.join(root,'.migration/media/manifest.json'),'utf8').then(JSON.parse).catch(error=>{if(error.code==='ENOENT')return {images:{}};throw error;});
+  mediaManifest??=readFile(path.join(root,'.build/media/manifest.json'),'utf8').then(JSON.parse).catch(error=>{if(error.code==='ENOENT')return {images:{}};throw error;});
   return mediaManifest;
 }
 export function stylesheetURL() {

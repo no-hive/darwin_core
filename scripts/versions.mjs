@@ -1,17 +1,13 @@
-export const modules = new Map([
-  ['web', 'Web'], ['app', 'App'], ['tools', 'Tools'], ['studio', 'Studio'],
-  ['main-protocol', 'Main Protocol'], ['score-as-a-service', 'Score as a Service'],
-  ['darwin-score-module', 'Darwin Score Module'], ['agora-governor-fork', 'Agora Governor Fork'],
-  ['wallets', 'Wallets'], ['integration', 'Integration'], ['subgraph', 'Subgraph'], ['sdk', 'SDK'], ['docs', 'Docs'], ['packages', 'Packages'], ['repo', 'Repository'],
-]);
+import {modules, parseSubject} from './commit-policy.mjs';
+export {modules} from './commit-policy.mjs';
 
 // Ordered by impact so a batch of commits produces a single bump.
 const levels = ['patch', 'minor', 'major'];
 
 export function impact(message) {
-  const match = /^(\w+)\(([a-z-]+)\)(!)?: (.+)$/m.exec(message.split('\n')[0]);
-  if (!match) return;
-  const [, type, scope, breaking, description] = match;
+  const parsed = parseSubject(message.split('\n')[0]);
+  if (!parsed) return;
+  const {type, scope, breaking, description} = parsed;
   let level;
   if (breaking || /^BREAKING[ -]CHANGE: /m.test(message)) level = 'major';
   else if (type === 'feat') level = 'minor';
@@ -30,5 +26,5 @@ export function nextVersion(current, changes) {
 }
 
 export function displayVersion(version) {
-  return version.split('.').map(part => part.padStart(2, '0')).join('.');
+  return version;
 }

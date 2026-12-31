@@ -35,7 +35,7 @@ if (resolve(process.argv[1]) === import.meta.filename) {
   // Include modules the DOM tests never load, with zero hits.
   for (const path of sources) map.addFileCoverage(instrument(path).baseline);
   for (const suite of ['catalog-v2-local','redesign-hydration']) {
-    const file = resolve('.migration',suite+'.coverage.json');
+    const file = resolve('.build',suite+'.coverage.json');
     const result = spawnSync(process.execPath,['--test','qa/'+suite+'.test.mjs'],{
       stdio:'inherit', env:{...process.env, APP_REPORT:file}
     });

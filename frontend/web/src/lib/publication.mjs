@@ -18,21 +18,13 @@ export function sitemap(urls, origin, modified) {
 }
 
 export const articlePath = /^\/(en|es)\/blog\/[a-zA-Z0-9_-]+\/$/;
-export function publication(articles, previous = {}) {
-  const posts = {}, redirects = {}, occupied = new Set();
-  for (const article of articles) {
-    const key = hash(article.locale + '/' + (article.documentId || article.id));
-    const path = '/' + article.locale + '/blog/' + article.slug + '/';
-    if (!articlePath.test(path) || occupied.has(path) || posts[key]) throw Error('Invalid or duplicate post: ' + path);
-    occupied.add(path);
-    posts[key] = path;
+export function publication(articles) {
+  const posts={},occupied=new Set();
+  for(const article of articles){
+    const key=hash(article.locale+'/'+article.documentId);
+    const path='/'+article.locale+'/blog/'+article.slug+'/';
+    if(!article.documentId||!articlePath.test(path)||occupied.has(path)||posts[key])throw Error('Invalid or duplicate post: '+path);
+    occupied.add(path);posts[key]=path;
   }
-  for (const [key, path] of Object.entries(posts)) {
-    const old = previous.posts?.[key];
-    if (!old) continue;
-    for (const alias of [old, ...Object.keys(previous.redirects || {}).filter(p => previous.redirects[p] === old)]) {
-      if (articlePath.test(alias) && !occupied.has(alias)) redirects[alias] = path;
-    }
-  }
-  return {schema:1, posts, redirects};
+  return {schema:1,posts};
 }

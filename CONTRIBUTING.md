@@ -6,9 +6,9 @@ Use English for code, comments, documentation, and commit messages.
 
 1. Identify the affected module and describe the problem or proposed change.
    For substantial work, use an issue or discussion to establish context.
-2. Start from an up-to-date `staging`. Work on `staging` or use a separate
-   branch for experimental or long-running work that should not be released
-   with the rest of `staging`.
+2. Start from an up-to-date `staging`. Create a focused branch, or a fork if
+   you do not have write access. Open contributor PRs against `staging`.
+   Keep experimental work isolated until it is ready for review.
 3. Make a focused change and check affected entry points, callers and generated
    output. Make compatibility, content and deployment changes clear to reviewers.
 4. Run the relevant checks below. Inspect `git diff --check`, `git diff` and
@@ -17,13 +17,22 @@ Use English for code, comments, documentation, and commit messages.
 5. Stage the intended files, review `git diff --cached` and commit according
    to the scope rules below. Split changes across scopes into separate commits.
 6. Share the change for review using the pull request template. Describe the
-   result, verification and any migration, CMS or deployment steps.
+   result, verification and any setup, CMS or deployment steps.
 
 When `staging` is ready for release, open a pull request from `staging` to
 `main` and wait for applicable CI checks. After merging, bring `main` back
 into `staging` before the next release. `main` is the production branch.
-Site previews and deployments depend on external Cloudflare configuration.
-Repository CI does not deploy the site.
+Cloudflare's existing GitHub integration builds and publishes `main` automatically.
+Repository CI validates changes and does not deploy the website. No additional
+Cloudflare API token or account secret is needed in GitHub Actions.
+See [Deployment](DEPLOYMENT.md) for content delivery and first-deployment checks.
+
+Release automation may open restricted `changelog/versions` or
+`changelog/release-<id>` PRs directly into `main`. These PRs may change only
+`.github/versions.json`, `README.md` and `docs/changelog.mdx`. This is the only
+automated exception to the staging route. Sync `main` back into `staging`
+after these merges too. Temporary contributor and automation branches may be
+deleted after merge; keep `main` and `staging`.
 
 ## Repository map and scopes
 
@@ -65,7 +74,7 @@ feat(app): add a finding filter
 
 Supported types are `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`,
 `build`, `ci`, `chore` and `revert`. Put `!` after the scope for a breaking
-change and describe the migration in the body. Each commit covers one scope.
+change and explain the interface change in the body. Each commit covers one scope.
 
 After cloning, configure the optional local message hook and template:
 
@@ -76,8 +85,11 @@ git config --local commit.template .gitmessage
 
 The `commit-msg` hook checks the first-line type, scope, separator and length.
 It does not inspect staged files or verify the meaning of the scope or
-description. The hook applies when enabled locally. GitHub merge commits and
-commits made without the hook can have different subjects.
+description. The hook applies when enabled locally. PR CI validates every newly introduced
+non-merge commit with the same policy, including commits made in GitHub's UI.
+Merge commits are exempt. Keep scoped commits with a merge commit; do not squash
+a batch containing multiple module scopes. Types and scopes are defined once in
+`scripts/commit-policy.mjs`; the release parser imports that module too.
 
 ## Website and editorial content
 
@@ -88,9 +100,8 @@ Vision pages. The public header and footer are shared in
 public shell. The App has its own navigation and React sources in
 `frontend/app/`. The build assembles output in `frontend/web/dist/`.
 
-Concept, Future and Community imagery is preserved under
-`frontend/web/archive/legacy-pages/images/`; their current ideas are brought
-together on Vision. Brand Kit and Data Tools sources are
+Project imagery is preserved under
+`frontend/web/archive/legacy-pages/images/`. Brand Kit and Data Tools sources are
 under `frontend/web/archive/brand-kit/` and `frontend/web/archive/tools/`.
 These directories are outside the website source tree and are not published
 as pages. Preserve the existing redirects when changing retired URLs.
@@ -98,7 +109,7 @@ as pages. Preserve the existing redirects when changing retired URLs.
 
 Published Media articles, categories and related links are fetched from Sanity.
 Edit them in Sanity so future builds use the latest published content.
-`.migration/` and `dist/` are generated output.
+`.build/` and `dist/` are generated output.
 
 ## Local checks
 
@@ -120,11 +131,22 @@ QA server and requires Playwright and a supported browser. The separate
 `npm run qa:browser` screenshot comparison requires its screenshot baseline.
 See [local development](frontend/web/README-LOCAL.md) for setup.
 
-For App changes, `npm run qa:react` in `frontend/web` provides relevant
-coverage. `npm run qa:tools` tests the frozen tool-processing library without
+For App changes, `npm run qa:react` in `frontend/web` runs the maintained DOM
+regression suites for catalog filters, route hydration, search chips and activity.
+`npm run qa:browser:smoke` checks public navigation and App input at desktop and
+mobile widths. These checks are required by CI for applicable changes.
+`npm run qa:tools` tests the frozen tool-processing library without
 publishing the tools. For Studio, Subgraph, SDK and Foundry projects, consult
 their package scripts and applicable jobs in [CI](.github/workflows/ci.yml).
-Include integration checks when affected.
+Include integration checks when affected. SDK changes require `npm test` in `sdk/`;
+this also checks the versioned query contract and docs examples. Subgraph schema
+changes require codegen/build/tests and regenerating API Reference with
+`npm run docs:generate` in `sdk/`. Run `node scripts/check-deployments.mjs` after
+changing deployment metadata. Document the initial schema and deployment settings.
+The optional REST API is isolated from Cloudflare and GraphQL. For its
+changes run `api:check`, `api:build` and `qa:api` in `frontend/web`. CI also initializes
+an empty disposable PostgreSQL database and exercises its API functions; never run
+database initialization or deployment as part of a source-only check.
 
 Do not commit secrets, tokens, private keys, local environment files or
 generated site output. Review image and third-party asset licenses before
@@ -143,10 +165,31 @@ and the fuzz stage runs the full Agora suite with more inputs. The scheduled
 run increases fuzz and invariant settings. Agora formatting is not enforced
 because its retained upstream files use a different format.
 
+PR CI also checks the target branch, restricted release paths and new commit
+messages. Docs changes run a local reference/configuration check, pinned Mintlify
+validation and broken-link detection. Locally run `node scripts/check-docs.mjs`
+from the repository root, then `npx --yes mint@4.3.206 validate` and
+`npx --yes mint@4.3.206 broken-links` inside `docs/`.
+
+CI builds the site against the committed public QA snapshot at
+`frontend/web/qa/fixtures/published.json`, avoiding unrelated Sanity edits during a
+code review. Set `CI=true DWC_CI_SNAPSHOT=true` only for QA builds; never set
+`DWC_CI_SNAPSHOT` in Cloudflare. Normal production builds fetch current published
+Sanity content. Fixture updates must be reviewed as test data changes. The
+scheduled editorial check validates live content separately when enabled.
+
 Configure the stable `CI result` check as required in branch protection. It
 accepts intentionally skipped component jobs and fails if change detection or
-an applicable job fails. Retire any required checks from the old standalone
-frontend workflows when updating branch protection.
+an applicable job fails. Review and import the
+templates under `.github/rulesets/` for `main` and `staging`; committing these
+files does not change GitHub settings. They require `CI result`, resolved review
+threads and a review, and block force pushes/deletion. Release maintainers must
+use merge commits so module release history is preserved.
+
+Coverage is reported separately and is not a replacement for behavior tests or
+the `CI result` gate. Push CI runs on `main`/`staging`; contributor feature
+branches are checked through PRs. CI on a protected branch after merging remains
+intentional verification of the final tree.
 
 ## Licensing
 
@@ -157,11 +200,12 @@ Code is distributed under the [MIT License](LICENSE). Original project images ar
 Use [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
 Each commit scope has its own sequence of GitHub Releases. The project
 (`repo`) also takes the largest change across all scopes in the batch.
-For example, a new App feature and an SDK fix can produce `app/v0.1.0`,
-`sdk/v0.0.1` and `repo/v0.1.0` together. A module release alone never
-replaces the project badge. The badge starts at `00.00.00` before the
-first project release and pads each part to at least two digits.
-Tags and the manifest use ordinary numbers without leading zeros.
+The first project release is `repo/v1.0.0`. Every module starts at 1.0.0;
+source package versions and the README badge use ordinary semantic versions.
+Release preparation reads the initial-release manifest without scanning development
+tags or earlier commits. After publication, version calculation starts at the
+approved release boundary. For example, an App feature and SDK fix after v1 can
+produce `app/v1.1.0`, `sdk/v1.0.1` and `repo/v1.1.0`.
 
 | Commit | Change | Example |
 | --- | --- | --- |
@@ -170,8 +214,7 @@ Tags and the manifest use ordinary numbers without leading zeros.
 | `fix`, `perf`, `revert` | Patch for a compatible correction | 1.3.7 → 1.3.8 |
 
 Other commit types have no effect unless marked as breaking. This policy
-applies from 0.0.0, so the first major bump reaches 1.0.0. Mark a change
-as breaking whenever existing consumers need to migrate. Never reuse a
+applies after the initial v1 release. Mark public interface changes as breaking. Never reuse a
 published version. Keep scoped commits when merging into `main`.
 
 ## Automated releases
@@ -209,3 +252,7 @@ access token with repository Contents and Pull
 requests read/write permissions. The identity must be allowed to create pull
 requests, and repository Actions settings must allow it. Use an identity whose
 pull requests trigger the required CI; the default `GITHUB_TOKEN` cannot do so.
+
+The initial-release manifest can be initialized only by the same-repository
+`staging` → `main` PR before the first approved release. Once `initial` is false,
+only the automated release branches may change the version manifest.

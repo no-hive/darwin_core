@@ -6,15 +6,16 @@ import {readFile} from 'node:fs/promises';
 import {build} from 'esbuild';
 import {JSDOM} from 'jsdom';
 // DOM integration coverage; this does not replace browser visual acceptance.
-await build({plugins:coveragePlugins,stdin:{contents:"export {Application} from './../app/src/Application';export {createLocalRepository} from './../app/src/repository';",resolveDir:process.cwd(),loader:'tsx'},nodePaths:[path.resolve('node_modules')],bundle:true,platform:'node',format:'esm',packages:'external',jsx:'automatic',outfile:'.migration/qa-redesign-hydration.mjs',logLevel:'silent'});
+await build({plugins:coveragePlugins,stdin:{contents:"export {Application} from './../app/src/Application';export {createLocalRepository} from './../app/src/repository';",resolveDir:process.cwd(),loader:'tsx'},nodePaths:[path.resolve('node_modules')],bundle:true,platform:'node',format:'esm',packages:'external',jsx:'automatic',outfile:'.build/qa-redesign-hydration.mjs',logLevel:'silent'});
 const initial=new JSDOM('<!doctype html><html><body></body></html>',{url:'https://example.test/',pretendToBeVisual:true});
 globalThis.window=initial.window;globalThis.document=initial.window.document;globalThis.IS_REACT_ACT_ENVIRONMENT=true;
 const React=await import('react');const {hydrateRoot}=await import('react-dom/client');
-const {Application,createLocalRepository}=await import('../.migration/qa-redesign-hydration.mjs');
+const {Application,createLocalRepository}=await import('../.build/qa-redesign-hydration.mjs');
 import {routes as pages,locales} from './routes.mjs';
+import {prototypeRoutes} from '../src/layouts/prototype.mjs';
 const routes=pages.filter(p=>/^\/(en|es)\/app\//.test(p));
 test('every generated App route hydrates without recovery',async()=>{
- assert.ok(routes.length>=20*locales.length);
+ for(const locale of locales)for(const route of prototypeRoutes)assert.ok(routes.includes('/'+locale+'/'+route),route);
  for(const route of routes){
   const dom=new JSDOM(await readFile('dist'+route+'index.html','utf8'),{url:'https://example.test'+route,pretendToBeVisual:true});const w=dom.window;
   globalThis.window=w;globalThis.document=w.document;Object.defineProperty(globalThis,'navigator',{value:w.navigator,configurable:true});

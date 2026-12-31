@@ -6,12 +6,12 @@ import {JSDOM} from 'jsdom';
 import {PROTOTYPE} from '../src/content/prototype.mjs';
 
 // DOM unit/integration tests, not a browser or screenshot substitute.
-await build({stdin:{contents:"export {Application} from './../app/src/Application';export {createLocalRepository} from './../app/src/repository';",resolveDir:process.cwd(),loader:'tsx'},nodePaths:[path.resolve('node_modules')],bundle:true,platform:'node',format:'esm',packages:'external',jsx:'automatic',outfile:'.migration/qa-react.mjs',logLevel:'silent'});
+await build({stdin:{contents:"export {Application} from './../app/src/Application';export {createLocalRepository} from './../app/src/repository';",resolveDir:process.cwd(),loader:'tsx'},nodePaths:[path.resolve('node_modules')],bundle:true,platform:'node',format:'esm',packages:'external',jsx:'automatic',outfile:'.build/qa-react.mjs',logLevel:'silent'});
 const initial=new JSDOM('<!doctype html><html><body></body></html>',{url:'https://example.test/'});
 globalThis.window=initial.window;globalThis.document=window.document;
 globalThis.IS_REACT_ACT_ENVIRONMENT=true;
 const React=await import('react');const {createRoot}=await import('react-dom/client');
-const {Application,createLocalRepository}=await import('../.migration/qa-react.mjs');
+const {Application,createLocalRepository}=await import('../.build/qa-react.mjs');
 const memory=()=>{const map=new Map();return {getItem:key=>map.get(key)||null,setItem:(key,value)=>map.set(key,value),removeItem:key=>map.delete(key)};};
 async function fixture(locale,route,query='',saved){
  const html=await readFile(`dist/${locale}/${route}index.html`,'utf8');

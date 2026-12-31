@@ -35,16 +35,10 @@ test('archived pages, assets and links stay out of the public build', async () =
   }
 });
 
-test('old informational routes redirect and frozen tool routes return 404', async () => {
-  const target = {concept:'about', future:'vision', community:'about', 'brand-assets':'about'};
+test('unpublished routes return 404', async () => {
   const env = {ASSETS:{fetch:async () => new Response('Not found', {status:404})}};
   for (const locale of ['', 'en/', 'es/']) {
-    for (const [old, replacement] of Object.entries(target)) {
-      const response = await worker.fetch(new Request(`${origin}/${locale}${old}/`), env);
-      assert.equal(response.status, 302);
-      assert.equal(response.headers.get('location'), `${origin}/en/${replacement}/`);
-    }
-    for (const route of frozen) {
+    for (const route of [...retired,...frozen]) {
       const response = await worker.fetch(new Request(`${origin}/${locale}${route}/`), env);
       assert.equal(response.status, 404, `${locale}${route}`);
     }

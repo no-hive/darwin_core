@@ -10,7 +10,7 @@ export const scenarios = [
   ['profile', 'Edit/cancel/save/reload, search, foreign-profile permissions, back, missing ID'],
   ['tasks', 'Add task, move between lanes, reload'],
   ['tools', 'All four tools in both locales: sample/CSV/paste/XLSX, process, exports, recipe rejection, clear'],
-  ['redirects', 'Every configured localized legacy redirect'],
+  ['redirects', 'Every configured canonical entry route'],
   ['footer', 'Newsletter remains explicitly disconnected; no real email is sent']
 ];
 console.log(JSON.stringify({ locales, routes: routes.length, viewports, pageScreenshots: routes.length * viewports.length,

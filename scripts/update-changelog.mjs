@@ -18,13 +18,13 @@ const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').rep
   .replaceAll('{', '&#123;').replaceAll('}', '&#125;').replaceAll('[', '&#91;').replaceAll(']', '&#93;')
   .replaceAll('*', '&#42;').replaceAll('_', '&#95;').replaceAll('`', '&#96;').replaceAll('|', '&#124;');
 const version = `v${major}.${minor}.${patch}`;
-const marker = `<!-- release:${module}/${version} -->`;
+const marker = `{/* release:${module}/${version} */}`;
 const path = 'docs/changelog.mdx';
 let content = readFileSync(path, 'utf8');
 if (content.includes(marker)) {
   console.log(`Release ${module}/${version} already recorded.`);
 } else {
-  const anchor = '<!-- releases -->\n';
+  const anchor = '{/* releases */}\n';
   if (!content.includes(anchor)) throw new Error('Missing releases anchor.');
   const entry = `${marker}\n## ${modules.get(module)} ${version} — ${date}\n\n${lines.map(line => `- ${escape(line.replace(/^-\s+/, ''))}`).join('\n')}\n\n`;
   content = content.replace(anchor, anchor + entry).replace('No releases yet.\n', '');
@@ -32,10 +32,10 @@ if (content.includes(marker)) {
   console.log(`Added ${module}/${version}.`);
 }
 
-// A backport or module release must not move the project badge backwards.
+// Keep the project source-version badge aligned with approved project releases.
 if (module === 'repo') {
   const readme = readFileSync('README.md', 'utf8');
-  const badge = /latest%20version-(\d+\.\d+\.\d+)-(lightgrey|blue|[a-f\d]{6})/i;
+  const badge = /source%20version-(\d+\.\d+\.\d+)-(lightgrey|blue|[a-f\d]{6})/i;
   const match = readme.match(badge);
   const current = match?.[1];
   if (!current) throw new Error('Missing project version badge');
@@ -43,7 +43,7 @@ if (module === 'repo') {
   const delta = [major, minor, patch].map((part, i) => BigInt(part) - previous[i]);
   if (delta.find(value => value !== 0n) > 0n) {
     const color = match[2].toLowerCase() === 'lightgrey' ? 'blue' : match[2];
-    const updated = readme.replace(badge, `latest%20version-${displayVersion(version.slice(1))}-${color}`);
+    const updated = readme.replace(badge, `source%20version-${displayVersion(version.slice(1))}-${color}`);
     writeFileSync('README.md', updated);
   }
 }

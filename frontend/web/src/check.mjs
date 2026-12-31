@@ -3,7 +3,6 @@ import path from'node:path';
 import assert from'node:assert/strict';
 import {parseHTML}from'linkedom';
 import {localizedArticles} from './content/article-catalog.mjs';
-import {appRenderer} from './config/migration.mjs';
 import postcss from 'postcss';
 import {SITE} from './config/site.mjs';
 import {imageDimensions} from './lib/images.mjs';
@@ -103,8 +102,7 @@ for(const f of files.filter(f=>f.endsWith('.html'))){
  if(/\/blog\/$/.test(route)){assert(!d.querySelector('.blog-crumbs'));assert.equal(d.querySelectorAll('.story-row[data-url]').length,catalogs[lang].length);}
  if(/\/blog\/[^/]+\/$/.test(route)){assert(!d.querySelector('.article-back'));assert(!d.querySelector('.article-crumbs'));assert(d.querySelector('.article-body'));}
  if(/\/app\/profile\/$/.test(route)){
-   if(appRenderer()==='react'){assert(d.querySelector('main.mantine-app'));assert(d.querySelector('#app-react-data'));assert(d.querySelector('#profile-name'));}
-   else {assert(d.querySelector('.profile-column'));assert(!d.querySelector('.profile-head'));}
+   assert(d.querySelector('main.mantine-app'));assert(d.querySelector('#app-react-data'));assert(d.querySelector('#profile-name'));
  }
 }
 for(const lang of SITE.locales)for(const a of catalogs[lang])assert(await exists(path.join(root,lang,'blog',a.slug,'index.html')));

@@ -4,6 +4,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: repository-versions
+  cancel-in-progress: false
+
 permissions:
   contents: read
 
@@ -11,6 +15,7 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:
@@ -36,9 +41,11 @@ jobs:
           done
 
   prepare:
+    env:
+      HAS_PR_TOKEN: ${{ secrets.CHANGELOG_PR_TOKEN != '' }}
     needs: publish
     runs-on: ubuntu-latest
-    concurrency: prepare-versions
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,22 +55,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - run: node --test scripts/*.test.mjs
       - run: node scripts/prepare-versions.mjs
       - id: changes
         env:
           HAS_PR_TOKEN: ${{ secrets.CHANGELOG_PR_TOKEN != '' }}
         run: |
           if [[ "$HAS_PR_TOKEN" != true ]]; then
-            echo "::warning::Set CHANGELOG_PR_TOKEN to open version pull requests"
+            echo "::notice::Version changes are prepared locally, but automated PR creation requires CHANGELOG_PR_TOKEN"
           fi
           if ! git diff --quiet -- .github/versions.json; then
             echo "pending=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: peter-evans/create-pull-request@v7
-        if: steps.changes.outputs.pending == 'true'
+        if: steps.changes.outputs.pending == 'true' && env.HAS_PR_TOKEN == 'true'
         with:
           token: ${{ secrets.CHANGELOG_PR_TOKEN }}
           branch: changelog/versions
+          delete-branch: true
           base: main
           add-paths: |
             .github/versions.json

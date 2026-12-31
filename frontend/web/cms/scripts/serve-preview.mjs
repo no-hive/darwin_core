@@ -8,7 +8,7 @@ const password=process.env.DWC_PREVIEW_ACCESS_PASSWORD;
 if(!password||password.length<24)throw Error('Set DWC_PREVIEW_ACCESS_PASSWORD to a private password of at least 24 characters.');
 const hash=value=>createHash('sha256').update(value).digest();
 const expected=hash('Basic '+Buffer.from('preview:'+password).toString('base64'));
-const root=path.resolve(import.meta.dirname,'../../.migration/preview');
+const root=path.resolve(import.meta.dirname,'../../.build/preview');
 const mime={'.html':'text/html;charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.svg':'image/svg+xml','.ico':'image/x-icon','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2'};
 http.createServer(async(request,response)=>{
   response.setHeader('Cache-Control','private, no-store');response.setHeader('X-Robots-Tag','noindex, nofollow, noarchive');response.setHeader('X-Content-Type-Options','nosniff');response.setHeader('Referrer-Policy','no-referrer');

@@ -27,7 +27,7 @@ export const PROJECT_LINKS = Object.freeze({
   deploymentStatus: docs + '/status',
   accessModel: docs + '/graphql',
   contribute: repository + '/blob/main/CONTRIBUTING.md',
-  apiGuide: docs + '/graphql',
+  apiGuide: docs + '/api-reference',
   sdkGuide: docs + '/sdk',
   sdkPlans: docs + '/status',
   localSetup: repository + '/blob/staging/frontend/web/README-LOCAL.md',

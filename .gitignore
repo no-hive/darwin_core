@@ -4,13 +4,10 @@ discussion/
 node_modules/
 frontend/web/dist/
 frontend/web/.astro/
-frontend/web/.migration/
-frontend/web/.sites-runtime/
+frontend/web/.build/
 frontend/web/qa/results/
 frontend/web/test-results/
 frontend/web/cms/exports/
-frontend/web/cms/studio/dist/
-frontend/web/cms/studio/.sanity/
 .agents/
 .claude/
 skills-lock.json

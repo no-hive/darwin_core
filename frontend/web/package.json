@@ -16,22 +16,23 @@
     "qa:coverage": "node qa/coverage.mjs",
     "qa:full": "npm run qa:check && npm run qa:browser",
     "build:astro": "astro build",
-    "cms:studio": "npm --prefix cms/studio run dev",
-    "cms:studio:build": "npm --prefix cms/studio run build",
+    "cms:studio": "npm --prefix ../studio run dev",
+    "cms:studio:build": "npm --prefix ../studio run build",
     "cms:preview:build": "node cms/scripts/build-preview.mjs",
     "cms:preview:serve": "node cms/scripts/serve-preview.mjs",
-    "cms:delivery:build": "node cms/scripts/build-delivery.mjs",
-    "cms:delivery:record-publication": "node cms/scripts/delivery-manifest.mjs record-publication",
-    "qa:delivery": "node --test qa/delivery-regression.test.mjs",
-    "qa:react": "node --test qa/react-regression.test.mjs",
+    "qa:react": "node --test qa/catalog-v2-local.test.mjs qa/redesign-hydration.test.mjs qa/search-filters.test.mjs qa/app-activity.test.mjs",
     "api:build": "node backend/scripts/build.mjs",
-    "api:migrate": "node backend/scripts/migrate.mjs",
     "api:index": "node backend/scripts/index-once.mjs",
     "api:index:maintenance": "node backend/scripts/index-maintenance.mjs",
     "api:sync-articles": "node backend/scripts/sync-article-search.mjs",
     "build:tools": "node src/build-tools.mjs",
     "qa:tools": "npm run build:tools && node --test qa/tools-regression.test.mjs",
-    "qa:preservation": "node --test qa/redesign-layout.test.mjs qa/redesign-scope.test.mjs"
+    "qa:preservation": "node --test qa/redesign-layout.test.mjs qa/redesign-scope.test.mjs",
+    "qa:browser:smoke": "playwright test --config qa/playwright.config.mjs ci-smoke.spec.mjs typography.spec.mjs --project=desktop --project=mobile",
+    "qa:docs": "node ../../scripts/check-docs.mjs",
+    "api:check": "tsc -p backend/tsconfig.json",
+    "qa:api": "node --test qa/api-local.test.mjs",
+    "api:initialize": "node backend/scripts/initialize.mjs"
   },
   "devDependencies": {
     "@mantine/core": "9.8.1",
@@ -64,5 +65,6 @@
     "@sanity/image-url": "^2.2.0",
     "ethers": "^6.17.0",
     "highlight.js": "^11.12.0"
-  }
+  },
+  "version": "1.0.0"
 }

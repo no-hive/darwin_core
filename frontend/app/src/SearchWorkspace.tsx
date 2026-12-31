@@ -12,15 +12,14 @@ import {CATEGORIES,COLUMN_SETS,DEFAULT_COLUMNS,filterCatalog} from './catalog';
 import type {AppRepository} from './repository';
 import type {Locale,LocationState} from './types';
 interface Props {repository:AppRepository;locale:Locale;location:LocationState;navigate:(url:string)=>void}
-const PREF='dwc-catalog-columns-v3';
+const PREF='dwc-search-columns-v1';
 export function SearchWorkspace({repository,locale,location,navigate}:Props){
- const app=repository.model,c=COPY[locale],params=new URLSearchParams(location.search),types=CATEGORIES,category=(params.get('types')||'').split(',').find(t=>types.includes(t))||'records',chosen=[category];
+ const app=repository.model,c=COPY[locale],params=new URLSearchParams(location.search),types=CATEGORIES,category=types.includes(params.get('types')||'')?params.get('types')!:'records',chosen=[category];
  const [columnPrefs,setColumnPrefs]=useState<Record<string,string[]>>(DEFAULT_COLUMNS),[query,setQuery]=useState(params.get('q')||''),[suggest,setSuggest]=useState(false);
- useEffect(()=>{try{const legacy=JSON.parse(localStorage.getItem('dwc-catalog-columns-v2')||'null'),saved=JSON.parse(localStorage.getItem(PREF)||'null')||(legacy?.research?{research:legacy.research}:null);if(saved){const valid={...DEFAULT_COLUMNS};for(const t of types){if(Array.isArray(saved[t]))valid[t]=['name',...saved[t].filter((k:string)=>k!=='name'&&COLUMN_SETS[t].includes(k))];}setColumnPrefs(valid);}}catch{}},[]);
+ useEffect(()=>{try{const saved=JSON.parse(localStorage.getItem(PREF)||'null');if(saved){const valid={...DEFAULT_COLUMNS};for(const t of types){if(Array.isArray(saved[t]))valid[t]=['name',...saved[t].filter((k:string)=>k!=='name'&&COLUMN_SETS[t].includes(k))];}setColumnPrefs(valid);}}catch{}},[]);
  useEffect(()=>{setQuery(params.get('q')||'');setSuggest(false);},[params.get('q')]);
  useEffect(()=>{const close=()=>setSuggest(false),outside=(e:PointerEvent)=>{if(!(e.target as HTMLElement).closest('.explorer-search'))close();};document.addEventListener('pointerdown',outside);document.addEventListener('dwc-dismiss-search-suggestions',close);return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('dwc-dismiss-search-suggestions',close);};},[]);
  const update=(values:Record<string,string>)=>{const next=new URLSearchParams(location.search);for(const [k,v] of Object.entries(values)){if(v)next.set(k,v);else next.delete(k);}navigate(location.pathname+(next.size?'?'+next:''));};
- useEffect(()=>{if(params.get('types')?.includes(','))update({types:category});},[location.search]);
  const hasSearch=Boolean(category==='research'||params.get('types')||params.get('q')?.trim()||ADV_KEYS.some(k=>params.get(k))||params.get('group')||params.get('author')||params.get('scope'));
  const filters={categories:[category],scope:['mine','discover'].includes(params.get('scope')||'')?params.get('scope'):'all',groupId:params.get('group')||'',authorId:params.get('author')||'',lang:locale};
  const results=hasSearch?filterCatalog(app,app.search({...filters,q:params.get('q')||''}),params):[];

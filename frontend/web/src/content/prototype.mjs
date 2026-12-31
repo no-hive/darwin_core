@@ -1,4 +1,3 @@
-// Object content is authored once. UI locale never selects another version.
 export const PROTOTYPE={
   "version": 1,
   "currentId": "alan-li",
@@ -133,70 +132,78 @@ export const PROTOTYPE={
   ],
   "records": [
     {
+      "occurrenceID": "urn:darwin-core-protocol:occurrence:abyssal-skate",
+      "basisOfRecord": "MachineObservation",
+      "scientificName": "Bathyraja sp.",
+      "recordedBy": "Alan Li",
+      "eventDate": "2026-11-04",
+      "locality": "North Pacific · deep-water transect",
+      "occurrenceRemarks": "An observation from a deep-water camera transect. The evidence includes a field photograph and a sampling note; identification remains at genus level.",
+      "fieldNotes": "Camera transect still and field notebook reference PFC-001. Synthetic example.",
+      "createdAt": "2026-11-08T10:00:00Z",
       "id": "abyssal-skate",
       "authorId": "alan-li",
-      "title": "Abyssal skate observation",
-      "scientificName": "Bathyraja sp.",
-      "description": "An observation from a deep-water camera transect. The evidence includes a field photograph and a sampling note; identification remains at genus level.",
-      "date": "2026-11-04",
-      "location": "North Pacific · deep-water transect",
       "groupIds": [
         "pacific"
       ],
       "researchIds": [],
-      "evidence": "Camera transect still and field notebook reference PFC-001. Synthetic example.",
-      "status": "verified",
-      "createdAt": "2026-11-08T10:00:00Z"
+      "status": "verified"
     },
     {
+      "occurrenceID": "urn:darwin-core-protocol:occurrence:reef-coral",
+      "basisOfRecord": "HumanObservation",
+      "scientificName": "Porites sp.",
+      "recordedBy": "Maya Rivers",
+      "eventDate": "2026-11-05",
+      "locality": "Central Pacific · coastal reef",
+      "occurrenceRemarks": "A documented coral colony from a shallow coastal survey, with a scale reference and habitat notes.",
+      "fieldNotes": "Survey photograph and habitat sheet MRC-002. Synthetic example.",
+      "createdAt": "2026-11-09T10:00:00Z",
       "id": "reef-coral",
       "authorId": "maya",
-      "title": "Reef coral colony",
-      "scientificName": "Porites sp.",
-      "description": "A documented coral colony from a shallow coastal survey, with a scale reference and habitat notes.",
-      "date": "2026-11-05",
-      "location": "Central Pacific · coastal reef",
       "groupIds": [
         "pacific",
         "mollusks"
       ],
       "researchIds": [],
-      "evidence": "Survey photograph and habitat sheet MRC-002. Synthetic example.",
-      "status": "verified",
-      "createdAt": "2026-11-09T10:00:00Z"
+      "status": "verified"
     },
     {
+      "occurrenceID": "urn:darwin-core-protocol:occurrence:nudibranch",
+      "basisOfRecord": "HumanObservation",
+      "scientificName": "Chromodoris sp.",
+      "recordedBy": "Inés Soler",
+      "eventDate": "2026-11-06",
+      "locality": "Western Pacific · intertidal zone",
+      "occurrenceRemarks": "A photographic observation of a nudibranch, submitted for a joint review of color patterns and habitat.",
+      "fieldNotes": "Macro photograph and observation log MRC-003. Synthetic example.",
+      "createdAt": "2026-11-10T10:00:00Z",
       "id": "nudibranch",
       "authorId": "ines",
-      "title": "Nudibranch field observation",
-      "scientificName": "Chromodoris sp.",
-      "description": "A photographic observation of a nudibranch, submitted for a joint review of color patterns and habitat.",
-      "date": "2026-11-06",
-      "location": "Western Pacific · intertidal zone",
       "groupIds": [
         "pacific",
         "mollusks"
       ],
       "researchIds": [],
-      "evidence": "Macro photograph and observation log MRC-003. Synthetic example.",
-      "status": "review",
-      "createdAt": "2026-11-10T10:00:00Z"
+      "status": "review"
     },
     {
+      "occurrenceID": "urn:darwin-core-protocol:occurrence:seagrass",
+      "basisOfRecord": "HumanObservation",
+      "scientificName": "Zostera sp.",
+      "recordedBy": "Leo Hart",
+      "eventDate": "2026-11-07",
+      "locality": "North Pacific · coastal bay",
+      "occurrenceRemarks": "A coastal seagrass observation with a repeatable survey method and an open field sheet.",
+      "fieldNotes": "Quadrat survey note and photograph PFC-004. Synthetic example.",
+      "createdAt": "2026-11-11T10:00:00Z",
       "id": "seagrass",
       "authorId": "leo",
-      "title": "Seagrass meadow survey",
-      "scientificName": "Zostera sp.",
-      "description": "A coastal seagrass observation with a repeatable survey method and an open field sheet.",
-      "date": "2026-11-07",
-      "location": "North Pacific · coastal bay",
       "groupIds": [
         "pacific"
       ],
       "researchIds": [],
-      "evidence": "Quadrat survey note and photograph PFC-004. Synthetic example.",
-      "status": "verified",
-      "createdAt": "2026-11-11T10:00:00Z"
+      "status": "verified"
     }
   ],
   "research": [],

@@ -9,8 +9,8 @@ const root=path.resolve(import.meta.dirname,'../..');
 let server,manifest;
 const safeJSON=value=>JSON.stringify(value).replaceAll('<',String.fromCharCode(92)+'u003c');
 export async function prepareReactApp(document,locale,route){
-  server??=await import(pathToFileURL(path.join(root,'.migration/app/server.mjs')).href);
-  manifest??=JSON.parse(await readFile(path.join(root,'.migration/app/manifest.json'),'utf8'));
+  server??=await import(pathToFileURL(path.join(root,'.build/app/server.mjs')).href);
+  manifest??=JSON.parse(await readFile(path.join(root,'.build/app/manifest.json'),'utf8'));
   const main=document.querySelector('main');
   const visibleArticleIds=new Set(localizedArticles(locale).map(article=>article.id));
   const articles=localizedArticles('en').filter(article=>visibleArticleIds.has(article.id)).map(({id,slug,title,dek,isoDate,image,alt,width,height,tags,groupIds})=>({id,slug,title,dek,isoDate,image,alt,width,height,tags,groupIds:[...new Set([DEFAULT_GROUP_ID,...(groupIds||[])])]}));
@@ -20,7 +20,7 @@ export async function prepareReactApp(document,locale,route){
   document.body.classList.add('mantine-app-page');
   const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=manifest.stylesheet;document.head.append(sheet);
   main.innerHTML=server.renderApp({...bootstrap,seed:PROTOTYPE});
-  // The React profile owns its toast, so remove only a legacy sibling outside main.
+  // Toasts belong inside the React App root.
   document.querySelectorAll('body > #profile-toast').forEach(node=>node.remove());
   if(!document.querySelector('#app-prototype-data')){
     const seed=document.createElement('script');seed.type='application/json';seed.id='app-prototype-data';seed.textContent=safeJSON(PROTOTYPE);main.after(seed);

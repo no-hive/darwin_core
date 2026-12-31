@@ -1,0 +1,71 @@
+# Supported client query surface for schema 1.0.0. Entity fields come from schema.graphql.
+# This is a reviewed contract fixture, not a complete Graph Node introspection export.
+# Validate a deployed endpoint separately with `npm run schema:live` in sdk/.
+scalar BigInt
+scalar Bytes
+input Block_height {
+  hash: Bytes
+  number: Int
+  number_gte: Int
+}
+enum OrderDirection {
+  asc
+  desc
+}
+enum Finding_orderBy {
+  id
+  version
+  name
+  createdAt
+  updatedAt
+}
+enum FindingVersion_orderBy {
+  id
+  version
+  timestamp
+}
+input Finding_filter {
+  id: ID
+  id_gt: ID
+  name_contains_nocase: String
+  author: Bytes
+  journalId: Bytes
+  journalEnabled: Boolean
+  recordType: Int
+  verified: Boolean
+}
+input FindingVersion_filter {
+  finding: String
+  version_gt: Int
+}
+type _Block_ {
+  number: Int!
+  hash: Bytes
+  timestamp: Int
+}
+type _Meta_ {
+  deployment: String!
+  hasIndexingErrors: Boolean!
+  block: _Block_!
+}
+type Query {
+  _meta(block: Block_height): _Meta_
+  finding(id: ID!, block: Block_height): Finding
+  findings(
+    first: Int = 100
+    skip: Int = 0
+    where: Finding_filter
+    orderBy: Finding_orderBy
+    orderDirection: OrderDirection
+    block: Block_height
+  ): [Finding!]!
+  findingVersion(id: ID!, block: Block_height): FindingVersion
+  findingVersions(
+    first: Int = 100
+    skip: Int = 0
+    where: FindingVersion_filter
+    orderBy: FindingVersion_orderBy
+    orderDirection: OrderDirection
+    block: Block_height
+  ): [FindingVersion!]!
+}

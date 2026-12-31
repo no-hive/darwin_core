@@ -20,6 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -32,10 +33,11 @@ jobs:
         with:
           token: ${{ secrets.CHANGELOG_PR_TOKEN }}
           branch: changelog/release-${{ github.event.release.id }}
+          delete-branch: true
           base: main
           add-paths: |
             docs/changelog.mdx
             README.md
           commit-message: 'docs(docs): record release changelog'
-          title: 'docs: update changelog for ${{ github.event.release.tag_name }}'
+          title: 'docs(docs): update changelog for ${{ github.event.release.tag_name }}'
           body: 'Adds the published release to the documentation changelog. Review the release notes and required CI checks before merging.'

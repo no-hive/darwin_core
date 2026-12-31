@@ -4,7 +4,7 @@ import {createOgSpec, OG_WIDTH, OG_HEIGHT} from './og-images.mjs';
 import {canonicalURL} from './routes.mjs';
 
 /**
- * Pure metadata model shared by Astro and the legacy page adapter.
+ * Pure metadata model shared by Astro and the page assembler.
  * @param {{locale:string, route:string, article?:{title:string,dek:string,isoDate?:string,seoTitle?:string,seoDescription?:string,socialTitle?:string,socialMedia?:{file:string,digest:string,id:string,crop:object|null,hotspot:object|null,alt?:string}|null,image?:string,publishedAt?:string,updatedAt?:string}|null, fallbackTitle?:string, description?:string, classes?:string[]}} options
  */
 export function pageMetadata({locale, route, article, fallbackTitle = '', description: sourceDescription, classes = []}) {

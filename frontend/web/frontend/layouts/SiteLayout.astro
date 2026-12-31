@@ -14,8 +14,9 @@ const { locale, route, bodyClass, metadata } = Astro.props;
     <SiteHead metadata={metadata} />
     <link rel="stylesheet" href="/assets/redesign/fonts.css" />
     <link rel="stylesheet" href="/assets/redesign/chrome.css" />
+    <link rel="stylesheet" href="/assets/redesign/typography.css" />
   </head>
-  <body class={bodyClass} data-metrics-endpoint={SITE.metricsEndpoint || undefined}>
+  <body class={`${bodyClass} public-site`} data-metrics-endpoint={SITE.metricsEndpoint || undefined}>
     <SiteHeader />
     <slot />
     <script is:inline src="/metrics.js"></script>

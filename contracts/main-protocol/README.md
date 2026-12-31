@@ -8,7 +8,7 @@ createRecord(bytes8 journalId, bool journalEnabled, string name, bool confidence
     int32 longitudeE6, uint16 quantity, uint8 method)
 ```
 
-Every record starts unverified. The creation event retains the name `RecordUpdated` and inserts `journalEnabled` after `journalId`. The event's final `verified` value is always false.
+Every record starts unverified. Creation emits `RecordUpdated`, including `journalId` and `journalEnabled`. The event's final `verified` value is always false.
 
 - With `journalEnabled=false`, any supplied ID becomes zero. Creation skips both external services and neither verification action is available.
 - With `journalEnabled=true`, any author can submit to any existing DAO. The journal ID equals its DAO ID. Submission implies no endorsement. Score Storage must return a nonzero executor through `getDaoExecutor`.
@@ -32,4 +32,4 @@ Run `forge fmt --check`, `forge build` and `forge test` here. Set `DARWIN_ADMINI
 forge script script/DeployDarwinCoreProtocol.s.sol:DeployDarwinCoreProtocol --rpc-url "$RPC_URL"
 ```
 
-Record the actual registry address and deployment block for the Subgraph. Older deployments retain their own ABI and data. This source change performs no migration.
+Record the actual registry address and deployment block for the Subgraph. Use the v1 ABI and initialize the index from that deployment block.

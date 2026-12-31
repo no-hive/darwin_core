@@ -3,12 +3,14 @@ title: "GraphQL API"
 description: "Connect to an index and query current observations and their history."
 ---
 
-Use GraphQL from any HTTP client or the [TypeScript SDK](/sdk) from your application. Both read the same index of events from one DarwinCoreProtocol contract. Neither requires a wallet. The experimental 0.1.0 source includes a local build configuration. You need a running Subgraph to query records.
+Use GraphQL from any HTTP client or the [TypeScript SDK](/sdk) from your application. Both read the same index of events from one DarwinCoreProtocol contract. Neither requires a wallet. The experimental 1.0.0 source includes a local build configuration. You need a running Subgraph to query records.
 
+
+The [API Reference](/api-reference) lists fields, supported query arguments, filters and index metadata.
 
 ## Which version should I use?
 
-For a map of currently verified sightings, use the latest observation. For a paper about the raven sighting, save the version ID and transaction details. If the team later cancels verification, the map can change while the cited version remains identifiable. The index currently records verification status without the executor address. Use the verification event to check who acted.
+For a map of currently verified sightings, use the latest observation. For a paper about the raven sighting, save the version ID and transaction details. If the team later cancels verification, the map can change while the cited version remains identifiable. Schema 1.0.0 records the event type and the emitted verification executor. Cancellation actor is null because the current cancellation event does not include it; transaction.from may differ from the executor.
 
 ## Connect to an index
 
@@ -132,6 +134,48 @@ query Snapshot($id: ID!) {
 }
 ```
 
-The [entity schema](https://github.com/no-hive/darwin_core/blob/staging/subgraph/schema.graphql) defines stored fields. Inspect the deployed query schema in its playground for generated filters and ordering. Preserve Graph BigInt strings exactly. Coordinates use millionths of a degree. Block timestamps use Unix seconds. Coordinates use WGS 84 (EPSG:4326). `observedAt` is a decimal string of Unix seconds UTC, from zero through the creation block timestamp inclusive. Older deployments need their own ABI and time conventions.
+The [entity schema](https://github.com/no-hive/darwin_core/blob/staging/subgraph/schema.graphql) defines stored fields. Inspect the deployed query schema in its playground for generated filters and ordering. Preserve Graph BigInt strings exactly. Coordinates use millionths of a degree. Block timestamps use Unix seconds. Coordinates use WGS 84 (EPSG:4326). `observedAt` is a decimal string of Unix seconds UTC, from zero through the creation block timestamp inclusive.
 
 Use `journalEnabled` on both observations and versions to distinguish standalone records (false, zero ID) from DAO submissions (true). The ID alone cannot distinguish the modes. Submission does not imply verification.
+
+## Pin an indexed block
+
+For a reproducible export, read `_meta.block.hash` and reuse it for the results
+and metadata of every page. Keep filters unchanged. This freezes an indexed view;
+it does not establish chain finality. A reorg or operator pruning can make it unavailable.
+
+```graphql
+query PinnedSearch($where: Finding_filter!, $first: Int!, $block: Block_height) {
+  _meta(block: $block) { deployment hasIndexingErrors block { number hash timestamp } }
+  findings(where: $where, first: $first, block: $block, orderBy: id, orderDirection: asc) {
+    id observedAt verified latestVersion { id eventType actor blockHash }
+  }
+}
+```
+
+Set `variables.block` to an object with the returned hash. Supply the exact
+`_meta.deployment` value to the SDK's expectedDeployment setting when available.
+
+## Field mapping
+
+| Registry ABI | GraphQL | SDK | App / Darwin Core interpretation |
+| --- | --- | --- | --- |
+| owner | author | author | Observer wallet; recordedBy text is separate |
+| ticker | recordId | recordId | Personal ticker; not a universal occurrenceID |
+| name | name | name | Organism/scientific name text; no taxonomy lookup is enforced |
+| dateAndTime | observedAt | observedAt, decimal seconds | eventDate needs an explicit UTC conversion policy; not milliseconds |
+| latitudeE6 / longitudeE6 | latitudeE6 / longitudeE6 | latitude / longitude, degrees | decimalLatitude / decimalLongitude |
+| recordType | recordType | recordType, number | No enforced mapping to basisOfRecord strings |
+| method | method | method, number | No enforced mapping to samplingProtocol text |
+| IPFSLink | ipfsLink | ipfsLink | Untrusted evidence reference; not automatically a validated CID |
+| journalEnabled / journalId | Same fields | Same fields | Standalone or group journal submission |
+| verified | verified | verified | Executor status; not scientific peer review |
+
+The browser demo and retained REST prototype have separate models. Their local
+IDs, date-only values and evidence labels are not silently converted to onchain records.
+
+## Schema version
+
+SDK and Subgraph v1 use schema 1.0.0. Configure the registry address and its actual
+deployment block before indexing. Event type and actor describe the provenance
+of each indexed snapshot; cancellation has no emitted actor.

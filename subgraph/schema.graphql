@@ -1,44 +1,178 @@
 type Finding @entity(immutable: false) {
+  """
+  Canonical observation or event snapshot ID; see the ID formats below.
+  """
   id: ID!
+  """
+  Personal onchain ticker, preserved as a decimal string.
+  """
   recordId: BigInt!
+  """
+  Observer wallet, lowercase 20-byte hex.
+  """
   author: Bytes!
+  """
+  8-byte journal ID. Interpret together with journalEnabled.
+  """
   journalId: Bytes!
+  """
+  False for standalone observations; true for group journal submissions.
+  """
   journalEnabled: Boolean!
+  """
+  Observer-supplied organism/scientific name; untrusted text.
+  """
   name: String!
+  """
+  Observer-supplied identification confidence; not peer review.
+  """
   confidence: Boolean!
+  """
+  Raw uint8 code (0–255); no basisOfRecord vocabulary is enforced by the contract.
+  """
   recordType: Int!
+  """
+  Untrusted evidence reference. The protocol does not validate or fetch its content.
+  """
   ipfsLink: String!
+  """
+  Unix seconds UTC as a decimal string, no later than creation time.
+  """
   observedAt: BigInt!
+  """
+  WGS 84 latitude in millionths of a degree, −90000000 to 90000000.
+  """
   latitudeE6: Int!
+  """
+  WGS 84 longitude in millionths of a degree, −180000000 to 180000000.
+  """
   longitudeE6: Int!
+  """
+  Observer-supplied uint16 (0–65535); zero is accepted.
+  """
   quantity: Int!
+  """
+  Raw observer-supplied uint8 method code; no vocabulary is enforced.
+  """
   method: Int!
+  """
+  Current journal executor verification flag; not scientific peer review.
+  """
   verified: Boolean!
+  """
+  Per-observation event sequence, starting at 1.
+  """
   version: Int!
+  """
+  Most recent indexed event snapshot, including provenance.
+  """
   latestVersion: FindingVersion!
+  """
+  Creation block time, Unix seconds UTC as a decimal string.
+  """
   createdAt: BigInt!
+  """
+  Most recent event block time, Unix seconds UTC as a decimal string.
+  """
   updatedAt: BigInt!
+  """
+  History relation, ordered explicitly when queried.
+  """
   versions: [FindingVersion!]! @derivedFrom(field: "finding")
 }
+enum ObservationEvent {
+  CREATED
+  VERIFIED
+  VERIFICATION_CANCELLED
+}
+
 type FindingVersion @entity(immutable: true) {
+  """
+  Protocol event that produced this snapshot; immutable within the indexed chain history.
+  """
+  eventType: ObservationEvent!
+  """
+  Owner for creation, emitted verifier for verification, null for cancellation.
+  """
+  actor: Bytes
+  """
+  Canonical observation or event snapshot ID; see the ID formats below.
+  """
   id: ID!
+  """
+  Parent observation identity.
+  """
   finding: Finding!
+  """
+  Per-observation event sequence, starting at 1.
+  """
   version: Int!
+  """
+  8-byte journal ID. Interpret together with journalEnabled.
+  """
   journalId: Bytes!
+  """
+  False for standalone observations; true for group journal submissions.
+  """
   journalEnabled: Boolean!
+  """
+  Observer-supplied organism/scientific name; untrusted text.
+  """
   name: String!
+  """
+  Observer-supplied identification confidence; not peer review.
+  """
   confidence: Boolean!
+  """
+  Raw uint8 code (0–255); no basisOfRecord vocabulary is enforced by the contract.
+  """
   recordType: Int!
+  """
+  Untrusted evidence reference. The protocol does not validate or fetch its content.
+  """
   ipfsLink: String!
+  """
+  Unix seconds UTC as a decimal string, no later than creation time.
+  """
   observedAt: BigInt!
+  """
+  WGS 84 latitude in millionths of a degree, −90000000 to 90000000.
+  """
   latitudeE6: Int!
+  """
+  WGS 84 longitude in millionths of a degree, −180000000 to 180000000.
+  """
   longitudeE6: Int!
+  """
+  Observer-supplied uint16 (0–65535); zero is accepted.
+  """
   quantity: Int!
+  """
+  Raw observer-supplied uint8 method code; no vocabulary is enforced.
+  """
   method: Int!
+  """
+  Current journal executor verification flag; not scientific peer review.
+  """
   verified: Boolean!
+  """
+  32-byte transaction hash.
+  """
   transactionHash: Bytes!
+  """
+  Transaction log position as an exact decimal string.
+  """
   logIndex: BigInt!
+  """
+  Event block number as an exact decimal string.
+  """
   blockNumber: BigInt!
+  """
+  32-byte event block hash; retain for reorg-aware references.
+  """
   blockHash: Bytes!
+  """
+  Event block time, Unix seconds UTC as a decimal string.
+  """
   timestamp: BigInt!
 }

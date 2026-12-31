@@ -6,6 +6,7 @@ import type {
   FindingVersion,
   IndexStatus,
   Provenance,
+  EventType,
 } from "./types.js";
 
 export function object(value: unknown): Record<string, unknown> {
@@ -63,7 +64,10 @@ export function status(value: unknown): IndexStatus {
   };
 }
 function observation(row: Record<string, unknown>) {
-  check(row.journalEnabled || (row.journalId === "0x0000000000000000" && row.verified === false));
+  check(
+    row.journalEnabled ||
+      (row.journalId === "0x0000000000000000" && row.verified === false),
+  );
   const observedAt = unsigned(row.observedAt);
   check(BigInt(observedAt) < 2n ** 64n);
   return {
@@ -101,7 +105,34 @@ function provenance(
     blockNumber: unsigned(row.blockNumber),
     blockHash: bytes(row.blockHash, 32),
     timestamp: utc(row.timestamp),
+    ...eventIdentity(row),
   };
+}
+function eventIdentity(row: Record<string, unknown>): {
+  eventType: EventType;
+  actor: string | null;
+} {
+  const eventType = row.eventType;
+  check(
+    eventType === "CREATED" ||
+      eventType === "VERIFIED" ||
+      eventType === "VERIFICATION_CANCELLED",
+  );
+  const actor = row.actor === null ? null : bytes(row.actor, 20);
+  check(
+    eventType === "VERIFICATION_CANCELLED" ? actor === null : actor !== null,
+  );
+  return { eventType, actor };
+}
+function eventState(row: Record<string, unknown>, author: string) {
+  const event = eventIdentity(row);
+  check(
+    row.eventType === "CREATED"
+      ? row.version === 1 && row.verified === false && event.actor === author
+      : row.version !== 1 &&
+          row.journalEnabled === true &&
+          row.verified === (row.eventType === "VERIFIED"),
+  );
 }
 export function finding(value: unknown, context: Deployment): Finding {
   const row = object(value),
@@ -109,6 +140,15 @@ export function finding(value: unknown, context: Deployment): Finding {
     recordId = unsigned(row.recordId);
   const id = findingId(context, author, recordId);
   check(id === row.id);
+  const latest = object(row.latestVersion);
+  check(BigInt(unsigned(row.observedAt)) <= BigInt(unsigned(row.createdAt)));
+  check(BigInt(unsigned(row.createdAt)) <= BigInt(unsigned(row.updatedAt)));
+  check(row.updatedAt === latest.timestamp);
+  check(row.version !== 1 || row.createdAt === row.updatedAt);
+  eventState(
+    { ...row, eventType: latest.eventType, actor: latest.actor },
+    author,
+  );
   return {
     ...observation(row),
     author,
@@ -126,6 +166,8 @@ export function version(
   const row = object(value),
     parent = object(row.finding);
   check(parent.id === id && parent.author === id.split(":")[3]);
+  check(BigInt(unsigned(row.observedAt)) <= BigInt(unsigned(row.timestamp)));
+  eventState(row, string(parent.author));
   return {
     ...observation(row),
     ...provenance(row, id, context),

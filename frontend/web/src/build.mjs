@@ -12,11 +12,9 @@ import {generateAgentContent} from './lib/agent-content.mjs';
 import {applyFindingWording} from './lib/wording.mjs';
 import {validateArticleTags} from './lib/article-recommendations.mjs';
 import {articles} from './content/articles.mjs';
-import {localizedArticles,contentTags} from './content/article-catalog.mjs';
-import {articleRenderer,appRenderer} from './config/migration.mjs';
+import {localizedArticles,contentTags,publicationRevision} from './content/article-catalog.mjs';
 import {prepareReactApp} from './layouts/react-app.mjs';
 import {pageMetadata} from './lib/page-metadata.mjs';
-import {renderArticle} from './layouts/article.mjs';
 import {newsletter} from './layouts/newsletter.mjs';
 import {localize,preparePage} from './layouts/localize.mjs';
 import {SITE} from './config/site.mjs';
@@ -34,8 +32,6 @@ const faviconLinks=`<link rel="icon" href="/favicon.ico?v=${SITE.faviconVersion}
 async function walk(dir){return(await Promise.all((await readdir(dir,{withFileTypes:true})).map(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]))).flat();}
 async function walkOptional(dir){try{return await walk(dir);}catch(error){if(error.code==='ENOENT' && error.path===dir)return [];throw error;}}
 const routeOf=f=>f.replace(/index\.html$/,'');
-const selectedArticleRenderer=articleRenderer(process.env.DWC_ARTICLE_RENDERER||'legacy');
-const selectedAppRenderer=appRenderer(process.env.DWC_APP_RENDERER||'legacy');
 function resolveURL(value,relative,lang){
  if(/^(#|mailto:|tel:|data:|https?:|\/\/)/.test(value))return value;
  if(/^\/(en|es)\//.test(value))return value;
@@ -46,6 +42,7 @@ function resolveURL(value,relative,lang){
 async function render(html,relative,lang,localized,description){
  const route=routeOf(relative),{document}=parseHTML(html);
  const app=route.startsWith('app/');
+ if(!app)document.body.classList.add('public-site');
  if(description && !document.querySelector('meta[name="description"]')){
    const meta=document.createElement('meta');meta.name='description';meta.content=description;document.head.append(meta);
  }
@@ -60,18 +57,21 @@ async function render(html,relative,lang,localized,description){
  document.querySelectorAll('.lang-menu a').forEach(a=>{a.dataset.language=a.getAttribute('lang');});
  document.querySelectorAll('body > footer, .site-footer').forEach(n=>n.remove());document.body.insertAdjacentHTML('beforeend',renderPublicFooter());
  if(app)prepareAppFooter(document);
- // Replace only the legacy navigation controllers, never feature dictionaries
+ // The shared shell owns the navigation controllers.
  document.querySelectorAll('script[src]').forEach(n=>{
    const src=n.getAttribute('src').split(/[?#]/)[0];
    if(/(?:^|\/)i18n\.js$/.test(src)||/(?:^|\/)assets\/site\.js$/.test(src))n.remove();
  });
  if(app)document.body.insertAdjacentHTML('beforeend','<script defer src="/app-shell.js"></script>');
  document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="/assets/redesign/fonts.css"><link rel="stylesheet" href="/assets/redesign/chrome.css">');
- if(!app)document.body.insertAdjacentHTML('beforeend','<script defer src="/assets/redesign/navigation.js"></script>');
+ if(!app){
+   document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="/assets/redesign/typography.css">');
+   document.body.insertAdjacentHTML('beforeend','<script defer src="/assets/redesign/navigation.js"></script>');
+ }
  localize(document,lang);preparePage(document,lang,route,localized);
  document.querySelector('.site-footer .footer-app-column')?.insertAdjacentHTML('afterend',newsletter(lang,'footer'));
  if(currentArticle)document.querySelector('.article-related')?.insertAdjacentHTML('beforebegin',newsletter(lang));
- if(selectedAppRenderer==='react'&&route.startsWith('app/'))await prepareReactApp(document,lang,route);
+ if(route.startsWith('app/'))await prepareReactApp(document,lang,route);
  applyFindingWording(document,{preserveAppContent:route.startsWith('app/'),preserveMainContent:Boolean(description)});
  document.querySelectorAll('link[rel="stylesheet"]').forEach(n=>{if(/(?:^|\/)style\.css(?:\?|$)/.test(n.getAttribute('href')))n.setAttribute('href',`/style.css?v=${styleVersion}`);});
  applyInitialPaint(document,route);
@@ -79,7 +79,7 @@ async function render(html,relative,lang,localized,description){
  if(SITE.metricsEndpoint)document.body.dataset.metricsEndpoint=SITE.metricsEndpoint;
  for(const n of document.querySelectorAll('[href],[src],[data-image]'))for(const attr of ['href','src','data-image'])if(n.hasAttribute(attr))n.setAttribute(attr,resolveURL(n.getAttribute(attr),relative,lang));
  try { await applyImageDimensions(document,source); } catch (error) { throw new Error(`Image processing failed for ${lang}/${relative}: ${error.message}`, {cause:error}); }
- if(route==='blog/'&&selectedArticleRenderer==='astro')await applyBlogMedia(document,localized,lang);
+ if(route==='blog/')await applyBlogMedia(document,localized,lang);
  document.querySelectorAll('link[rel="canonical"],link[hreflang],meta[name="robots"]').forEach(n=>n.remove());
  document.head.insertAdjacentHTML('beforeend',`<link rel="canonical" href="${url}">${availableLocales.map(l=>`<link rel="alternate" hreflang="${l}" href="${origin}/${l}/${route}">`).join('')}<link rel="alternate" hreflang="x-default" href="${origin}/en/${route}">`);
  if(route.startsWith('app/'))document.head.insertAdjacentHTML('beforeend','<meta name="robots" content="noindex,follow">');
@@ -92,16 +92,16 @@ async function render(html,relative,lang,localized,description){
 await rm(output,{recursive:true,force:true});
 // Source font masters stay in Git; only the WOFF2 assets belong in the deployment.
 await cp(source,output,{recursive:true,filter:file=>{const relative=path.relative(source,file);const first=relative.split(path.sep)[0];return !(['en','es'].includes(first)&&!locales.includes(first))&&! /\.(?:ttf|otf)$/.test(file)&&! /\/blog\/[^/]+\/index\.html$/.test(file);}});
-if(selectedAppRenderer==='react')await cp(path.join(root,'.migration/app/assets'),path.join(output,'assets/app'),{recursive:true});
-if(selectedArticleRenderer==='astro'){
- const media=JSON.parse(await readFile(path.join(root,'.migration/media/manifest.json'),'utf8'));
+await cp(path.join(root,'.build/app/assets'),path.join(output,'assets/app'),{recursive:true});
+{
+ const media=JSON.parse(await readFile(path.join(root,'.build/media/manifest.json'),'utf8'));
  for(const variant of Object.values(media.images).flatMap(image=>image.variants)){
    const target=path.join(output,variant.src);await mkdir(path.dirname(target),{recursive:true});
-   await cp(path.join(root,'.migration/media/files',path.basename(variant.src)),target);
+   await cp(path.join(root,'.build/media/files',path.basename(variant.src)),target);
  }
 }
-if(selectedArticleRenderer==='astro'&&(await readdir(path.join(root,'.migration/astro'))).includes('_astro')){
- await cp(path.join(root,'.migration/astro/_astro'),path.join(output,'_astro'),{recursive:true});
+if((await readdir(path.join(root,'.build/astro'))).includes('_astro')){
+ await cp(path.join(root,'.build/astro/_astro'),path.join(output,'_astro'),{recursive:true});
 }
 const stylesheet=await compileStyles(root);
 await writeFile(path.join(output,'style.css'),stylesheet);
@@ -118,31 +118,30 @@ for(const lang of locales){
  for(const route of prototypeRoutes){if(!files.some(file=>routeOf(path.relative(source,file))===route))urls.push(await render(await readFile(path.join(source,'app/records/index.html'),'utf8'),route+'index.html',lang,localized));}
  for(const article of localized){
    const relative=`blog/${article.slug}/index.html`;
-   if(selectedArticleRenderer==='astro'){
+   {
      const target=path.join(output,lang,relative);
      await mkdir(path.dirname(target),{recursive:true});
-     const html=await readFile(path.join(root,'.migration/astro',lang,relative),'utf8');
+     const html=await readFile(path.join(root,'.build/astro',lang,relative),'utf8');
      const {document}=parseHTML(html);
      document.querySelector('.article-related')?.insertAdjacentHTML('beforebegin',newsletter(lang));
      await writeFile(target,'<!doctype html>\n'+document.documentElement.outerHTML);
      const model=pageMetadata({locale:lang,route:routeOf(relative),article,classes:['article-page']});
      urls.push(model.url);ogImages.push(model.spec);
-   }else urls.push(await render(renderArticle(article,localized,lang),relative,lang,localized));
+   }
  }
 }
 renderOgImages(ogImages,root,output);
 // Remove source-only unlocalized templates while retaining adjacent JS/assets.
-// The only entry-point redirects are explicitly listed in config/redirects.mjs.
+// The only entry-point redirects are explicitly listed in config/entry-routes.mjs.
 for(const file of files)await rm(path.join(output,path.relative(source,file)),{force:true});
 const publicUrls = urls.filter(url => indexable(new URL(url).pathname));
 const publishedArticles = locales.flatMap(locale => localizedArticles(locale));
 const modified = new Map(publishedArticles.map(a => ['/' + a.locale + '/blog/' + a.slug + '/', a.updatedAt || a.publishedAt]));
-const previous = process.env.DWC_PREVIOUS_PUBLICATION ? JSON.parse(await readFile(process.env.DWC_PREVIOUS_PUBLICATION,'utf8')) : {};
-const state = publication(publishedArticles, previous);
-state.revision = process.env.DWC_PUBLICATION_REVISION || null;
+const state = publication(publishedArticles);
+state.revision = process.env.DWC_PUBLICATION_REVISION || publicationRevision();
 await writeFile(path.join(output,'publication.json'),JSON.stringify(state));
 await generateAgentContent({output,origin,urls:publicUrls});
 await writeFile(path.join(output,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 await writeFile(path.join(output,'sitemap.xml'),sitemap(publicUrls,origin,modified));
 console.log(`Built ${urls.length} localized pages from shared layouts.`);
-await finalizeDeliveryAssets(root,output,{appRenderer:selectedAppRenderer});
+await finalizeDeliveryAssets(root,output);

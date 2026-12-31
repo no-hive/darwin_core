@@ -1,4 +1,4 @@
-import {REDIRECTS} from './config/redirects.mjs';
+import {ENTRY_ROUTES} from './config/entry-routes.mjs';
 
 function wantsMarkdown(accept) {
   const weights = new Map();
@@ -21,18 +21,13 @@ async function serve(request, env) {
   const url = new URL(request.url);
   const route = url.pathname;
   const key = route.endsWith('/') ? route : route + '/';
-  if (Object.hasOwn(REDIRECTS,key)) return redirect(REDIRECTS[key],url);
+  if (Object.hasOwn(ENTRY_ROUTES,key)) return redirect(ENTRY_ROUTES[key],url);
   const explicit = route.endsWith('.md');
   const markdown = explicit || wantsMarkdown(request.headers.get('accept'));
   const home = route === '/en/';
   const page = home || /^\/(en|es)\/(?!app\/)[a-zA-Z0-9_/-]+\/$/.test(route);
   const twin = home ? '/en/index.md' : route.slice(0,-1) + '.md';
   let response = await ASSETS.fetch(request);
-  if (response.status === 404 && /^\/(en|es)\/blog\/[\w-]+\/?$/.test(route)) {
-    const state = await ASSETS.fetch(new URL('/publication.json',url));
-    const target = state.ok && (await state.json()).redirects?.[key];
-    if (target && /^\/(en|es)\/blog\/[\w-]+\/$/.test(target)) return redirect(target,url);
-  }
   if (response.ok && page && markdown) {
     const alternate = new URL(url);
     alternate.pathname = twin;
@@ -52,7 +47,7 @@ async function serve(request, env) {
   }
   if (response.ok && (explicit || (page && markdown))) headers.set('Content-Type','text/markdown; charset=utf-8');
   if (route === '/llms.txt') headers.set('Content-Type','text/plain; charset=utf-8');
-  if (route === '/publication.json') headers.set('Cache-Control','no-store');
+  if (route === '/publication.json' || route === '/build-info.json') headers.set('Cache-Control','no-store');
   return new Response(response.body,{status:response.status,headers});
 }
 export default {

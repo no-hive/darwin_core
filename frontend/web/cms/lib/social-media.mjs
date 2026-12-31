@@ -41,7 +41,7 @@ async function download(url) {
 
 export function createSocialMediaCache(root, {projectId, dataset}) {
   const builder = createImageUrlBuilder({projectId, dataset});
-  const directory = path.join(root, '.migration/og/media');
+  const directory = path.join(root, '.build/og/media');
   const pending = new Map();
 
   async function cachedImage(url) {

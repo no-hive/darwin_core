@@ -1,0 +1,4154 @@
+{
+  "schema": 1,
+  "source": "sanity",
+  "perspective": "published",
+  "projectId": "0ypa3y83",
+  "dataset": "production",
+  "catalogs": {
+    "en": [
+      {
+        "documentId": "mvafy5273HKycRctDDXCaI",
+        "id": "mvafy5273HKycRctDDXCaI",
+        "locale": "en",
+        "slug": "research-contributor-credit-beyond-authorship",
+        "title": "How to Credit Research Contributors",
+        "dek": "Make research contributions visible through specific roles, evidence and consent, while keeping authorship, compensation and reputation decisions distinct.",
+        "type": "Article",
+        "section": "blockchain",
+        "tags": [
+          "desci",
+          "provenance",
+          "open-science"
+        ],
+        "isoDate": "2026-11-25",
+        "publishedAt": "2026-11-25T00:00:00Z",
+        "updatedAt": "2026-12-28T21:26:41Z",
+        "kicker": "",
+        "coverCaption": "",
+        "sortOrder": 6,
+        "date": "11-25-26",
+        "image": "https://cdn.sanity.io/images/0ypa3y83/production/d618d6f6ae596100596a931dbc375d88d413276b-1254x1254.webp",
+        "alt": "Hands holding plants, rendered in green character cells.",
+        "width": 1254,
+        "height": 1254,
+        "seoTitle": "Research Contributor Credit Beyond the Author List",
+        "seoDescription": "Make research contributions visible through specific roles, evidence and consent, while keeping authorship, compensation and reputation decisions distinct.",
+        "socialTitle": "",
+        "sources": [
+          {
+            "_key": "source-0",
+            "_type": "source",
+            "label": "NISO CRediT: Contributor Roles",
+            "url": "https://credit.niso.org/contributor-roles/"
+          },
+          {
+            "_key": "source-1",
+            "_type": "source",
+            "label": "Center for Open Science: Open Science",
+            "url": "https://www.cos.io/open-science"
+          }
+        ],
+        "blocks": [],
+        "body": [
+          {
+            "_key": "section-1-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "The paper is not the whole project"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-1-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "A research output can depend on a technician who keeps equipment reliable, a contributor who curates observations and a developer who fixes an analysis script. A short author list may communicate little about those different responsibilities. For a community science project, this becomes especially important when people contribute intermittently or across organisational boundaries. A useful credit record should help readers understand who did what and whom to contact about a particular part of the work, without assuming that contribution can be reduced to a single ranking."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-2-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Use a vocabulary with a purpose"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-2-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "NISO's CRediT taxonomy provides a structured way to describe research contribution roles. Its purpose includes transparency and accountability, and it does not itself determine who qualifies for authorship. This distinction matters for an application design. A role label can improve attribution without resolving compensation, intellectual ownership or journal-specific author requirements. A community should publish what its labels mean and avoid presenting them as universal credentials. Contributors also need a route to report that a role has been omitted or assigned inaccurately."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-3-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Record the work near the work"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-3-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Imagine a project that imports field observations from handwritten notebooks. One person transcribes entries, another checks coordinates and a third develops a validation script. Each contribution can be linked to the relevant release or task rather than attached vaguely to the whole project. The record should describe scope and dates in language people can understand. A link to a reviewed change, curation log or approved deliverable gives context. It should not require every helpful interaction to become a permanent public activity trace."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-4-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Consent and corrections belong in the flow"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-4-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "A contributor may prefer a chosen public name or may not want a particular affiliation exposed. Before publishing attribution, a project should let the person confirm the description and identity information. Disagreements need a clear review route, especially when a supervisor or funder has more organisational power. Corrections should preserve enough history to explain a change without unnecessarily retaining sensitive material. In practical terms, claiming a contribution and approving the final public wording are separate actions that an interface can make explicit."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-5-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Do not convert every role into a score"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-5-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "A maintainer who prevents a failure may produce fewer visible changes than someone who submits many small edits. Field preparation, mentoring and difficult quality checks can be similarly hard to count. Automatically converting contribution labels into points would import assumptions about value that deserve open discussion. If a community uses credit in funding or governance decisions, it should explain those rules separately. The same role can require very different effort across projects, and a permanent scoreboard can discourage collaboration or inflate low-value activity."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-6-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Make attribution portable and useful"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-6-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "For Darwin Core Protocol, a practical contribution record could connect a person, a specific output, a defined role and an evidence link, with an appropriate permission model. Exports should retain the meaning of the fields so another project can interpret them. Open-science practice supports making research processes understandable; contribution records can help when they reflect real work. Start with a small vocabulary and a reliable correction process. The aim is attribution that people can trust, rather than a more elaborate mechanism for competing over visibility."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-heading-text",
+                "_type": "span",
+                "marks": [],
+                "text": "An example contribution record"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "local-practical-example-intro",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-intro-text",
+                "_type": "span",
+                "marks": [],
+                "text": "Imagine three people preparing a public dataset. The following fictional records show how a project could describe contributions without turning them into a score or making an authorship decision."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-table",
+            "_type": "table",
+            "firstRowHeader": true,
+            "rows": [
+              {
+                "_key": "local-practical-example-row-0",
+                "_type": "row",
+                "cells": [
+                  "Contributor",
+                  "Contribution",
+                  "Evidence and review"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-1",
+                "_type": "row",
+                "cells": [
+                  "Field observer",
+                  "Collected and documented observations",
+                  "Field log linked to the dataset release"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-2",
+                "_type": "row",
+                "cells": [
+                  "Data curator",
+                  "Checked coordinates and documented corrections",
+                  "Reviewed correction log"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-3",
+                "_type": "row",
+                "cells": [
+                  "Software contributor",
+                  "Prepared a validation script",
+                  "Reviewed code change and version"
+                ]
+              }
+            ]
+          },
+          {
+            "_key": "local-practical-example-note",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-note-text",
+                "_type": "span",
+                "marks": [],
+                "text": "These labels describe a proposed local record, not formal CRediT classifications. Ask contributors to review the wording, public name and evidence before publication. If using CRediT, choose the official role that fits the work and follow the relevant publication’s authorship policy."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-more-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-more-heading-text",
+                "_type": "span",
+                "marks": [],
+                "text": "Continue reading"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "local-practical-example-links",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-links-label-0",
+                "_type": "span",
+                "marks": [
+                  "local-practical-example-links-link-0"
+                ],
+                "text": "From observation to evidence"
+              },
+              {
+                "_key": "local-practical-example-links-separator-1",
+                "_type": "span",
+                "marks": [],
+                "text": " · "
+              },
+              {
+                "_key": "local-practical-example-links-label-1",
+                "_type": "span",
+                "marks": [
+                  "local-practical-example-links-link-1"
+                ],
+                "text": "Maintaining a biodiversity data commons"
+              }
+            ],
+            "markDefs": [
+              {
+                "_key": "local-practical-example-links-link-0",
+                "_type": "link",
+                "href": "/en/blog/citizen-science-biodiversity-data/"
+              },
+              {
+                "_key": "local-practical-example-links-link-1",
+                "_type": "link",
+                "href": "/en/blog/biodiversity-data-commons-desci/"
+              }
+            ],
+            "style": "normal"
+          }
+        ],
+        "relatedArticles": [
+          "mvafy5273HKycRctDDXQBR",
+          "6bEBCy4npA01ry5YGzazhm"
+        ],
+        "socialMedia": null
+      },
+      {
+        "documentId": "BggMXm3bIOz9quqe6YPxc1",
+        "id": "BggMXm3bIOz9quqe6YPxc1",
+        "locale": "en",
+        "slug": "ipfs-research-data-persistence",
+        "title": "IPFS for Research Data: Preserving Access",
+        "dek": "Understand content addressing, pinning and retrieval so an IPFS research archive has an actual preservation plan rather than only a durable-looking link.",
+        "type": "Article",
+        "section": "blockchain",
+        "tags": [
+          "desci",
+          "provenance",
+          "interoperability"
+        ],
+        "isoDate": "2026-11-25",
+        "publishedAt": "2026-11-25T00:00:00Z",
+        "updatedAt": "2026-12-28T21:26:41Z",
+        "kicker": "",
+        "coverCaption": "",
+        "sortOrder": 7,
+        "date": "11-25-26",
+        "image": "https://cdn.sanity.io/images/0ypa3y83/production/e1a659deb9114a85af9c0ef899abc312813fc09f-1254x1254.webp",
+        "alt": "A forest with shafts of light, rendered as a blue character-cell mosaic.",
+        "width": 1254,
+        "height": 1254,
+        "seoTitle": "IPFS for Research Data: A Content Identifier Is Not a Preservation Plan",
+        "seoDescription": "Understand content addressing, pinning and retrieval so an IPFS research archive has an actual preservation plan rather than only a durable-looking link.",
+        "socialTitle": "",
+        "sources": [
+          {
+            "_key": "source-0",
+            "_type": "source",
+            "label": "IPFS: Content Identifiers",
+            "url": "https://docs.ipfs.tech/concepts/content-addressing/"
+          },
+          {
+            "_key": "source-1",
+            "_type": "source",
+            "label": "IPFS: Persistence",
+            "url": "https://docs.ipfs.tech/concepts/persistence/"
+          }
+        ],
+        "blocks": [],
+        "body": [
+          {
+            "_key": "section-1-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Identify the material precisely"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-1-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "A research team may want to cite the exact dataset used in an analysis rather than whatever happens to be available at a changing web address. IPFS content identifiers can help distinguish a particular content representation. This is useful when a corrected release appears later and readers need to compare versions. The identifier addresses one important question: which material is being referenced? Other questions remain, including who prepared the data, whether sharing is permitted and where a future reader can retrieve a complete usable copy."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-2-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Understand what a CID represents"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-2-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "IPFS documentation explains that a CID includes content-addressing information and is not generally identical to a conventional whole-file checksum. Files can be split into blocks and represented through a linked structure. Choices about that representation can affect the resulting identifier. A scientific archive should therefore document its packaging and import process, especially when independently reproducing identifiers matters. Recording a release manifest, file-level checksums and relevant tool settings can make verification easier for people who work outside the original team's storage environment."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-3-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Availability requires somebody to store it"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-3-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "The IPFS network does not make every published file permanently available by default. Nodes may cache content they retrieve, and finite storage means cached material can be removed through garbage collection. Pinning is a mechanism for retaining selected content on a node, but the operator must still keep the node and its storage functioning. A project that publishes a CID should identify who accepts the preservation responsibility. The relevant promise is an operational commitment with resources behind it, rather than permanence inferred from the identifier."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-4-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Design a small preservation agreement"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-4-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Imagine a community releasing microscopy images with an analysis notebook. It could arrange for two independently operated storage copies, a conventional repository deposit and a documented handover contact. The agreement should specify which release is retained, how long support is funded and who responds if retrieval fails. Sensitive data may need a different architecture altogether; public content-addressed distribution is not an access-control policy. Before uploading, the team should establish that the intended material can be shared and understand the consequences of distributing copies beyond one administrator's control."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-5-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Test retrieval from a reader’s position"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-5-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "A storage dashboard showing a healthy service is not the same as a complete download test. Periodically retrieve the release through an independent route, verify expected files and try opening the analysis instructions on a clean environment. Record failures and repair actions. Large archives may require sampling strategies and scheduled full checks according to their resources, but those limits should be stated. Gateway convenience also deserves attention: users need an alternative retrieval path if the familiar web gateway is unavailable or changes its service."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-6-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Keep versions and responsibilities connected"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-6-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "When a dataset changes, publish a clear relationship between the earlier release and its replacement. Explain whether the change fixes an error, adds observations or alters processing. For Darwin Core Protocol, a useful record could connect the CID, release metadata, licence, preservation contacts and last retrieval check. This makes content addressing part of an evidence and stewardship workflow. The strongest archive is one whose operators can demonstrate retrieval and succession, and whose readers can tell exactly which version supports a scientific claim."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-heading-text",
+                "_type": "span",
+                "marks": [],
+                "text": "A release and retrieval checklist"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "local-practical-example-intro",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-intro-text",
+                "_type": "span",
+                "marks": [],
+                "text": "A fictional research team deposits a dataset and notebook. This example records the work needed to make the release understandable and retrievable."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-table",
+            "_type": "table",
+            "firstRowHeader": true,
+            "rows": [
+              {
+                "_key": "local-practical-example-row-0",
+                "_type": "row",
+                "cells": [
+                  "Record",
+                  "What the team keeps"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-1",
+                "_type": "row",
+                "cells": [
+                  "Release",
+                  "A version identifier, release date and description of the files"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-2",
+                "_type": "row",
+                "cells": [
+                  "Content identifier",
+                  "The CID together with the import and packaging method"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-3",
+                "_type": "row",
+                "cells": [
+                  "Verification",
+                  "A file manifest and checksums for an independently downloaded copy"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-4",
+                "_type": "row",
+                "cells": [
+                  "Preservation",
+                  "Responsible operators, independent copies, retention period and contact"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-5",
+                "_type": "row",
+                "cells": [
+                  "Retrieval test",
+                  "Date, retrieval route, result and action taken if a check fails"
+                ]
+              }
+            ]
+          },
+          {
+            "_key": "local-practical-example-note",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-note-text",
+                "_type": "span",
+                "marks": [],
+                "text": "A CID identifies a content representation; it does not fund storage or guarantee future availability. Document an alternative repository or retrieval route and review whether the data can be shared before distribution."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-more-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-more-heading-text",
+                "_type": "span",
+                "marks": [],
+                "text": "Continue reading"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "local-practical-example-links",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-links-label-0",
+                "_type": "span",
+                "marks": [
+                  "local-practical-example-links-link-0"
+                ],
+                "text": "Prepare data for a release"
+              },
+              {
+                "_key": "local-practical-example-links-separator-1",
+                "_type": "span",
+                "marks": [],
+                "text": " · "
+              },
+              {
+                "_key": "local-practical-example-links-label-1",
+                "_type": "span",
+                "marks": [
+                  "local-practical-example-links-link-1"
+                ],
+                "text": "Care for shared data infrastructure"
+              }
+            ],
+            "markDefs": [
+              {
+                "_key": "local-practical-example-links-link-0",
+                "_type": "link",
+                "href": "/en/blog/prepare-biodiversity-csv-darwin-core/"
+              },
+              {
+                "_key": "local-practical-example-links-link-1",
+                "_type": "link",
+                "href": "/en/blog/biodiversity-data-commons-desci/"
+              }
+            ],
+            "style": "normal"
+          }
+        ],
+        "relatedArticles": [
+          "6bEBCy4npA01ry5YGzaqsO",
+          "6bEBCy4npA01ry5YGzazhm"
+        ],
+        "socialMedia": null
+      },
+      {
+        "documentId": "6bEBCy4npA01ry5YGzaqsO",
+        "id": "6bEBCy4npA01ry5YGzaqsO",
+        "locale": "en",
+        "slug": "prepare-biodiversity-csv-darwin-core",
+        "title": "How to Prepare CSV Data for Darwin Core",
+        "dek": "Clean headers, preserve identifiers and map your spreadsheet to Darwin Core with a practical workflow for publishing biodiversity data.",
+        "type": "Guide",
+        "section": "tools",
+        "tags": [
+          "darwin-core",
+          "data-standards",
+          "interoperability"
+        ],
+        "isoDate": "2026-11-22",
+        "publishedAt": "2026-11-22T00:00:00Z",
+        "updatedAt": "2026-12-28T21:26:41Z",
+        "kicker": "",
+        "coverCaption": "",
+        "sortOrder": 20,
+        "date": "11-22-26",
+        "image": "https://cdn.sanity.io/images/0ypa3y83/production/e0ab7f7b253f272218883d68327eb173706fb968-1254x1254.webp",
+        "alt": "A green fern dissolving into aligned data cells on a dark forest background.",
+        "width": 1254,
+        "height": 1254,
+        "seoTitle": "How to Prepare Biodiversity CSV Data for Darwin Core",
+        "seoDescription": "Clean headers, preserve identifiers and map your spreadsheet to Darwin Core with a practical workflow for publishing biodiversity data.",
+        "socialTitle": "",
+        "sources": [
+          {
+            "_key": "source-0",
+            "_type": "source",
+            "label": "TDWG — Darwin Core Quick Reference Guide",
+            "url": "https://dwc.tdwg.org/terms/"
+          },
+          {
+            "_key": "source-1",
+            "_type": "source",
+            "label": "GBIF — Data quality recommendations",
+            "url": "https://techdocs.gbif.org/en/data-publishing/data-quality-recommendations"
+          }
+        ],
+        "blocks": [],
+        "body": [
+          {
+            "_key": "section-1-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Start with the meaning of each row"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-1-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Preparing a biodiversity CSV starts with a modelling decision: what does one row describe? In an occurrence table, it normally describes evidence of a taxon at a place and time. A species checklist and a sampling-event table answer different questions. Write a one-sentence description of your table before changing any headers. Darwin Core is the biodiversity standard maintained by TDWG; Darwin Core Protocol is our project, not the organization that maintains that standard. A tidy spreadsheet alone does not establish compatibility with a publishing destination."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-2-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Keep an untouched source export"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-2-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Save the original workbook and export a separate working CSV. Give both files an explicit version name, and keep a short transformation log next to them. Our recommended log has the input filename, output filename, date, operator and reason for each change. This makes a corrected coordinate or renamed column explainable later. Keep identifiers as text when importing into a spreadsheet: leading zeroes and long numeric-looking strings may otherwise change before your cleaning workflow even begins."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-3-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Create a column mapping before renaming"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-3-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Make a small mapping table with four columns: source header, intended meaning, destination term and unresolved questions. For example, a source column called species may map to scientificName if it contains scientific names. A column called date needs investigation: it could describe collection, identification, digitization or upload. Do not map a convenient label to a term until the underlying meaning agrees. Keep useful source fields in your working copy even when they are not part of the first public export."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-4-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Handle CSV structure deliberately"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-4-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Use a consistent encoding, such as UTF-8, and tell the receiving software whether fields are separated by commas, tabs or another delimiter. A locality containing a comma must remain one field. Check quotations, embedded line breaks and accented names by reopening the exported file in a plain-text editor as well as a spreadsheet. Do not assume a file with a .csv extension has the delimiter your next tool expects. Treat blank values consistently and document any source-specific missing-value codes."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-5-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Validate relationships as well as cells"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-5-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Begin with stable identifiers, dates, names, evidence type and location. Then look across fields: does the country agree with the coordinates, does a date range run in the right direction, and do repeated identifiers describe the same occurrence? Use destination-specific publishing guidance to decide which fields are mandatory. The GBIF recommendations linked below distinguish dataset classes and publishing contexts; they should not be replaced by a universal checklist copied from an unrelated workflow. Keep questionable rows in a review queue instead of silently dropping them."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-6-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Use a small release rehearsal"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-6-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Before sending a large export, make an illustrative ten-row rehearsal containing an ordinary observation, a missing date, an accented locality, a repeated identifier and a location with uncertainty. Walk each row through your chosen conversion and validation process. Compare the result with the source and note every automatic interpretation. Once those cases behave as intended, apply the same documented process to the full dataset. This is a proposed quality-control exercise, not a claim that ten rows can certify a collection."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-7-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "What should accompany the final CSV?"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-7-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Include a field mapping, a brief dataset description, contact details, reuse terms and a list of unresolved limitations. Record how many rows entered and left each transformation and explain any exclusions. Preserve the source export so that another curator can revisit your decisions. In the Darwin Core Protocol blog, the companion guides on occurrenceID, dates and coordinate uncertainty break down the most common review steps. The useful deliverable is a dataset someone else can understand, rather than a spreadsheet that merely opens without an error."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-heading-text",
+                "_type": "span",
+                "marks": [],
+                "text": "A small mapping example"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "local-practical-example-intro",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-intro-text",
+                "_type": "span",
+                "marks": [],
+                "text": "Suppose one row in a source spreadsheet describes one observation. First confirm what each source column means with the person who collected it. This fictional example uses a period-only date to avoid inventing a day."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-table",
+            "_type": "table",
+            "firstRowHeader": true,
+            "rows": [
+              {
+                "_key": "local-practical-example-row-0",
+                "_type": "row",
+                "cells": [
+                  "Source column",
+                  "Source value",
+                  "Darwin Core term",
+                  "Exported value"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-1",
+                "_type": "row",
+                "cells": [
+                  "record_id",
+                  "obs-0042",
+                  "occurrenceID",
+                  "obs-0042"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-2",
+                "_type": "row",
+                "cells": [
+                  "species",
+                  "Poa annua",
+                  "scientificName",
+                  "Poa annua"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-3",
+                "_type": "row",
+                "cells": [
+                  "survey_date",
+                  "2026-05",
+                  "eventDate",
+                  "2026-05"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-4",
+                "_type": "row",
+                "cells": [
+                  "lat",
+                  "45.26",
+                  "decimalLatitude",
+                  "45.26"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-5",
+                "_type": "row",
+                "cells": [
+                  "lon",
+                  "19.85",
+                  "decimalLongitude",
+                  "19.85"
+                ]
+              }
+            ]
+          },
+          {
+            "_key": "local-practical-example-note",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-note-text",
+                "_type": "span",
+                "marks": [],
+                "text": "A corresponding CSV header is occurrenceID,scientificName,eventDate,decimalLatitude,decimalLongitude. Preserve the identifier as text, verify the coordinate reference system, and keep an untouched source. The table is a mapping example, not a complete publishing template."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-more-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-more-heading-text",
+                "_type": "span",
+                "marks": [],
+                "text": "Continue reading"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "local-practical-example-links",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-links-label-0",
+                "_type": "span",
+                "marks": [
+                  "local-practical-example-links-link-0"
+                ],
+                "text": "Learn what Darwin Core describes"
+              },
+              {
+                "_key": "local-practical-example-links-separator-1",
+                "_type": "span",
+                "marks": [],
+                "text": " · "
+              },
+              {
+                "_key": "local-practical-example-links-label-1",
+                "_type": "span",
+                "marks": [
+                  "local-practical-example-links-link-1"
+                ],
+                "text": "Review dates and intervals"
+              }
+            ],
+            "markDefs": [
+              {
+                "_key": "local-practical-example-links-link-0",
+                "_type": "link",
+                "href": "/en/blog/what-is-darwin-core-standard/"
+              },
+              {
+                "_key": "local-practical-example-links-link-1",
+                "_type": "link",
+                "href": "/en/blog/darwin-core-event-date-format/"
+              }
+            ],
+            "style": "normal"
+          }
+        ],
+        "relatedArticles": [
+          "BggMXm3bIOz9quqe6YPzjd",
+          "6bEBCy4npA01ry5YGzas7U"
+        ],
+        "socialMedia": null
+      },
+      {
+        "documentId": "6bEBCy4npA01ry5YGzas7U",
+        "id": "6bEBCy4npA01ry5YGzas7U",
+        "locale": "en",
+        "slug": "darwin-core-event-date-format",
+        "title": "Darwin Core Dates: Formats and Ranges",
+        "dek": "Prepare eventDate values without inventing precision. Work through ambiguous dates, intervals, verbatim values and a practical review workflow.",
+        "type": "Guide",
+        "section": "tools",
+        "tags": [
+          "darwin-core",
+          "data-standards",
+          "field-notes"
+        ],
+        "isoDate": "2026-11-22",
+        "publishedAt": "2026-11-22T00:00:00Z",
+        "updatedAt": "2026-12-28T21:26:41Z",
+        "kicker": "",
+        "coverCaption": "",
+        "sortOrder": 23,
+        "date": "11-22-26",
+        "image": "https://cdn.sanity.io/images/0ypa3y83/production/6b1a336f7d1794783e5f8bd776df20b8e9118e54-1254x1254.webp",
+        "alt": "An orange nautilus spiral becoming alternating light and dark time segments.",
+        "width": 1254,
+        "height": 1254,
+        "seoTitle": "Darwin Core eventDate: Dates, Ranges and Missing Detail",
+        "seoDescription": "Prepare eventDate values without inventing precision. Work through ambiguous dates, intervals, verbatim values and a practical review workflow.",
+        "socialTitle": "",
+        "sources": [
+          {
+            "_key": "source-0",
+            "_type": "source",
+            "label": "TDWG — Darwin Core Quick Reference Guide",
+            "url": "https://dwc.tdwg.org/terms/"
+          },
+          {
+            "_key": "source-1",
+            "_type": "source",
+            "label": "GBIF — Data quality recommendations",
+            "url": "https://techdocs.gbif.org/en/data-publishing/data-quality-recommendations"
+          }
+        ],
+        "blocks": [],
+        "body": [
+          {
+            "_key": "section-1-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Use the date of the biological event"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-1-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Darwin Core eventDate concerns the event associated with the occurrence. It should not automatically inherit the day a spreadsheet was uploaded or a specimen was digitized. Before normalizing dates, identify what each source column actually describes. A collection date, an identification date and a transcription date can all be useful, but they answer different questions. If the source is unclear, flag the meaning for review instead of making the export look complete with an unrelated date."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-2-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Prefer an unambiguous representation"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-2-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "A complete calendar date can be written in year-month-day form, such as 2024-07-16. Darwin Core’s term guidance accommodates ISO 8601 representations, including ranges. The important preparation step is to preserve the information that exists without inventing the information that does not. Keep the original expression in verbatimEventDate when appropriate. A normalized value and a source expression can coexist; one makes machine processing easier, while the other helps explain the interpretation."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-3-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Do not guess the locale of a date"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-3-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "The illustrative value 04/05/2024 could mean 4 May or April 5. A conversion script cannot resolve that ambiguity by looking at the string alone. Review the source’s documented convention, neighbouring entries and collection context. If you establish the meaning, write down the rule and apply it only to the source material it covers. If you cannot establish it, retain the source expression and flag the row. Bulk conversion based on a workstation’s regional setting is a poor substitute for evidence."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-4-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Represent intervals rather than fake endpoints"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-4-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "An illustrative survey conducted from 16 to 18 July 2024 may be represented as 2024-07-16/2024-07-18 when the receiving workflow supports that interval. It does not mean the organism was observed at every moment of those days. Check that the end is not earlier than the start, and distinguish a survey duration from a single occurrence’s known timing. If the source only identifies a month or a year, do not fill in January 1 or the first of the month as an actual observation day."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-5-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Watch for spreadsheet transformations"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-5-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Before exporting, inspect both displayed dates and their underlying cell values. A spreadsheet may display a formatted date while storing a serial number, or may reinterpret a text string during import. Export a small working sample and reopen the raw file in a text editor. Check leap days, leading zeroes, missing values and ranges. Our recommendation is to keep an untouched source copy alongside the normalized output so that any interpretation remains reversible."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-6-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Review time separately when needed"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-6-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "If exact time is relevant, confirm its source, timezone context and relationship to the date. Midnight inserted by software should not become evidence that an event occurred at midnight. Avoid converting between local time and UTC without the information required to do so. For historical material, a carefully preserved date expression can be more useful than a precise timestamp reconstructed from assumptions. State the limitations in your dataset documentation so that downstream users do not infer unsupported temporal detail."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-7-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Make date cleaning reproducible"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-7-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Keep a date-review table containing the occurrence identifier, source expression, normalized value, rule and review outcome. Group genuinely ambiguous cases for a curator rather than forcing every row through the same parser. Before release, compare the earliest and latest dates with the collection’s scope and inspect unusual values individually. These are suggested workflow checks, not a promise that a parser can establish historical truth. Good normalization improves interpretation while leaving the source evidence available."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-heading-text",
+                "_type": "span",
+                "marks": [],
+                "text": "Examples for a review queue"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "local-practical-example-intro",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-intro-text",
+                "_type": "span",
+                "marks": [],
+                "text": "The following fictional inputs show how a curator might document the precision and ambiguity of a date before export."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-table",
+            "_type": "table",
+            "firstRowHeader": true,
+            "rows": [
+              {
+                "_key": "local-practical-example-row-0",
+                "_type": "row",
+                "cells": [
+                  "Source value",
+                  "Possible eventDate",
+                  "Decision"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-1",
+                "_type": "row",
+                "cells": [
+                  "2026-05-14",
+                  "2026-05-14",
+                  "A specific day, if the source confirms it"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-2",
+                "_type": "row",
+                "cells": [
+                  "May 2026",
+                  "2026-05",
+                  "A month without an invented day"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-3",
+                "_type": "row",
+                "cells": [
+                  "2026-05-14 to 2026-05-16",
+                  "2026-05-14/2026-05-16",
+                  "An interval, if both endpoints are known"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-4",
+                "_type": "row",
+                "cells": [
+                  "03/04/2026",
+                  "Review required",
+                  "Could mean 3 April or 4 March"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-5",
+                "_type": "row",
+                "cells": [
+                  "Unknown",
+                  "Blank",
+                  "Do not substitute the import date"
+                ]
+              }
+            ]
+          },
+          {
+            "_key": "local-practical-example-note",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-note-text",
+                "_type": "span",
+                "marks": [],
+                "text": "Record the original value and the reason for each decision. Confirm the accepted precision and interval syntax with the destination and the Darwin Core term guidance before publishing."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-more-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-more-heading-text",
+                "_type": "span",
+                "marks": [],
+                "text": "Continue reading"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "local-practical-example-links",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-links-label-0",
+                "_type": "span",
+                "marks": [
+                  "local-practical-example-links-link-0"
+                ],
+                "text": "Prepare a biodiversity CSV"
+              },
+              {
+                "_key": "local-practical-example-links-separator-1",
+                "_type": "span",
+                "marks": [],
+                "text": " · "
+              },
+              {
+                "_key": "local-practical-example-links-label-1",
+                "_type": "span",
+                "marks": [
+                  "local-practical-example-links-link-1"
+                ],
+                "text": "Review possible duplicates"
+              }
+            ],
+            "markDefs": [
+              {
+                "_key": "local-practical-example-links-link-0",
+                "_type": "link",
+                "href": "/en/blog/prepare-biodiversity-csv-darwin-core/"
+              },
+              {
+                "_key": "local-practical-example-links-link-1",
+                "_type": "link",
+                "href": "/en/blog/biodiversity-data-deduplication/"
+              }
+            ],
+            "style": "normal"
+          }
+        ],
+        "relatedArticles": [
+          "6bEBCy4npA01ry5YGzaqsO",
+          "mvafy5273HKycRctDDXIcZ"
+        ],
+        "socialMedia": null
+      },
+      {
+        "documentId": "mvafy5273HKycRctDDXIcZ",
+        "id": "mvafy5273HKycRctDDXIcZ",
+        "locale": "en",
+        "slug": "biodiversity-data-deduplication",
+        "title": "How to Find Duplicate Biodiversity Records",
+        "dek": "Separate duplicate rows from related observations with identifiers, evidence review and a reversible biodiversity data deduplication workflow.",
+        "type": "Guide",
+        "section": "tools",
+        "tags": [
+          "darwin-core",
+          "provenance",
+          "interoperability"
+        ],
+        "isoDate": "2026-11-22",
+        "publishedAt": "2026-11-22T00:00:00Z",
+        "updatedAt": "2026-12-28T21:26:41Z",
+        "kicker": "",
+        "coverCaption": "",
+        "sortOrder": 25,
+        "date": "11-22-26",
+        "image": "https://cdn.sanity.io/images/0ypa3y83/production/02f8fc611de2a63e2cb17399d28494e659ec712e-1254x1254.webp",
+        "alt": "Overlapping solid and ghostlike blue fish shoals resolving around one central fish.",
+        "width": 1254,
+        "height": 1254,
+        "seoTitle": "Biodiversity Data Deduplication: Find Matches Without Losing Evidence",
+        "seoDescription": "Separate duplicate rows from related observations with identifiers, evidence review and a reversible biodiversity data deduplication workflow.",
+        "socialTitle": "",
+        "sources": [
+          {
+            "_key": "source-0",
+            "_type": "source",
+            "label": "GBIF — Occurrence clustering",
+            "url": "https://techdocs.gbif.org/en/data-processing/clustering-occurrences"
+          },
+          {
+            "_key": "source-1",
+            "_type": "source",
+            "label": "TDWG — Darwin Core Quick Reference Guide",
+            "url": "https://dwc.tdwg.org/terms/"
+          }
+        ],
+        "blocks": [],
+        "body": [
+          {
+            "_key": "section-1-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Decide what duplicate means for your task"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-1-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "A repeated CSV row, two descriptions of the same occurrence, and two observations of the same species at one location are different situations. Your deduplication rule must say which situation it addresses. Begin with the scientific unit you want to count and the purpose of the output. Removing identical rows from an export is a technical cleanup. Deciding whether two entries represent one biological event may require curatorial evidence. Do not let a spreadsheet’s remove-duplicates button make that decision implicitly."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-2-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Why legitimate overlap happens"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-2-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "GBIF’s occurrence-clustering documentation describes overlap arising when observations travel through different systems, specimens are digitized more than once, or related material is republished with additional information. Its clustering approach identifies potentially related entries, not just disposable copies. That distinction matters for your own workflow. Two similar entries may preserve different provenance or represent related physical material. Similarity is a candidate-selection method; it is not a universal instruction to delete."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-3-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Begin with identifiers and source relationships"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-3-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Compare stable occurrence identifiers and any documented source identifiers before relying on names and coordinates. An exact shared identifier is useful evidence, but repeated identifiers can themselves be an error. Inspect whether the two entries agree about the underlying occurrence and publisher. Where identifiers differ, retain a crosswalk of candidate relationships instead of immediately choosing a winner. Our suggested review log includes both IDs, the match reason, the reviewer and the decision."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-4-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Use fuzzy matching to create a review queue"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-4-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "An illustrative candidate rule might group entries with a matching taxon, nearby locations and overlapping dates. That can make review manageable, but it should not silently become the merge rule. The appropriate spatial and temporal tolerance depends on the collection method and the analysis. A repeated survey at the same site can legitimately produce many observations with similar fields. Document your candidate rule and inspect a sample of both matches and non-matches before trusting its coverage."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-5-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "An example that should not be auto-merged"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-5-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Imagine two preserved plant specimens collected during one expedition at the same site on the same day. Their date, name and coordinates match, but their catalogue identifiers differ. They could be separate specimens, distributed duplicates of collected material, or an export error. The matching fields alone do not tell you which. Review the specimen documentation and preserve the relationship that the evidence supports. Counting rules may differ between an inventory of material and an analysis of occurrence events."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-6-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Make every exclusion reversible"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-6-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Keep an untouched input and a decision table rather than overwriting the only dataset. For each excluded or consolidated row, store its identifier, reason, retained counterpart when applicable and review date. When combining information, preserve the origin of contributed values. Do not automatically choose the row with the most populated cells: more content can include more inferred or erroneous detail. If the task only needs an analytical subset, publish the filtering recipe separately from the source collection."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-7-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Report results in terms users can interpret"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-7-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Our recommended summary separates exact repeated rows, candidate relationships, reviewed consolidations and unresolved cases. Include the rule version and explain how the workflow affects counts. A lower row count is not, by itself, a data-quality improvement. The aim is to prevent accidental double counting while keeping legitimate evidence and relationships available. Revisit the decision table after major source updates, because a later correction can change the interpretation of an earlier candidate match."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-heading-text",
+                "_type": "span",
+                "marks": [],
+                "text": "A fictional three-row review"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "local-practical-example-intro",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-intro-text",
+                "_type": "span",
+                "marks": [],
+                "text": "These rows could appear similar after combining two exports. Similarity is a reason to investigate, not proof that records are duplicates."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-table",
+            "_type": "table",
+            "firstRowHeader": true,
+            "rows": [
+              {
+                "_key": "local-practical-example-row-0",
+                "_type": "row",
+                "cells": [
+                  "Row",
+                  "Identifier and observation",
+                  "Review decision"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-1",
+                "_type": "row",
+                "cells": [
+                  "A",
+                  "obs-0042; Poa annua; 2026-05-14; same location and photo as B",
+                  "Keep the source and compare its provenance with B"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-2",
+                "_type": "row",
+                "cells": [
+                  "B",
+                  "obs-0042; Poa annua; 2026-05-14; same location and photo as A",
+                  "Possibly a re-export of A; verify before linking or excluding"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-3",
+                "_type": "row",
+                "cells": [
+                  "C",
+                  "obs-0043; Poa annua; 2026-05-14; same site, different photo",
+                  "Keep separate unless evidence shows the records represent the same occurrence"
+                ]
+              }
+            ]
+          },
+          {
+            "_key": "local-practical-example-note",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-note-text",
+                "_type": "span",
+                "marks": [],
+                "text": "Record the evidence and reviewer decision, preserve each source row, and make any exclusion reversible. A shared identifier is useful evidence, but source systems can reuse or corrupt identifiers."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-more-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-more-heading-text",
+                "_type": "span",
+                "marks": [],
+                "text": "Continue reading"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "local-practical-example-links",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-links-label-0",
+                "_type": "span",
+                "marks": [
+                  "local-practical-example-links-link-0"
+                ],
+                "text": "Prepare a biodiversity CSV"
+              },
+              {
+                "_key": "local-practical-example-links-separator-1",
+                "_type": "span",
+                "marks": [],
+                "text": " · "
+              },
+              {
+                "_key": "local-practical-example-links-label-1",
+                "_type": "span",
+                "marks": [
+                  "local-practical-example-links-link-1"
+                ],
+                "text": "Review dates and intervals"
+              }
+            ],
+            "markDefs": [
+              {
+                "_key": "local-practical-example-links-link-0",
+                "_type": "link",
+                "href": "/en/blog/prepare-biodiversity-csv-darwin-core/"
+              },
+              {
+                "_key": "local-practical-example-links-link-1",
+                "_type": "link",
+                "href": "/en/blog/darwin-core-event-date-format/"
+              }
+            ],
+            "style": "normal"
+          }
+        ],
+        "relatedArticles": [
+          "6bEBCy4npA01ry5YGzaqsO",
+          "6bEBCy4npA01ry5YGzas7U"
+        ],
+        "socialMedia": null
+      },
+      {
+        "documentId": "mvafy5273HKycRctDDXKXq",
+        "id": "mvafy5273HKycRctDDXKXq",
+        "locale": "en",
+        "slug": "what-is-desci-decentralized-science",
+        "title": "What Is Decentralized Science (DeSci)?",
+        "dek": "Explore decentralized science, its research workflows and the practical questions to ask about funding, governance, evidence and public benefit.",
+        "type": "Article",
+        "section": "blockchain",
+        "tags": [
+          "desci",
+          "open-science",
+          "provenance"
+        ],
+        "isoDate": "2026-11-22",
+        "publishedAt": "2026-11-22T00:00:00Z",
+        "updatedAt": "2026-12-28T21:26:41Z",
+        "kicker": "",
+        "coverCaption": "",
+        "sortOrder": 30,
+        "date": "11-22-26",
+        "image": "https://cdn.sanity.io/images/0ypa3y83/production/79c5f115858965baeb2d7e2b513d5b9d42efc547-1254x1254.webp",
+        "alt": "A gloved hand adjusting a microscope, transformed into a blue character-cell illustration.",
+        "width": 1254,
+        "height": 1254,
+        "seoTitle": "What Is DeSci? A Guide to Decentralized Science",
+        "seoDescription": "Explore decentralized science, its research workflows and the practical questions to ask about funding, governance, evidence and public benefit.",
+        "socialTitle": "",
+        "sources": [
+          {
+            "_key": "source-0",
+            "_type": "source",
+            "label": "ethereum.org — Decentralized science",
+            "url": "https://ethereum.org/desci/"
+          },
+          {
+            "_key": "source-1",
+            "_type": "source",
+            "label": "UNESCO — Recommendation on Open Science",
+            "url": "https://www.unesco.org/en/open-science/about"
+          }
+        ],
+        "blocks": [],
+        "body": [
+          {
+            "_key": "section-1-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Start with the scientific work"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-1-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Decentralized science, or DeSci, is a movement exploring how shared digital infrastructure, including blockchain systems, can support research. The ethereum.org overview covers activities such as funding, reviewing, crediting and distributing knowledge. A useful introduction starts with the work those systems are meant to support. What question will be studied? Who will collect the evidence? How can somebody examine the result? A community name and a new technical mechanism do not answer those scientific questions by themselves."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-2-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Follow a research workflow from beginning to end"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-2-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Imagine an illustrative community project studying changes in a coastal habitat. Participants need a sampling plan, suitable equipment, people with local expertise, a place to store observations and a way to review the interpretation. A DeSci initiative might experiment with how that work is coordinated or funded. Our recommendation is to describe the complete workflow before choosing technology. Identify which decisions are public, which require specialist judgment and which depend on the practical constraints of fieldwork."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-3-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Separate participation from scientific authority"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-3-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Open participation can help people contribute questions, observations, software and criticism. It does not mean that every decision can be resolved by a popularity contest. A contributor deciding where to focus community attention and an expert evaluating whether a method supports a conclusion are performing different tasks. Make those roles explicit. Explain how evidence is assessed, how conflicts are disclosed and what happens when a well-supported objection challenges a popular proposal."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-4-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Ask what decentralization changes"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-4-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Our assessment framework asks where control actually sits: proposal selection, access to the treasury, administration of software, publication of data and the ability to leave with a usable export. Different initiatives decentralize different parts of that list. A public voting interface can coexist with concentrated operational control. Rather than asking whether a project is decentralized in the abstract, map the people and mechanisms that can change an important outcome. That map is more useful than a label."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-5-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Look for outputs that another team can use"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-5-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "For a research project, useful outputs may include a documented dataset, a protocol, reusable software, a critique or a clearly reported negative result. Choose indicators that correspond to the stated scientific objective. Community activity and technical transactions can describe participation without demonstrating that a research question was answered. An initiative should explain how a reader can trace its claims to the work produced. Treat early plans as plans until supporting outputs exist."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-6-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Where Darwin Core Protocol fits into the discussion"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-6-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Our interest is the coordination of biodiversity knowledge: making observations understandable across contributors and systems. That makes shared vocabularies, evidence and revision history central to our perspective on DeSci. The broader movement includes many other research domains and organizational models. This article offers a way to examine those models, rather than claiming that every DeSci mechanism is implemented in Darwin Core Protocol. Begin with a specific contribution and judge the infrastructure by whether it helps that contribution remain useful."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-heading-text",
+                "_type": "span",
+                "marks": [],
+                "text": "Follow one proposed research workflow"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "local-practical-example-intro",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-intro-text",
+                "_type": "span",
+                "marks": [],
+                "text": "A community wants to review biodiversity observations. This fictional example shows where decentralized coordination could be tested and where ordinary research responsibilities still apply."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-table",
+            "_type": "table",
+            "firstRowHeader": true,
+            "rows": [
+              {
+                "_key": "local-practical-example-row-0",
+                "_type": "row",
+                "cells": [
+                  "Activity",
+                  "Possible approach",
+                  "Question to resolve"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-1",
+                "_type": "row",
+                "cells": [
+                  "Coordinate",
+                  "Members discuss priorities and a group makes a decision",
+                  "Who participates and how are disagreements handled?"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-2",
+                "_type": "row",
+                "cells": [
+                  "Fund work",
+                  "Contributors propose a small data-quality task",
+                  "Who checks delivery and manages available funds?"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-3",
+                "_type": "row",
+                "cells": [
+                  "Review evidence",
+                  "Researchers inspect observations and document decisions",
+                  "What evidence and expertise are needed?"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-4",
+                "_type": "row",
+                "cells": [
+                  "Share results",
+                  "A dataset and its methods are made available for reuse",
+                  "Who maintains access, permissions and corrections?"
+                ]
+              }
+            ]
+          },
+          {
+            "_key": "local-practical-example-note",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-note-text",
+                "_type": "span",
+                "marks": [],
+                "text": "These are illustrative choices, not claims about deployed Darwin Core Protocol features. Decentralized decision-making does not by itself verify a scientific claim or guarantee sustainable data access."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-more-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-more-heading-text",
+                "_type": "span",
+                "marks": [],
+                "text": "Continue reading"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "local-practical-example-links",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-links-label-0",
+                "_type": "span",
+                "marks": [
+                  "local-practical-example-links-link-0"
+                ],
+                "text": "Explore shared biodiversity infrastructure"
+              },
+              {
+                "_key": "local-practical-example-links-separator-1",
+                "_type": "span",
+                "marks": [],
+                "text": " · "
+              },
+              {
+                "_key": "local-practical-example-links-label-1",
+                "_type": "span",
+                "marks": [
+                  "local-practical-example-links-link-1"
+                ],
+                "text": "Understand the Darwin Core standard"
+              }
+            ],
+            "markDefs": [
+              {
+                "_key": "local-practical-example-links-link-0",
+                "_type": "link",
+                "href": "/en/blog/biodiversity-data-commons-desci/"
+              },
+              {
+                "_key": "local-practical-example-links-link-1",
+                "_type": "link",
+                "href": "/en/blog/what-is-darwin-core-standard/"
+              }
+            ],
+            "style": "normal"
+          }
+        ],
+        "relatedArticles": [
+          "6bEBCy4npA01ry5YGzazhm",
+          "BggMXm3bIOz9quqe6YPzjd"
+        ],
+        "socialMedia": null
+      },
+      {
+        "documentId": "BggMXm3bIOz9quqe6YPzjd",
+        "id": "BggMXm3bIOz9quqe6YPzjd",
+        "locale": "en",
+        "slug": "what-is-darwin-core-standard",
+        "title": "What Is the Darwin Core Standard?",
+        "dek": "An introduction to Darwin Core: its shared vocabulary, the questions it helps answer and how it differs from a database, a platform or a research claim.",
+        "type": "Article",
+        "section": "science",
+        "tags": [
+          "darwin-core",
+          "data-standards",
+          "interoperability"
+        ],
+        "isoDate": "2026-11-22",
+        "publishedAt": "2026-11-22T00:00:00Z",
+        "updatedAt": "2026-12-28T21:26:41Z",
+        "kicker": "",
+        "coverCaption": "",
+        "sortOrder": 35,
+        "date": "11-22-26",
+        "image": "https://cdn.sanity.io/images/0ypa3y83/production/d7885411ebd88835cd4566064ce7b02e2432b864-1254x1254.webp",
+        "alt": "A butterfly on a flower translated into a green and amber character-cell cover.",
+        "width": 1254,
+        "height": 1254,
+        "seoTitle": "What Is Darwin Core? The Biodiversity Data Standard Explained",
+        "seoDescription": "An introduction to Darwin Core: its shared vocabulary, the questions it helps answer and how it differs from a database, a platform or a research claim.",
+        "socialTitle": "",
+        "sources": [
+          {
+            "_key": "source-0",
+            "_type": "source",
+            "label": "TDWG — Darwin Core standard",
+            "url": "https://www.tdwg.org/standards/dwc/"
+          },
+          {
+            "_key": "source-1",
+            "_type": "source",
+            "label": "TDWG — Darwin Core conceptual model",
+            "url": "https://dwc.tdwg.org/cm/"
+          }
+        ],
+        "blocks": [],
+        "body": [
+          {
+            "_key": "section-1-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "A shared vocabulary for biodiversity information"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-1-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Darwin Core is a biodiversity data standard maintained within TDWG, Biodiversity Information Standards. It supplies terms and definitions that help organizations exchange information about taxa, occurrences, specimens and related context. That shared vocabulary is the starting point, rather than a particular website or database. A field called eventDate has a defined meaning that people can consult. The value of the standard comes from applying those meanings consistently when information moves between collections, projects and tools."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-2-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "What problem does a standard solve?"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-2-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Imagine two collections with spreadsheet columns called species, place and date. The labels look compatible, yet date might mean collection in one file and digitization in the other. Combining the files without resolving that difference can produce a misleading result. A shared standard gives curators a place to begin the interpretation. They still need to understand the source material. Renaming a header does not establish that the values underneath actually express the intended concept."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-3-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Start with the questions behind an observation"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-3-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "For an introductory occurrence workflow, ask what was observed, where and when, and what evidence supports the account. Then ask who made or revised the identification and how the source can be traced. Different datasets need additional context, such as sampling methods or relationships to physical material. Our recommendation is to begin with those questions and consult the relevant Darwin Core terms, rather than try to memorize a long vocabulary before understanding the dataset."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-4-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Darwin Core does not verify the organism"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-4-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "A standardized description can communicate an identification clearly while that identification remains uncertain or wrong. The same is true of a well-formatted date or a geographically valid point. Keep the evidence and review process separate from the vocabulary used to describe it. A receiving system can check some structural or consistency problems, while biological interpretation may require appropriate expertise. The standard helps communicate a claim; it does not make every claim scientifically established."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-5-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Distinguish the standard from related infrastructure"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-5-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Darwin Core can be used by many independent systems. GBIF is one important network that uses biodiversity standards to connect published information. Darwin Core Protocol is our separate project and should not be confused with the TDWG standard or its maintenance group. Understanding those roles makes it easier to find authoritative definitions, publishing guidance and project-specific information. When implementing a mapping, consult TDWG for the meaning of a term and the destination for its acceptance requirements."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-6-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "A sensible route for beginners"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-6-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Take a small working table, preserve the source and describe what one row represents. Map the fields whose meanings you understand, then list the unresolved questions. Review identifiers, dates, locations and evidence types before attempting a full export. Our companion practical guides cover those preparation tasks in more detail. A successful first step is a mapping another curator can explain and revise. That foundation is more useful than a large file that appears standardized but conceals unresolved assumptions."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-heading-text",
+                "_type": "span",
+                "marks": [],
+                "text": "An example occurrence record"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "local-practical-example-intro",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-intro-text",
+                "_type": "span",
+                "marks": [],
+                "text": "Imagine recording a flowering plant during a field visit. A simple occurrence record might describe the observation using these Darwin Core terms. The values below are fictional and illustrate the fields, not a verified identification."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-table",
+            "_type": "table",
+            "firstRowHeader": true,
+            "rows": [
+              {
+                "_key": "local-practical-example-row-0",
+                "_type": "row",
+                "cells": [
+                  "Term",
+                  "Example value",
+                  "Meaning"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-1",
+                "_type": "row",
+                "cells": [
+                  "occurrenceID",
+                  "survey-2026-0042",
+                  "A stable identifier for this record"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-2",
+                "_type": "row",
+                "cells": [
+                  "scientificName",
+                  "Poa annua",
+                  "The scientific name recorded for the organism"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-3",
+                "_type": "row",
+                "cells": [
+                  "eventDate",
+                  "2026-05-14",
+                  "The date of the observation"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-4",
+                "_type": "row",
+                "cells": [
+                  "decimalLatitude / decimalLongitude",
+                  "45.26 / 19.85",
+                  "The reported location in decimal degrees"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-5",
+                "_type": "row",
+                "cells": [
+                  "basisOfRecord",
+                  "HumanObservation",
+                  "The kind of evidence represented"
+                ]
+              }
+            ]
+          },
+          {
+            "_key": "local-practical-example-note",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-note-text",
+                "_type": "span",
+                "marks": [],
+                "text": "These fields do not prove the identification or make coordinates precise. Keep evidence, coordinate uncertainty, permissions and the source of the identification alongside the record where appropriate. Check the destination’s current requirements before publishing."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-more-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-more-heading-text",
+                "_type": "span",
+                "marks": [],
+                "text": "Continue reading"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "local-practical-example-links",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-links-label-0",
+                "_type": "span",
+                "marks": [
+                  "local-practical-example-links-link-0"
+                ],
+                "text": "Prepare a biodiversity CSV"
+              },
+              {
+                "_key": "local-practical-example-links-separator-1",
+                "_type": "span",
+                "marks": [],
+                "text": " · "
+              },
+              {
+                "_key": "local-practical-example-links-label-1",
+                "_type": "span",
+                "marks": [
+                  "local-practical-example-links-link-1"
+                ],
+                "text": "Understand event dates"
+              }
+            ],
+            "markDefs": [
+              {
+                "_key": "local-practical-example-links-link-0",
+                "_type": "link",
+                "href": "/en/blog/prepare-biodiversity-csv-darwin-core/"
+              },
+              {
+                "_key": "local-practical-example-links-link-1",
+                "_type": "link",
+                "href": "/en/blog/darwin-core-event-date-format/"
+              }
+            ],
+            "style": "normal"
+          }
+        ],
+        "relatedArticles": [
+          "6bEBCy4npA01ry5YGzaqsO",
+          "6bEBCy4npA01ry5YGzas7U"
+        ],
+        "socialMedia": null
+      },
+      {
+        "documentId": "BggMXm3bIOz9quqe6YPztJ",
+        "id": "BggMXm3bIOz9quqe6YPztJ",
+        "locale": "en",
+        "slug": "darwin-core-vs-gbif",
+        "title": "Darwin Core vs GBIF: What Is the Difference?",
+        "dek": "Understand the different roles of Darwin Core, TDWG, GBIF, dataset publishers and downstream tools in the biodiversity information ecosystem.",
+        "type": "Article",
+        "section": "science",
+        "tags": [
+          "darwin-core",
+          "interoperability",
+          "data-standards"
+        ],
+        "isoDate": "2026-11-22",
+        "publishedAt": "2026-11-22T00:00:00Z",
+        "updatedAt": "2026-12-28T21:26:41Z",
+        "kicker": "",
+        "coverCaption": "",
+        "sortOrder": 36,
+        "date": "11-22-26",
+        "image": "https://cdn.sanity.io/images/0ypa3y83/production/b35a9cd950fc034e1fe1bc5d9478d2d5b05cf109-1254x1254.webp",
+        "alt": "A coral reef and small fish beneath the water surface, stylized in blue glyph cells.",
+        "width": 1254,
+        "height": 1254,
+        "seoTitle": "Darwin Core vs GBIF: The Standard and the Data Network",
+        "seoDescription": "Understand the different roles of Darwin Core, TDWG, GBIF, dataset publishers and downstream tools in the biodiversity information ecosystem.",
+        "socialTitle": "",
+        "sources": [
+          {
+            "_key": "source-0",
+            "_type": "source",
+            "label": "TDWG — Darwin Core standard",
+            "url": "https://www.tdwg.org/standards/dwc/"
+          },
+          {
+            "_key": "source-1",
+            "_type": "source",
+            "label": "GBIF — Introduction to the network and infrastructure",
+            "url": "https://training.gbif.org/en/intro-to-gbif/about-gbif"
+          }
+        ],
+        "blocks": [],
+        "body": [
+          {
+            "_key": "section-1-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Why these names appear together"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-1-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Darwin Core and GBIF often appear in the same biodiversity workflow because shared data infrastructure needs shared meanings. They refer to different things. Darwin Core is a standard maintained within TDWG. GBIF is an international network and data infrastructure that connects biodiversity information from publishers. Understanding the distinction helps answer a practical question: where should a curator look for the definition of a term, and where should they look for instructions about publishing through a particular network?"
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-2-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "TDWG maintains the vocabulary"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-2-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "The Darwin Core standard provides identifiers, names and definitions for biodiversity concepts. Its documentation is the authoritative reference for those meanings. A curator maps local information to relevant terms based on the source’s actual content. That mapping can be useful beyond a single portal. Our recommendation is to keep it documented separately from destination-specific export settings. This makes it easier to reuse the preparation work if the institution later publishes through another compatible system."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-3-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "GBIF connects a network of publishers"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-3-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "GBIF’s training material describes a federated system of data-publishing efforts supported by shared infrastructure and a collaborative network. Source institutions and other publishers remain important to understanding the data. A portal makes discovery easier, but an entry’s methods, limitations and supporting material still need attention. Treat the network as a route to evidence and its publishers, rather than assume that every returned observation has identical provenance or quality."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-4-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Publishing involves more than selecting column names"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-4-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "A dataset needs an appropriate model, descriptions of methods and scope, contact information and documented reuse conditions. A destination also has its own publishing arrangements and validation guidance. Follow those current instructions rather than infer acceptance from a list of familiar Darwin Core headers. Our proposed preparation workflow keeps a source export, a field mapping and a record of decisions together. That allows a publisher to explain both the biological content and the transformations used to make it shareable."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-5-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Interpretation should remain visible to users"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-5-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "A downstream researcher should distinguish source-supplied information from interpretations or processing steps encountered later in the workflow. Preserve the dataset reference and the version used in an analysis. When an apparent error is discovered, consult the original context and use the relevant feedback route rather than silently treating a local correction as an update to the publisher’s data. Shared infrastructure is most useful when its users can still trace the evidence back to its responsible source."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-6-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Where a project like ours belongs"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-6-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Darwin Core Protocol sits in the wider conversation about coordinating biodiversity contributions and making them understandable. It is separate from TDWG and GBIF. A project can help people prepare, discuss or explore information while relying on established standards for shared meaning. The practical ecosystem has several complementary roles: observers create evidence, curators interpret and maintain it, standards support exchange and networks support discovery. Keeping those roles clear avoids overstating what any single interface or organization provides."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-heading-text",
+                "_type": "span",
+                "marks": [],
+                "text": "How the pieces fit together"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "local-practical-example-intro",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-intro-text",
+                "_type": "span",
+                "marks": [],
+                "text": "A local collection wants to share a table of observations. The example below separates the data vocabulary from the publishing network."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-table",
+            "_type": "table",
+            "firstRowHeader": true,
+            "rows": [
+              {
+                "_key": "local-practical-example-row-0",
+                "_type": "row",
+                "cells": [
+                  "Part",
+                  "Role in the example"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-1",
+                "_type": "row",
+                "cells": [
+                  "Darwin Core, maintained by TDWG",
+                  "Provides terms such as scientificName and eventDate for describing biodiversity information"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-2",
+                "_type": "row",
+                "cells": [
+                  "Collection or publisher",
+                  "Maps its data, supplies metadata and chooses appropriate sharing conditions"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-3",
+                "_type": "row",
+                "cells": [
+                  "GBIF network and infrastructure",
+                  "Helps publishers share datasets and makes indexed biodiversity data discoverable"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-4",
+                "_type": "row",
+                "cells": [
+                  "Data user",
+                  "Reviews the source, terms and limitations before reuse"
+                ]
+              }
+            ]
+          },
+          {
+            "_key": "local-practical-example-note",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-note-text",
+                "_type": "span",
+                "marks": [],
+                "text": "A Darwin Core-formatted table is not automatically published through GBIF. A publisher must follow the appropriate GBIF publishing process and its requirements for the dataset type."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-more-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-more-heading-text",
+                "_type": "span",
+                "marks": [],
+                "text": "Continue reading"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "local-practical-example-links",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-links-label-0",
+                "_type": "span",
+                "marks": [
+                  "local-practical-example-links-link-0"
+                ],
+                "text": "Learn what Darwin Core describes"
+              },
+              {
+                "_key": "local-practical-example-links-separator-1",
+                "_type": "span",
+                "marks": [],
+                "text": " · "
+              },
+              {
+                "_key": "local-practical-example-links-label-1",
+                "_type": "span",
+                "marks": [
+                  "local-practical-example-links-link-1"
+                ],
+                "text": "Prepare a biodiversity CSV"
+              }
+            ],
+            "markDefs": [
+              {
+                "_key": "local-practical-example-links-link-0",
+                "_type": "link",
+                "href": "/en/blog/what-is-darwin-core-standard/"
+              },
+              {
+                "_key": "local-practical-example-links-link-1",
+                "_type": "link",
+                "href": "/en/blog/prepare-biodiversity-csv-darwin-core/"
+              }
+            ],
+            "style": "normal"
+          }
+        ],
+        "relatedArticles": [
+          "BggMXm3bIOz9quqe6YPzjd",
+          "6bEBCy4npA01ry5YGzaqsO"
+        ],
+        "socialMedia": null
+      },
+      {
+        "documentId": "6bEBCy4npA01ry5YGzayi6",
+        "id": "6bEBCy4npA01ry5YGzayi6",
+        "locale": "en",
+        "slug": "darwin-core-occurrence-event-taxon",
+        "title": "Occurrence, Event and Taxon in Darwin Core",
+        "dek": "Learn the difference between an occurrence, an event and a taxon, with an illustrative field-survey example and modelling questions for your dataset.",
+        "type": "Article",
+        "section": "science",
+        "tags": [
+          "darwin-core",
+          "observation-methods",
+          "data-standards"
+        ],
+        "isoDate": "2026-11-22",
+        "publishedAt": "2026-11-22T00:00:00Z",
+        "updatedAt": "2026-12-28T21:26:41Z",
+        "kicker": "",
+        "coverCaption": "",
+        "sortOrder": 37,
+        "date": "11-22-26",
+        "image": "https://cdn.sanity.io/images/0ypa3y83/production/b8ded218aa7b63c5a845f0a6587cb4b195df10d1-1254x1254.webp",
+        "alt": "Branching trunks and overlapping forest canopy rendered in pale green character cells.",
+        "width": 1254,
+        "height": 1254,
+        "seoTitle": "Occurrence, Event and Taxon: Three Darwin Core Concepts",
+        "seoDescription": "Learn the difference between an occurrence, an event and a taxon, and explore field-survey modelling questions for your dataset.",
+        "socialTitle": "",
+        "sources": [
+          {
+            "_key": "source-0",
+            "_type": "source",
+            "label": "TDWG — Darwin Core conceptual model",
+            "url": "https://dwc.tdwg.org/cm/"
+          },
+          {
+            "_key": "source-1",
+            "_type": "source",
+            "label": "TDWG — Darwin Core standard",
+            "url": "https://www.tdwg.org/standards/dwc/"
+          }
+        ],
+        "blocks": [],
+        "body": [
+          {
+            "_key": "section-1-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Begin with what the information describes"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-1-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "A biodiversity dataset may describe a taxonomic concept, evidence of its occurrence or the activity during which observations were collected. Those are related questions, but they are not the same question. Darwin Core’s conceptual model explains relationships among its classes. An introductory model should help a reader understand what one entity represents before worrying about file formats. Our recommendation is to write a short plain-language description of each entity and the relationship you intend to express."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-2-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "A taxon supplies a classification context"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-2-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "A taxon concerns a taxonomic concept or name usage. It is not a particular individual observed at a particular place and time. The same taxonomic context can be associated with many observations. When preparing a dataset, keep the identification and the reference behind it understandable. Avoid treating a name string as if it were a permanent description of every biological interpretation. The details of taxonomic matching and identification may need their own documentation."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-3-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "An event supplies a collection context"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-3-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "An event describes an activity occurring at a place and time, such as a sampling visit. It can carry information about the method and effort that gives observations their context. An illustrative survey might involve repeated visits to one site, with each visit having its own timing and conditions. Keep that structure when it matters to the research question. Flattening every description into independent rows can make the shared survey context difficult to recover."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-4-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "An occurrence supplies evidence in context"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-4-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "An occurrence concerns the presence or absence of a taxon at a location and time, as represented through available evidence. Multiple occurrences can be associated with one sampling event. An occurrence is also distinct from the organism and from physical material collected from it. The TDWG conceptual model makes those distinctions explicit. For introductory preparation, ask which observation your row describes and which related entities need separate identities or relationships."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-5-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Walk through an illustrative field visit"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-5-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Imagine a team visiting one pond on two mornings and documenting several taxa during each visit. The taxonomic descriptions, the two visits and the individual occurrence accounts belong to different parts of the model. Assigning every row the same event identifier would conceal the separate visits. Giving every occurrence a new taxon identity could conceal the common classification context. This is an invented teaching example, not a prescribed schema for every survey. Use the intended analysis and relevant standard guidance to refine it."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-6-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Translate the model into an understandable export"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-6-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Once the entities and relationships are clear, choose a publishing structure that can represent them and that your destination supports. Document what the identifiers refer to and how related entries are linked. Keep a small worked example with the dataset so that another curator can explain a row without reverse-engineering a script. A model earns its complexity when it preserves information users need. It should make the relationship between evidence and context easier to understand, not merely introduce more columns."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-heading-text",
+                "_type": "span",
+                "marks": [],
+                "text": "One field visit, three concepts"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "local-practical-example-intro",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-intro-text",
+                "_type": "span",
+                "marks": [],
+                "text": "During a fictional survey, a researcher visits one meadow and records a plant. The concepts answer different questions about that visit."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-table",
+            "_type": "table",
+            "firstRowHeader": true,
+            "rows": [
+              {
+                "_key": "local-practical-example-row-0",
+                "_type": "row",
+                "cells": [
+                  "Concept",
+                  "Example",
+                  "Question it answers"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-1",
+                "_type": "row",
+                "cells": [
+                  "Event",
+                  "A survey of a meadow on 14 May 2026",
+                  "When and where did the sampling activity happen?"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-2",
+                "_type": "row",
+                "cells": [
+                  "Taxon",
+                  "Poa annua, as identified in this example",
+                  "Which named organism or taxonomic concept is involved?"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-3",
+                "_type": "row",
+                "cells": [
+                  "Occurrence",
+                  "A documented observation of Poa annua during that survey",
+                  "What evidence records the organism in that context?"
+                ]
+              }
+            ]
+          },
+          {
+            "_key": "local-practical-example-note",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-note-text",
+                "_type": "span",
+                "marks": [],
+                "text": "One event may have several occurrence records. Identifications can change, and the way records are linked depends on the dataset and publishing format. Keep the evidence and identification history needed to interpret them."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-more-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-more-heading-text",
+                "_type": "span",
+                "marks": [],
+                "text": "Continue reading"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "local-practical-example-links",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-links-label-0",
+                "_type": "span",
+                "marks": [
+                  "local-practical-example-links-link-0"
+                ],
+                "text": "Learn the Darwin Core basics"
+              },
+              {
+                "_key": "local-practical-example-links-separator-1",
+                "_type": "span",
+                "marks": [],
+                "text": " · "
+              },
+              {
+                "_key": "local-practical-example-links-label-1",
+                "_type": "span",
+                "marks": [
+                  "local-practical-example-links-link-1"
+                ],
+                "text": "Prepare an occurrence CSV"
+              }
+            ],
+            "markDefs": [
+              {
+                "_key": "local-practical-example-links-link-0",
+                "_type": "link",
+                "href": "/en/blog/what-is-darwin-core-standard/"
+              },
+              {
+                "_key": "local-practical-example-links-link-1",
+                "_type": "link",
+                "href": "/en/blog/prepare-biodiversity-csv-darwin-core/"
+              }
+            ],
+            "style": "normal"
+          }
+        ],
+        "relatedArticles": [
+          "BggMXm3bIOz9quqe6YPzjd",
+          "6bEBCy4npA01ry5YGzaqsO"
+        ],
+        "socialMedia": null
+      },
+      {
+        "documentId": "mvafy5273HKycRctDDXQBR",
+        "id": "mvafy5273HKycRctDDXQBR",
+        "locale": "en",
+        "slug": "citizen-science-biodiversity-data",
+        "title": "How Citizen Science Builds Biodiversity Data",
+        "dek": "Explore how community observations become useful biodiversity information through documentation, identification, review and careful sharing.",
+        "type": "Article",
+        "section": "science",
+        "tags": [
+          "citizen-science",
+          "observation-methods",
+          "open-science"
+        ],
+        "isoDate": "2026-11-22",
+        "publishedAt": "2026-11-22T00:00:00Z",
+        "updatedAt": "2026-12-28T21:26:41Z",
+        "kicker": "",
+        "coverCaption": "",
+        "sortOrder": 38,
+        "date": "11-22-26",
+        "image": "https://cdn.sanity.io/images/0ypa3y83/production/2995d1bf5227812e8e50a30ca0144f8b851758c6-1254x1254.webp",
+        "alt": "Two hands passing a seedling above a nursery, transformed into a green and amber mosaic.",
+        "width": 1254,
+        "height": 1254,
+        "seoTitle": "Citizen Science and Biodiversity Data: From Observation to Evidence",
+        "seoDescription": "Explore how community observations become useful biodiversity information through documentation, identification, review and careful sharing.",
+        "socialTitle": "",
+        "sources": [
+          {
+            "_key": "source-0",
+            "_type": "source",
+            "label": "iNaturalist — What is it?",
+            "url": "https://www.inaturalist.org/pages/what+is+it"
+          },
+          {
+            "_key": "source-1",
+            "_type": "source",
+            "label": "TDWG — Darwin Core standard",
+            "url": "https://www.tdwg.org/standards/dwc/"
+          }
+        ],
+        "blocks": [],
+        "body": [
+          {
+            "_key": "section-1-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Participation begins with noticing something"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-1-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Citizen science can bring many people into observing and investigating the natural world. A photograph, field note or repeated visit can become a contribution to a shared question. The scientific usefulness of that contribution depends on its context. What was observed, what evidence was retained and how was the interpretation reached? Start with an approachable task and clear guidance. A growing participant count does not explain whether observations can support the intended research."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-2-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Explain the purpose of the observation"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-2-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "An open-ended nature observation and a structured monitoring survey can both be useful, but they are designed for different kinds of interpretation. Tell contributors what the project is trying to learn and what the requested activity involves. Our suggested onboarding describes the target, location information, timing, supporting evidence and any relevant precautions. If observations must be collected consistently, explain the method in language a new participant can follow and provide a route for questions."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-3-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Preserve evidence without demanding false certainty"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-3-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "A contributor may document an organism without being able to identify it to species. Keep that uncertainty visible instead of encouraging a confident guess. Relevant images, audio or field notes can help reviewers assess an identification, depending on the organism and the task. Avoid implying that an automated suggestion is a completed biological assessment. Our recommendation is to make it easy to contribute useful evidence and easy to ask for an appropriate level of identification."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-4-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Community review is an ongoing activity"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-4-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "iNaturalist describes a community for sharing biodiversity information and helping with identification. Its own introduction also explains that the platform is not simply a repository for depositing unrelated external datasets. That distinction is useful more broadly: community participation involves curation and interaction after an upload. A project should explain who reviews contributions, how disagreements are handled and how a participant learns about a correction. The relationship with contributors continues as the information is interpreted and reused."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-5-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Plan consent, reuse and sensitive locations"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-5-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Explain what will be shared and under what conditions before asking people to contribute. Check the project’s actual arrangements for media and data rather than assume that a photograph and its associated observation always have the same reuse terms. Sensitive locations require a suitable disclosure process. Our practical recommendation is to provide a clear explanation of the public output and a contact route for questions. Collect only the information the task needs and handle it according to the project’s stated responsibilities."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-6-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Make contributions useful beyond the first interface"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-6-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Shared vocabularies such as Darwin Core can help biodiversity information travel, but mapping still requires care. Preserve the observation’s evidence, source and review history alongside the structured description. Tell participants what useful outputs their work helped create, without promising an impact that has not been demonstrated. For Darwin Core Protocol, citizen science highlights a central design question: can the system recognize people’s work while keeping the resulting knowledge understandable to the next observer, curator and researcher?"
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-heading-text",
+                "_type": "span",
+                "marks": [],
+                "text": "From a photograph to a reusable observation"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "local-practical-example-intro",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-intro-text",
+                "_type": "span",
+                "marks": [],
+                "text": "A volunteer photographs a plant during a fictional local survey. Each step below adds context without requiring an immediate or certain species identification."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-table",
+            "_type": "table",
+            "firstRowHeader": true,
+            "rows": [
+              {
+                "_key": "local-practical-example-row-0",
+                "_type": "row",
+                "cells": [
+                  "Step",
+                  "Information to retain"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-1",
+                "_type": "row",
+                "cells": [
+                  "Observation",
+                  "The original photograph, observation date and location at an appropriate precision"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-2",
+                "_type": "row",
+                "cells": [
+                  "Identification",
+                  "A proposed name, who identified it and any uncertainty or later correction"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-3",
+                "_type": "row",
+                "cells": [
+                  "Community review",
+                  "The evidence considered and the status or outcome of the review"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-4",
+                "_type": "row",
+                "cells": [
+                  "Sharing",
+                  "Permission, reuse terms and any restrictions needed to protect sensitive locations"
+                ]
+              }
+            ]
+          },
+          {
+            "_key": "local-practical-example-note",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-note-text",
+                "_type": "span",
+                "marks": [],
+                "text": "A photograph can support review but may not contain enough evidence for a species-level identification. Sharing exact coordinates or a person’s details requires decisions appropriate to the observation and community."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-more-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-more-heading-text",
+                "_type": "span",
+                "marks": [],
+                "text": "Continue reading"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "local-practical-example-links",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-links-label-0",
+                "_type": "span",
+                "marks": [
+                  "local-practical-example-links-link-0"
+                ],
+                "text": "See an example Darwin Core record"
+              },
+              {
+                "_key": "local-practical-example-links-separator-1",
+                "_type": "span",
+                "marks": [],
+                "text": " · "
+              },
+              {
+                "_key": "local-practical-example-links-label-1",
+                "_type": "span",
+                "marks": [
+                  "local-practical-example-links-link-1"
+                ],
+                "text": "Record contributor credit"
+              }
+            ],
+            "markDefs": [
+              {
+                "_key": "local-practical-example-links-link-0",
+                "_type": "link",
+                "href": "/en/blog/what-is-darwin-core-standard/"
+              },
+              {
+                "_key": "local-practical-example-links-link-1",
+                "_type": "link",
+                "href": "/en/blog/research-contributor-credit-beyond-authorship/"
+              }
+            ],
+            "style": "normal"
+          }
+        ],
+        "relatedArticles": [
+          "BggMXm3bIOz9quqe6YPzjd",
+          "mvafy5273HKycRctDDXCaI"
+        ],
+        "socialMedia": null
+      },
+      {
+        "documentId": "6bEBCy4npA01ry5YGzazhm",
+        "id": "6bEBCy4npA01ry5YGzazhm",
+        "locale": "en",
+        "slug": "biodiversity-data-commons-desci",
+        "title": "Building a Biodiversity Data Commons",
+        "dek": "Explore biodiversity knowledge as shared infrastructure, with practical questions about maintenance, access, credit and the role of DeSci communities.",
+        "type": "Article",
+        "section": "blockchain",
+        "tags": [
+          "desci",
+          "open-science",
+          "interoperability"
+        ],
+        "isoDate": "2026-11-22",
+        "publishedAt": "2026-11-22T00:00:00Z",
+        "updatedAt": "2026-12-28T21:26:41Z",
+        "kicker": "",
+        "coverCaption": "",
+        "sortOrder": 39,
+        "date": "11-22-26",
+        "image": "https://cdn.sanity.io/images/0ypa3y83/production/00ccd2280dee16661fac09b59132b97da12b519f-1254x1254.webp",
+        "alt": "Sunlight crossing a misty forest, reinterpreted in blue and green character cells.",
+        "width": 1254,
+        "height": 1254,
+        "seoTitle": "Biodiversity Data Commons: What DeSci Can Learn from Shared Infrastructure",
+        "seoDescription": "Explore biodiversity knowledge as shared infrastructure, with practical questions about maintenance, access, credit and the role of DeSci communities.",
+        "socialTitle": "",
+        "sources": [
+          {
+            "_key": "source-0",
+            "_type": "source",
+            "label": "GBIF — Introduction to the network and infrastructure",
+            "url": "https://training.gbif.org/en/intro-to-gbif/about-gbif"
+          },
+          {
+            "_key": "source-1",
+            "_type": "source",
+            "label": "UNESCO — Recommendation on Open Science",
+            "url": "https://www.unesco.org/en/open-science/about"
+          }
+        ],
+        "blocks": [],
+        "body": [
+          {
+            "_key": "section-1-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Shared knowledge needs ongoing care"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-1-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "A biodiversity dataset can support questions its original contributors did not anticipate. That possibility depends on more than making a file available. Someone must maintain its meaning, correct errors, answer questions and keep the access route usable. We use the idea of a data commons here as an editorial lens for that shared stewardship, rather than claim that every openly available dataset has one particular ownership or governance arrangement."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-2-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Existing infrastructure offers practical lessons"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-2-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "GBIF describes a network of publishing efforts connected through common infrastructure and collaboration. UNESCO’s open-science framework also treats infrastructure, participation and sustainability as part of making knowledge useful. These examples shift attention from a single launch toward the arrangements that keep contributions available over time. A DeSci community considering a new service can begin by asking what already exists, which problem remains unresolved and how its work would connect to the people maintaining those resources."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-3-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Maintenance is a visible research contribution"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-3-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Our proposed contribution model recognizes tasks such as improving metadata, documenting a mapping, checking an identification and explaining an unresolved limitation. Those activities may be less visible than a new release, but they affect whether a reader can use it. Describe what good maintenance looks like and who is responsible for it. If a community wants to recognize or support that work, start with reviewable contributions instead of a generic count of activity."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-4-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Access should be accompanied by understandable conditions"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-4-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "A commons perspective does not eliminate the need to describe rights, responsibilities and limits. Some source information may require restricted access, while a public derivative remains useful. Other material may be openly reusable under stated terms. Explain the actual arrangement for each output. Do not assume that a new storage or coordination mechanism resolves those decisions. A researcher needs to know what can be obtained, what it represents and what conditions apply before designing a reuse workflow."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-5-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Design coordination around an identifiable gap"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-5-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Consider an illustrative community that wants to support a neglected regional collection. Before proposing a new platform, identify the missing work: digitization, expert review, training, documentation or long-term hosting. Ask the collection’s custodians what support would be useful and what commitments they can sustain. Our recommendation is to design the contribution around that gap and define an observable deliverable. This keeps a coordination experiment connected to the people and evidence it is supposed to serve."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "section-6-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "Judge public benefit through reusable outcomes"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "section-6-text",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "text",
+                "_type": "span",
+                "marks": [],
+                "text": "A useful outcome might be a maintained export, better-described methods, fewer unresolved mapping questions or a clearer route for correction. Choose measures that correspond to the stated need and explain their limits. DeSci can contribute ideas about organizing shared work, but those ideas should remain accountable to the research community using the output. For Darwin Core Protocol, the central ambition is understandable collaboration: contributions should make biodiversity knowledge easier to inspect, connect and responsibly reuse."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-heading-text",
+                "_type": "span",
+                "marks": [],
+                "text": "A small example of shared maintenance"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "local-practical-example-intro",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-intro-text",
+                "_type": "span",
+                "marks": [],
+                "text": "Imagine a local collection that has a useful spreadsheet but no documented export process. The proposal below describes an illustrative contribution, not a completed project."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-table",
+            "_type": "table",
+            "firstRowHeader": true,
+            "rows": [
+              {
+                "_key": "local-practical-example-row-0",
+                "_type": "row",
+                "cells": [
+                  "Need",
+                  "Possible contribution",
+                  "How to check the outcome"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-1",
+                "_type": "row",
+                "cells": [
+                  "Unclear column meanings",
+                  "Create a reviewed mapping to relevant Darwin Core terms",
+                  "A custodian checks the mapping against source records"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-2",
+                "_type": "row",
+                "cells": [
+                  "Repeated manual work",
+                  "Document a repeatable export and validation process",
+                  "A second person reproduces the export from the same input"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-3",
+                "_type": "row",
+                "cells": [
+                  "Unclear corrections",
+                  "Keep a change log and a contact for reported errors",
+                  "Readers can find the log and understand how to report a problem"
+                ]
+              },
+              {
+                "_key": "local-practical-example-row-4",
+                "_type": "row",
+                "cells": [
+                  "Future access",
+                  "Agree who retains the release and for how long",
+                  "Test retrieval and record the result"
+                ]
+              }
+            ]
+          },
+          {
+            "_key": "local-practical-example-note",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-note-text",
+                "_type": "span",
+                "marks": [],
+                "text": "Agree the task with the collection’s custodians and document permissions and ongoing costs. A successful one-time export does not guarantee maintenance or preservation."
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          },
+          {
+            "_key": "local-practical-example-more-heading",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-more-heading-text",
+                "_type": "span",
+                "marks": [],
+                "text": "Continue reading"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "local-practical-example-links",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "local-practical-example-links-label-0",
+                "_type": "span",
+                "marks": [
+                  "local-practical-example-links-link-0"
+                ],
+                "text": "Prepare a biodiversity CSV"
+              },
+              {
+                "_key": "local-practical-example-links-separator-1",
+                "_type": "span",
+                "marks": [],
+                "text": " · "
+              },
+              {
+                "_key": "local-practical-example-links-label-1",
+                "_type": "span",
+                "marks": [
+                  "local-practical-example-links-link-1"
+                ],
+                "text": "Plan retrieval and preservation"
+              }
+            ],
+            "markDefs": [
+              {
+                "_key": "local-practical-example-links-link-0",
+                "_type": "link",
+                "href": "/en/blog/prepare-biodiversity-csv-darwin-core/"
+              },
+              {
+                "_key": "local-practical-example-links-link-1",
+                "_type": "link",
+                "href": "/en/blog/ipfs-research-data-persistence/"
+              }
+            ],
+            "style": "normal"
+          }
+        ],
+        "relatedArticles": [
+          "6bEBCy4npA01ry5YGzaqsO",
+          "BggMXm3bIOz9quqe6YPxc1"
+        ],
+        "socialMedia": null
+      }
+    ],
+    "es": []
+  },
+  "tags": {
+    "darwin-core": "darwin-core",
+    "data-standards": "data-standards",
+    "interoperability": "interoperability",
+    "field-notes": "field-notes",
+    "observation-methods": "observation-methods",
+    "desci": "desci",
+    "open-science": "open-science",
+    "provenance": "provenance",
+    "citizen-science": "citizen-science"
+  }
+}
