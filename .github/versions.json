@@ -1,6 +1,27 @@
 {
-  "initial": true,
-  "through": "85036827cd4657b8ee744a35136a8df4b31409ae",
-  "versions": {},
-  "releases": []
+  "initial": false,
+  "through": "32bae21fb3434e40415eb5729702a8a9097b6f38",
+  "versions": {
+    "web": "1.0.0",
+    "app": "1.0.0",
+    "tools": "1.0.0",
+    "studio": "1.0.0",
+    "main-protocol": "1.0.0",
+    "score-as-a-service": "1.0.0",
+    "darwin-score-module": "1.0.0",
+    "agora-governor-fork": "1.0.0",
+    "wallets": "1.0.0",
+    "integration": "1.0.0",
+    "subgraph": "1.0.0",
+    "sdk": "1.0.0",
+    "docs": "1.0.0",
+    "packages": "1.0.0",
+    "repo": "1.0.0"
+  },
+  "releases": [
+    {
+      "tag_name": "repo/v1.0.0",
+      "body": "- Initial project release."
+    }
+  ]
 }
