@@ -1,5 +1,4 @@
 import {REDIRECTS} from './config/redirects.mjs';
-import {subscribe,turnstileConfig} from './newsletter-api.mjs';
 
 function wantsMarkdown(accept) {
   const weights = new Map();
@@ -21,8 +20,6 @@ async function serve(request, env) {
   const {ASSETS}=env;
   const url = new URL(request.url);
   const route = url.pathname;
-  if (route === '/api/subscribe' || route === '/api/subscribe/') return subscribe(request, env);
-  if (route === '/api/turnstile-config') return turnstileConfig(request, env);
   const key = route.endsWith('/') ? route : route + '/';
   if (Object.hasOwn(REDIRECTS,key)) return redirect(REDIRECTS[key],url);
   const explicit = route.endsWith('.md');
