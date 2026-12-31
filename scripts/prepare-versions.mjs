@@ -3,15 +3,18 @@ import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { impact, nextVersion, modules } from './versions.mjs';
+import {releaseScope} from './legacy-release-scopes.mjs';
 
 const git = (...args) => execFileSync('git', args, {encoding:'utf8'}).trim();
 const file = '.github/versions.json';
 const state = JSON.parse(readFileSync(file));
 const head = git('rev-parse', 'HEAD');
 const changes = new Map();
-const log = git('log', '--no-merges', '--reverse', '--format=%B%x00', state.through + '..HEAD');
-for (const message of log.split('\0')) {
-  const change = impact(message.trim());
+const log = git('log', '--no-merges', '--reverse', '--format=%H%x00%B%x00', state.through + '..HEAD').split('\0');
+for (let i=0; i+1<log.length; i+=2) {
+  const sha = log[i].trim(), message = log[i+1].trim();
+  const change = impact(message);
+  if (change) change.scope = releaseScope(sha,change.scope);
   if (!change) continue;
   if (!modules.has(change.scope)) throw new Error('Unknown release scope ' + change.scope);
   for (const name of new Set([change.scope, 'repo'])) {

@@ -13,10 +13,10 @@ test('prepares a single batch across modules and ignores the release commit', t 
     cwd, env: {...process.env, RUNNER_TEMP:cwd}
   });
   for (const dir of ['.github', 'scripts', 'docs']) mkdirSync(join(cwd, dir));
-  for (const file of ['scripts/versions.mjs', 'scripts/update-changelog.mjs', 'scripts/prepare-versions.mjs'])
+  for (const file of ['scripts/legacy-release-scopes.mjs', 'scripts/commit-policy.mjs', 'scripts/versions.mjs', 'scripts/update-changelog.mjs', 'scripts/prepare-versions.mjs'])
     copyFileSync(file, join(cwd, file));
   writeFileSync(join(cwd,'README.md'), 'latest%20version-00.00.00-lightgrey');
-  writeFileSync(join(cwd,'docs/changelog.mdx'), '<!-- releases -->\nNo releases yet.\n');
+  writeFileSync(join(cwd,'docs/changelog.mdx'), '{/* releases */}\nNo releases yet.\n');
   git('init', '-q');
   git('config', 'user.name', 'Test');
   git('config', 'user.email', 'test@example.org');

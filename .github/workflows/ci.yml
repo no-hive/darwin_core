@@ -8,10 +8,15 @@ name: CI
 
 on:
   push:
+    branches: [main, staging]
   pull_request:
   workflow_dispatch:
   schedule:
     - cron: '23 3 * * 1'
+
+env:
+  CI: 'true'
+  DWC_CI_SNAPSHOT: 'true'
 
 permissions:
   contents: read
@@ -27,6 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
+      docs: ${{ steps.filter.outputs.docs }}
       web: ${{ steps.filter.outputs.web }}
       app: ${{ steps.filter.outputs.app }}
       tools: ${{ steps.filter.outputs.tools }}
@@ -39,6 +45,20 @@ jobs:
       data_access: ${{ steps.filter.outputs.data_access }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check contribution flow
+        run: node scripts/check-contribution.mjs
+      - name: Check new commit messages
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/check-commits.mjs "$BASE_SHA" "$HEAD_SHA"
       - name: Test release changelog
         run: node --test scripts/*.test.mjs
       - uses: dorny/paths-filter@v3
@@ -46,6 +66,10 @@ jobs:
         if: github.event_name != 'schedule' && github.event_name != 'workflow_dispatch'
         with:
           filters: |
+            docs:
+              - 'docs/**'
+              - 'scripts/check-docs.mjs'
+              - '.github/workflows/ci.yml'
             web:
               - 'contracts/**'
               - 'frontend/web/**'
@@ -55,13 +79,21 @@ jobs:
             app:
               - 'frontend/app/**'
               - 'frontend/web/src/**'
+              - 'frontend/web/qa/catalog-v2-local.test.mjs'
+              - 'frontend/web/qa/redesign-hydration.test.mjs'
+              - 'frontend/web/qa/search-filters.test.mjs'
+              - 'frontend/web/qa/app-activity.test.mjs'
               - 'frontend/web/package.json'
               - 'frontend/web/package-lock.json'
               - '.github/workflows/ci.yml'
             tools:
               - 'frontend/tools/**'
-              - 'frontend/app/**'
-              - 'frontend/web/**'
+              - 'frontend/web/archive/tools/**'
+              - 'frontend/web/src/build-tools.mjs'
+              - 'frontend/web/qa/tools-regression.test.mjs'
+              - 'frontend/web/qa/helpers/tools-thread.mjs'
+              - 'frontend/web/package.json'
+              - 'frontend/web/package-lock.json'
               - '.github/workflows/ci.yml'
             studio:
               - 'frontend/studio/**'
@@ -93,6 +125,25 @@ jobs:
               - 'contracts/agora-governor-fork/**'
               - '.github/workflows/ci.yml'
 
+  docs:
+    name: Docs
+    needs: changes
+    if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.docs == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/check-docs.mjs
+      - run: npx --yes mint@4.3.206 validate
+        working-directory: docs
+      - run: npx --yes mint@4.3.206 broken-links
+        working-directory: docs
+
   web:
     name: Web
     needs: changes
@@ -104,6 +155,8 @@ jobs:
         working-directory: frontend/web
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -126,12 +179,26 @@ jobs:
       - run: npm run build
         env:
           DWC_INCLUDE_GROUP: true
-      - run: npm run check
-      - run: node --test qa/publication.test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-${{ github.sha }}
+          path: frontend/web/dist/
+          retention-days: 1
+          if-no-files-found: error
+      - run: npm run verify
+      - run: node --test qa/publication.test.mjs qa/home-hero-loading.test.mjs
+      - run: npx playwright install --with-deps chromium
+      - run: npm run qa:browser:smoke
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-failures-${{ github.run_id }}
+          path: frontend/web/qa/results/
+          retention-days: 7
 
   app:
     name: App
-    needs: changes
+    needs: [changes, web]
     if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.app == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -140,14 +207,20 @@ jobs:
         working-directory: frontend/web
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
           cache: npm
           cache-dependency-path: frontend/web/package-lock.json
       - run: npm ci --no-audit --no-fund
-      # React regression tests need repair after the monorepo migration.
-      - run: node src/build-app.mjs
+      # Reuse the exact website output from this run for App route fixtures.
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-${{ github.sha }}
+          path: frontend/web/dist
+      - run: npm run qa:react
 
   tools:
     name: Tools
@@ -160,17 +233,14 @@ jobs:
         working-directory: frontend/web
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
           cache: npm
           cache-dependency-path: frontend/web/package-lock.json
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install Pillow==13.0.0
       - run: npm ci --no-audit --no-fund
-      - run: npm run build
       - run: npm run qa:tools
 
   studio:
@@ -184,6 +254,8 @@ jobs:
         working-directory: frontend/studio
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -201,6 +273,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: foundry-rs/foundry-toolchain@v1
         with:
           version: v1.10.1
@@ -240,6 +314,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: foundry-rs/foundry-toolchain@v1
         with:
           version: v1.10.1
@@ -291,6 +367,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: foundry-rs/foundry-toolchain@v1
         with:
           version: v1.10.1
@@ -320,6 +398,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: foundry-rs/foundry-toolchain@v1
         with:
           version: v1.10.1
@@ -346,7 +426,7 @@ jobs:
   result:
     name: CI result
     if: always()
-    needs: [changes, web, app, tools, studio, data-access, contracts-unit, contracts-integration, contracts-fuzz]
+    needs: [changes, docs, web, app, tools, studio, data-access, contracts-unit, contracts-integration, contracts-fuzz]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -367,6 +447,7 @@ jobs:
           changed = lambda name: changes.get(name) == 'true'
           expected = {
               'changes': True,
+              'docs': manual or changed('docs'),
               'web': manual or changed('web'),
               'app': manual or changed('app'),
               'tools': manual or changed('tools'),

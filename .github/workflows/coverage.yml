@@ -3,6 +3,13 @@ name: Test coverage
 on:
   push:
     branches: [main]
+    paths:
+      - 'contracts/**'
+      - 'frontend/**'
+      - 'sdk/**'
+      - 'subgraph/**'
+      - 'scripts/*coverage*'
+      - '.github/workflows/coverage.yml'
   pull_request:
     paths:
       - 'contracts/**'
@@ -14,12 +21,21 @@ on:
       - 'scripts/coverage-badge.test.py'
       - '.github/workflows/coverage.yml'
 
+concurrency:
+  group: coverage-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: 'true'
+  DWC_CI_SNAPSHOT: 'true'
+
 permissions:
   contents: read
 
 jobs:
   contracts:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     outputs:
       counts: ${{ steps.report.outputs.counts }}
     steps:
@@ -36,6 +52,7 @@ jobs:
 
   project:
     needs: contracts
+    timeout-minutes: 30
     runs-on: ubuntu-24.04  # Matchstick 0.6.0 supports Ubuntu 22 and 24.
     defaults:
       run:
@@ -85,6 +102,7 @@ jobs:
     needs: project
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     concurrency: coverage-badges
     permissions:
       contents: write

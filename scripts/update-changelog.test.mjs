@@ -38,9 +38,9 @@ test('records releases in their module, preserves history and rejects invalid no
     assert.equal(readFileSync(readme, 'utf8'), 'latest%20version-01.02.03-3b654b');
     const result = readFileSync(page, 'utf8');
     assert.ok(result.indexOf('release:app/v1.1.0') < result.indexOf('release:app/v1.0.0'));
-    assert.ok(result.includes('<!-- release:sdk/v0.1.0 -->'));
-    assert.ok(result.includes('<!-- release:subgraph/v0.1.0 -->'));
-    assert.ok(result.includes('<!-- release:main-protocol/v1.0.0 -->'));
+    assert.ok(result.includes('{/* release:sdk/v0.1.0 */}'));
+    assert.ok(result.includes('{/* release:subgraph/v0.1.0 */}'));
+    assert.ok(result.includes('{/* release:main-protocol/v1.0.0 */}'));
     assert.notEqual(run('app/v2.0.0', '## Notes\n- Invalid').status, 0);
     assert.notEqual(run('unknown/v1.0.0').status, 0);
     assert.equal(readFileSync(page, 'utf8'), result);

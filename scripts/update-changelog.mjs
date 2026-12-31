@@ -18,13 +18,13 @@ const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').rep
   .replaceAll('{', '&#123;').replaceAll('}', '&#125;').replaceAll('[', '&#91;').replaceAll(']', '&#93;')
   .replaceAll('*', '&#42;').replaceAll('_', '&#95;').replaceAll('`', '&#96;').replaceAll('|', '&#124;');
 const version = `v${major}.${minor}.${patch}`;
-const marker = `<!-- release:${module}/${version} -->`;
+const marker = `{/* release:${module}/${version} */}`;
 const path = 'docs/changelog.mdx';
 let content = readFileSync(path, 'utf8');
 if (content.includes(marker)) {
   console.log(`Release ${module}/${version} already recorded.`);
 } else {
-  const anchor = '<!-- releases -->\n';
+  const anchor = '{/* releases */}\n';
   if (!content.includes(anchor)) throw new Error('Missing releases anchor.');
   const entry = `${marker}\n## ${modules.get(module)} ${version} — ${date}\n\n${lines.map(line => `- ${escape(line.replace(/^-\s+/, ''))}`).join('\n')}\n\n`;
   content = content.replace(anchor, anchor + entry).replace('No releases yet.\n', '');

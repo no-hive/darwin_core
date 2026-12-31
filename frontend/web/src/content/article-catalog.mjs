@@ -13,6 +13,7 @@ function snapshot() {
   return cachedSnapshot;
 }
 export const contentTags = () => snapshot().tags;
+export const publicationRevision = () => snapshot().publicationRevision || null;
 export function localizedArticles(locale) {
   if (!['en','es'].includes(locale)) throw Error(`Unsupported article locale: ${locale}`);
   const catalogs = snapshot().catalogs;

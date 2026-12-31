@@ -6,9 +6,9 @@ Use English for code, comments, documentation, and commit messages.
 
 1. Identify the affected module and describe the problem or proposed change.
    For substantial work, use an issue or discussion to establish context.
-2. Start from an up-to-date `staging`. Work on `staging` or use a separate
-   branch for experimental or long-running work that should not be released
-   with the rest of `staging`.
+2. Start from an up-to-date `staging`. Create a focused branch, or a fork if
+   you do not have write access. Open contributor PRs against `staging`.
+   Keep experimental work isolated until it is ready for review.
 3. Make a focused change and check affected entry points, callers and generated
    output. Make compatibility, content and deployment changes clear to reviewers.
 4. Run the relevant checks below. Inspect `git diff --check`, `git diff` and
@@ -22,8 +22,17 @@ Use English for code, comments, documentation, and commit messages.
 When `staging` is ready for release, open a pull request from `staging` to
 `main` and wait for applicable CI checks. After merging, bring `main` back
 into `staging` before the next release. `main` is the production branch.
-Site previews and deployments depend on external Cloudflare configuration.
-Repository CI does not deploy the site.
+Cloudflare's existing GitHub integration builds and publishes `main` automatically.
+Repository CI validates changes and does not deploy the website. No additional
+Cloudflare API token or account secret is needed in GitHub Actions.
+See [Deployment](DEPLOYMENT.md) for content updates, rollback and live-version checks.
+
+Release automation may open restricted `changelog/versions` or
+`changelog/release-<id>` PRs directly into `main`. These PRs may change only
+`.github/versions.json`, `README.md` and `docs/changelog.mdx`. This is the only
+automated exception to the staging route. Sync `main` back into `staging`
+after these merges too. Temporary contributor and automation branches may be
+deleted after merge; keep `main` and `staging`.
 
 ## Repository map and scopes
 
@@ -76,8 +85,14 @@ git config --local commit.template .gitmessage
 
 The `commit-msg` hook checks the first-line type, scope, separator and length.
 It does not inspect staged files or verify the meaning of the scope or
-description. The hook applies when enabled locally. GitHub merge commits and
-commits made without the hook can have different subjects.
+description. The hook applies when enabled locally. PR CI validates every newly introduced
+non-merge commit with the same policy, including commits made in GitHub's UI.
+Merge commits are exempt. Keep scoped commits with a merge commit; do not squash
+a batch containing multiple module scopes. Types and scopes are defined once in
+`scripts/commit-policy.mjs`; the release parser imports that module too.
+Historical main commits through `f678fff` are not retroactively rejected by PR
+checks. Two historical `fix(release)` commits are mapped to `repo` by exact SHA
+for version preparation only; `release` is not a valid scope for new commits.
 
 ## Website and editorial content
 
@@ -120,8 +135,12 @@ QA server and requires Playwright and a supported browser. The separate
 `npm run qa:browser` screenshot comparison requires its screenshot baseline.
 See [local development](frontend/web/README-LOCAL.md) for setup.
 
-For App changes, `npm run qa:react` in `frontend/web` provides relevant
-coverage. `npm run qa:tools` tests the frozen tool-processing library without
+For App changes, `npm run qa:react` in `frontend/web` runs the maintained DOM
+regression suites for catalog filters, route hydration, search chips and activity.
+`npm run qa:browser:smoke` checks public navigation and App input at desktop and
+mobile widths. These checks are required by CI for applicable changes.
+The old `qa/react-regression.test.mjs` documents the pre-redesign UI and is not the
+current acceptance suite; do not re-enable its old selectors without migration. `npm run qa:tools` tests the frozen tool-processing library without
 publishing the tools. For Studio, Subgraph, SDK and Foundry projects, consult
 their package scripts and applicable jobs in [CI](.github/workflows/ci.yml).
 Include integration checks when affected.
@@ -143,10 +162,32 @@ and the fuzz stage runs the full Agora suite with more inputs. The scheduled
 run increases fuzz and invariant settings. Agora formatting is not enforced
 because its retained upstream files use a different format.
 
+PR CI also checks the target branch, restricted release paths and new commit
+messages. Docs changes run a local reference/configuration check, pinned Mintlify
+validation and broken-link detection. Locally run `node scripts/check-docs.mjs`
+from the repository root, then `npx --yes mint@4.3.206 validate` and
+`npx --yes mint@4.3.206 broken-links` inside `docs/`.
+
+CI builds the site against the committed public QA snapshot at
+`frontend/web/qa/fixtures/published.json`, avoiding unrelated Sanity edits during a
+code review. Set `CI=true DWC_CI_SNAPSHOT=true` only for QA builds; never set
+`DWC_CI_SNAPSHOT` in Cloudflare. Normal production builds fetch current published
+Sanity content. Fixture updates must be reviewed as test data changes. The
+scheduled editorial check validates live content separately when enabled.
+
 Configure the stable `CI result` check as required in branch protection. It
 accepts intentionally skipped component jobs and fails if change detection or
 an applicable job fails. Retire any required checks from the old standalone
-frontend workflows when updating branch protection.
+frontend workflows when updating branch protection. Review and import the
+templates under `.github/rulesets/` for `main` and `staging`; committing these
+files does not change GitHub settings. They require `CI result`, resolved review
+threads and a review, and block force pushes/deletion. Release maintainers must
+use merge commits so module release history is preserved.
+
+Coverage is reported separately and is not a replacement for behavior tests or
+the `CI result` gate. Push CI runs on `main`/`staging`; contributor feature
+branches are checked through PRs. CI on a protected branch after merging remains
+intentional verification of the final tree.
 
 ## Licensing
 

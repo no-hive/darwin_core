@@ -70,6 +70,6 @@ for (let offset = 0; offset < socialCards.length; offset += 6) {
 }
 const target = path.join(root, '.migration/content', preview ? 'drafts.json' : 'published.json');
 await mkdir(path.dirname(target), {recursive:true});
-await writeFile(target + '.tmp', JSON.stringify({schema:1, source:'sanity', perspective:preview?'drafts':'published', projectId:config.projectId, dataset:config.dataset, catalogs, tags}) + '\n', {mode:0o600});
+await writeFile(target + '.tmp', JSON.stringify({schema:1, source:'sanity', perspective:preview?'drafts':'published', projectId:config.projectId, dataset:config.dataset, publicationRevision:revisionOf(documents.filter(doc => SITE.locales.includes(doc.locale))), catalogs, tags}) + '\n', {mode:0o600});
 await rename(target + '.tmp', target);
 console.log(`Prepared ${catalogs.en.length} English and ${catalogs.es.length} Spanish articles from Sanity.`);

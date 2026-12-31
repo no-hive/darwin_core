@@ -52,7 +52,7 @@ async function serve(request, env) {
   }
   if (response.ok && (explicit || (page && markdown))) headers.set('Content-Type','text/markdown; charset=utf-8');
   if (route === '/llms.txt') headers.set('Content-Type','text/plain; charset=utf-8');
-  if (route === '/publication.json') headers.set('Cache-Control','no-store');
+  if (route === '/publication.json' || route === '/build-info.json') headers.set('Cache-Control','no-store');
   return new Response(response.body,{status:response.status,headers});
 }
 export default {

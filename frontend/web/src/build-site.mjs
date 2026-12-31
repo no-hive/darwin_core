@@ -20,7 +20,13 @@ function run(args) {
   if (result.status !== 0) throw new Error(`Build failed (${result.status ?? result.signal}): ${args[0]}`);
 }
 
-if (source === 'sanity') run(['cms/scripts/fetch-content.mjs']);
+if (process.env.DWC_CI_SNAPSHOT === 'true') {
+  if (process.env.CI !== 'true' || process.env.DWC_BUILD_TARGET === 'preview')
+    throw Error('The QA snapshot is allowed only in CI checks, never production or draft builds.');
+  const {mkdirSync} = await import('node:fs');
+  mkdirSync(path.dirname(snapshot), {recursive:true});
+  copyFileSync(path.join(root,'qa/fixtures/published.json'), snapshot);
+} else if (source === 'sanity') run(['cms/scripts/fetch-content.mjs']);
 if (renderer === 'astro') {
   run(['src/build-media.mjs']);
   const packageRoot = path.join(root, 'node_modules/astro');
@@ -37,5 +43,10 @@ if(process.env.DWC_GROUP_NETWORK || process.env.DWC_INCLUDE_GROUP === 'true'){
 if(process.env.DWC_GROUP_NETWORK){
   copyFileSync(process.env.DWC_GROUP_NETWORK,path.join(root,'dist/group-network.json'));
 }
+const {writeFileSync} = await import('node:fs');
+const {execFileSync} = await import('node:child_process');
+const revision = process.env.GITHUB_SHA || process.env.WORKERS_CI_COMMIT_SHA || process.env.CF_PAGES_COMMIT_SHA || execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
+if (!/^[a-f0-9]{40}$/.test(revision)) throw Error('Missing or invalid build commit SHA.');
+writeFileSync(path.join(root,'dist/build-info.json'),JSON.stringify({schema:1,commit:revision,content:process.env.DWC_CI_SNAPSHOT==='true'?'qa-snapshot':'sanity',builtAt:new Date().toISOString()})+'\n');
 run(['cms/scripts/delivery-manifest.mjs']);
 console.log(`Article renderer: ${renderer}; all articles (EN/ES). No QA was run by the build.`);

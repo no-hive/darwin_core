@@ -23,7 +23,7 @@
     "cms:delivery:build": "node cms/scripts/build-delivery.mjs",
     "cms:delivery:record-publication": "node cms/scripts/delivery-manifest.mjs record-publication",
     "qa:delivery": "node --test qa/delivery-regression.test.mjs",
-    "qa:react": "node --test qa/react-regression.test.mjs",
+    "qa:react": "node --test qa/catalog-v2-local.test.mjs qa/redesign-hydration.test.mjs qa/search-filters.test.mjs qa/app-activity.test.mjs",
     "api:build": "node backend/scripts/build.mjs",
     "api:migrate": "node backend/scripts/migrate.mjs",
     "api:index": "node backend/scripts/index-once.mjs",
@@ -31,7 +31,9 @@
     "api:sync-articles": "node backend/scripts/sync-article-search.mjs",
     "build:tools": "node src/build-tools.mjs",
     "qa:tools": "npm run build:tools && node --test qa/tools-regression.test.mjs",
-    "qa:preservation": "node --test qa/redesign-layout.test.mjs qa/redesign-scope.test.mjs"
+    "qa:preservation": "node --test qa/redesign-layout.test.mjs qa/redesign-scope.test.mjs",
+    "qa:browser:smoke": "playwright test --config qa/playwright.config.mjs ci-smoke.spec.mjs --project=desktop --project=mobile",
+    "qa:docs": "node ../../scripts/check-docs.mjs"
   },
   "devDependencies": {
     "@mantine/core": "9.8.1",
