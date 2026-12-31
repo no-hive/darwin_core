@@ -36,12 +36,13 @@ if (content.includes(marker)) {
 if (module === 'repo') {
   const readme = readFileSync('README.md', 'utf8');
   const badge = /latest%20version-(\d+\.\d+\.\d+)-(lightgrey|blue|[a-f\d]{6})/i;
-  const current = readme.match(badge)?.[1];
+  const match = readme.match(badge);
+  const current = match?.[1];
   if (!current) throw new Error('Missing project version badge');
   const previous = current.split('.').map(BigInt);
   const delta = [major, minor, patch].map((part, i) => BigInt(part) - previous[i]);
   if (delta.find(value => value !== 0n) > 0n) {
-    const color = current[2].toLowerCase() === 'lightgrey' ? 'blue' : current[2];
+    const color = match[2].toLowerCase() === 'lightgrey' ? 'blue' : match[2];
     const updated = readme.replace(badge, `latest%20version-${displayVersion(version.slice(1))}-${color}`);
     writeFileSync('README.md', updated);
   }
