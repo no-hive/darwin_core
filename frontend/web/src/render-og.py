@@ -103,7 +103,7 @@ def main():
     batch = json.load(sys.stdin)
     root = Path(batch['root'])
     assets = root / 'src/site/assets'
-    cache = root / '.migration/og'
+    cache = root / '.build/og'
     rendered = cache / 'cards'
     rendered.mkdir(parents=True, exist_ok=True)
     with Image.open(assets / 'dwc-crab-crystal-v2.png') as image:

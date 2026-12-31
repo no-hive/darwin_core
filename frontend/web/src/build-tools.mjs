@@ -2,7 +2,7 @@ import {build,transform} from 'esbuild';
 import {mkdir,readFile,writeFile,rm} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
-const root=path.resolve(import.meta.dirname,'..'),out=path.join(root,'.migration/tools');
+const root=path.resolve(import.meta.dirname,'..'),out=path.join(root,'.build/tools');
 await rm(out,{recursive:true,force:true});await mkdir(out,{recursive:true});
 const result=await build({entryPoints:[path.join(root,'../tools/src/runtime.js')],nodePaths:[path.join(root,'node_modules')],bundle:true,write:false,platform:'browser',format:'iife',globalName:'DwcToolRuntime',target:'es2022',external:['stream'],minify:true,legalComments:'eof',banner:{js:'/*! pako 3.0.2 + sax 1.6.1: /assets/vendor/tools-runtime-LICENSES.txt */'},logLevel:'info'});
 const bytes=result.outputFiles[0].contents,digest=createHash('sha256').update(bytes).digest('hex').slice(0,20),runtime=`tools-runtime-${digest}.js`;

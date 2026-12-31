@@ -8,7 +8,7 @@
     "en": [
       {
         "documentId": "mvafy5273HKycRctDDXCaI",
-        "id": "research-contributor-credit-beyond-authorship",
+        "id": "mvafy5273HKycRctDDXCaI",
         "locale": "en",
         "slug": "research-contributor-credit-beyond-authorship",
         "title": "How to Credit Research Contributors",
@@ -360,14 +360,14 @@
           }
         ],
         "relatedArticles": [
-          "citizen-science-biodiversity-data",
-          "biodiversity-data-commons-desci"
+          "mvafy5273HKycRctDDXQBR",
+          "6bEBCy4npA01ry5YGzazhm"
         ],
         "socialMedia": null
       },
       {
         "documentId": "BggMXm3bIOz9quqe6YPxc1",
-        "id": "ipfs-research-data-persistence",
+        "id": "BggMXm3bIOz9quqe6YPxc1",
         "locale": "en",
         "slug": "ipfs-research-data-persistence",
         "title": "IPFS for Research Data: Preserving Access",
@@ -731,14 +731,14 @@
           }
         ],
         "relatedArticles": [
-          "prepare-biodiversity-csv-darwin-core",
-          "biodiversity-data-commons-desci"
+          "6bEBCy4npA01ry5YGzaqsO",
+          "6bEBCy4npA01ry5YGzazhm"
         ],
         "socialMedia": null
       },
       {
         "documentId": "6bEBCy4npA01ry5YGzaqsO",
-        "id": "prepare-biodiversity-csv-darwin-core",
+        "id": "6bEBCy4npA01ry5YGzaqsO",
         "locale": "en",
         "slug": "prepare-biodiversity-csv-darwin-core",
         "title": "How to Prepare CSV Data for Darwin Core",
@@ -1142,14 +1142,14 @@
           }
         ],
         "relatedArticles": [
-          "what-is-darwin-core-standard",
-          "darwin-core-event-date-format"
+          "BggMXm3bIOz9quqe6YPzjd",
+          "6bEBCy4npA01ry5YGzas7U"
         ],
         "socialMedia": null
       },
       {
         "documentId": "6bEBCy4npA01ry5YGzas7U",
-        "id": "darwin-core-event-date-format",
+        "id": "6bEBCy4npA01ry5YGzas7U",
         "locale": "en",
         "slug": "darwin-core-event-date-format",
         "title": "Darwin Core Dates: Formats and Ranges",
@@ -1547,14 +1547,14 @@
           }
         ],
         "relatedArticles": [
-          "prepare-biodiversity-csv-darwin-core",
-          "biodiversity-data-deduplication"
+          "6bEBCy4npA01ry5YGzaqsO",
+          "mvafy5273HKycRctDDXIcZ"
         ],
         "socialMedia": null
       },
       {
         "documentId": "mvafy5273HKycRctDDXIcZ",
-        "id": "biodiversity-data-deduplication",
+        "id": "mvafy5273HKycRctDDXIcZ",
         "locale": "en",
         "slug": "biodiversity-data-deduplication",
         "title": "How to Find Duplicate Biodiversity Records",
@@ -1934,14 +1934,14 @@
           }
         ],
         "relatedArticles": [
-          "prepare-biodiversity-csv-darwin-core",
-          "darwin-core-event-date-format"
+          "6bEBCy4npA01ry5YGzaqsO",
+          "6bEBCy4npA01ry5YGzas7U"
         ],
         "socialMedia": null
       },
       {
         "documentId": "mvafy5273HKycRctDDXKXq",
-        "id": "what-is-desci-decentralized-science",
+        "id": "mvafy5273HKycRctDDXKXq",
         "locale": "en",
         "slug": "what-is-desci-decentralized-science",
         "title": "What Is Decentralized Science (DeSci)?",
@@ -2302,14 +2302,14 @@
           }
         ],
         "relatedArticles": [
-          "biodiversity-data-commons-desci",
-          "what-is-darwin-core-standard"
+          "6bEBCy4npA01ry5YGzazhm",
+          "BggMXm3bIOz9quqe6YPzjd"
         ],
         "socialMedia": null
       },
       {
         "documentId": "BggMXm3bIOz9quqe6YPzjd",
-        "id": "what-is-darwin-core-standard",
+        "id": "BggMXm3bIOz9quqe6YPzjd",
         "locale": "en",
         "slug": "what-is-darwin-core-standard",
         "title": "What Is the Darwin Core Standard?",
@@ -2679,14 +2679,14 @@
           }
         ],
         "relatedArticles": [
-          "prepare-biodiversity-csv-darwin-core",
-          "darwin-core-event-date-format"
+          "6bEBCy4npA01ry5YGzaqsO",
+          "6bEBCy4npA01ry5YGzas7U"
         ],
         "socialMedia": null
       },
       {
         "documentId": "BggMXm3bIOz9quqe6YPztJ",
-        "id": "darwin-core-vs-gbif",
+        "id": "BggMXm3bIOz9quqe6YPztJ",
         "locale": "en",
         "slug": "darwin-core-vs-gbif",
         "title": "Darwin Core vs GBIF: What Is the Difference?",
@@ -3042,14 +3042,14 @@
           }
         ],
         "relatedArticles": [
-          "what-is-darwin-core-standard",
-          "prepare-biodiversity-csv-darwin-core"
+          "BggMXm3bIOz9quqe6YPzjd",
+          "6bEBCy4npA01ry5YGzaqsO"
         ],
         "socialMedia": null
       },
       {
         "documentId": "6bEBCy4npA01ry5YGzayi6",
-        "id": "darwin-core-occurrence-event-taxon",
+        "id": "6bEBCy4npA01ry5YGzayi6",
         "locale": "en",
         "slug": "darwin-core-occurrence-event-taxon",
         "title": "Occurrence, Event and Taxon in Darwin Core",
@@ -3401,14 +3401,14 @@
           }
         ],
         "relatedArticles": [
-          "what-is-darwin-core-standard",
-          "prepare-biodiversity-csv-darwin-core"
+          "BggMXm3bIOz9quqe6YPzjd",
+          "6bEBCy4npA01ry5YGzaqsO"
         ],
         "socialMedia": null
       },
       {
         "documentId": "mvafy5273HKycRctDDXQBR",
-        "id": "citizen-science-biodiversity-data",
+        "id": "mvafy5273HKycRctDDXQBR",
         "locale": "en",
         "slug": "citizen-science-biodiversity-data",
         "title": "How Citizen Science Builds Biodiversity Data",
@@ -3764,14 +3764,14 @@
           }
         ],
         "relatedArticles": [
-          "what-is-darwin-core-standard",
-          "research-contributor-credit-beyond-authorship"
+          "BggMXm3bIOz9quqe6YPzjd",
+          "mvafy5273HKycRctDDXCaI"
         ],
         "socialMedia": null
       },
       {
         "documentId": "6bEBCy4npA01ry5YGzazhm",
-        "id": "biodiversity-data-commons-desci",
+        "id": "6bEBCy4npA01ry5YGzazhm",
         "locale": "en",
         "slug": "biodiversity-data-commons-desci",
         "title": "Building a Biodiversity Data Commons",
@@ -4132,8 +4132,8 @@
           }
         ],
         "relatedArticles": [
-          "prepare-biodiversity-csv-darwin-core",
-          "ipfs-research-data-persistence"
+          "6bEBCy4npA01ry5YGzaqsO",
+          "BggMXm3bIOz9quqe6YPxc1"
         ],
         "socialMedia": null
       }

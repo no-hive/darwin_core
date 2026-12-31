@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {parseHTML} from 'linkedom';
 import {SITE,PROJECT_LINKS} from '../src/config/site.mjs';
-import {REDIRECTS} from '../src/config/redirects.mjs';
+import {ENTRY_ROUTES} from '../src/config/entry-routes.mjs';
 import {publication,sitemap} from '../src/lib/publication.mjs';
 import {createOgSpec} from '../src/lib/og-images.mjs';
 import {imageDimensions} from '../src/lib/images.mjs';
@@ -13,7 +13,7 @@ import {routes} from './routes.mjs';
 
 const get = (path,accept='text/html',assets=ASSETS) => worker.fetch(new Request(new URL(path,SITE.origin),{headers:{accept}}),{ASSETS:assets});
 test('Redirects, preferences and Markdown errors',async () => {
-  for(const [from,to] of Object.entries(REDIRECTS)){
+  for(const [from,to] of Object.entries(ENTRY_ROUTES)){
     const response = await get(from + '?ref=website');
     assert.equal(response.status,302);
     assert.equal(response.headers.get('Location'),new URL(to,SITE.origin).href + (to.startsWith('/')?'?ref=website':''));
@@ -28,16 +28,16 @@ test('Redirects, preferences and Markdown errors',async () => {
   assert.equal(await (await get('/index.md')).text(),await (await get('/en/','text/markdown')).text());
 });
 
-test('Slug history follows identity, collapses chains and respects withdrawals',async () => {
-  const post = slug => ({locale:'en',id:'post1',slug});
-  const first = publication([post('one')]);
-  const second = publication([post('two')],first);
-  const third = publication([post('three')],second);
-  assert.deepEqual(third.redirects,{'/en/blog/one/':'/en/blog/three/','/en/blog/two/':'/en/blog/three/'});
-  const assets = {fetch:async input => (input.pathname === '/publication.json' ? Response.json(third) : new Response(null,{status:404}))};
-  assert.equal((await get('/en/blog/one/?x=1','text/html',assets)).headers.get('location'),SITE.origin + '/en/blog/three/?x=1');
-  assert.deepEqual(publication([],third).redirects,{});
+test('publication contains current identities and no URL aliases',async () => {
+  const post = slug => ({locale:'en',documentId:'post1',slug});
+  const current = publication([post('current')]);
+  assert.equal(current.schema,1);
+  assert.deepEqual(Object.values(current.posts),['/en/blog/current/']);
+  assert.equal(Object.hasOwn(current,'redirects'),false);
+  const assets = {fetch:async () => new Response(null,{status:404})};
+  assert.equal((await get('/en/blog/unpublished/','text/html',assets)).status,404);
   assert.throws(()=>publication([post('../invalid')]));
+  assert.throws(()=>publication([post('a'),post('b')]));
   assert.throws(()=>sitemap([SITE.origin+'/en/app/'],SITE.origin,new Map()));
   assert.throws(()=>sitemap(['https://example.org/en/blog/'],SITE.origin,new Map()));
 });

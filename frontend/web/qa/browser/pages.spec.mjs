@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { routes, locales } from '../routes.mjs';
-import { REDIRECTS } from '../../src/config/redirects.mjs';
+import { ENTRY_ROUTES } from '../../src/config/entry-routes.mjs';
 
 for (const route of routes) {
   test(`page ${route} uses its expected shell`, async ({ page }) => {
@@ -119,7 +119,7 @@ test('public menu keeps the original accents by section', async ({ page }) => {
   });
 });
 
-for (const [from, to] of Object.entries(REDIRECTS)) {
+for (const [from, to] of Object.entries(ENTRY_ROUTES)) {
   test('HTTP redirect ' + from, async ({ request, baseURL }) => {
     const response = await request.get(from, { maxRedirects: 0 });
     expect(response.status()).toBe(302);

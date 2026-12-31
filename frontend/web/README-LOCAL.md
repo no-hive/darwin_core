@@ -18,7 +18,7 @@ Run npm run dev in frontend/studio to edit post documents. The production build 
 
 Use node start-local.mjs after npm run build for HTTP redirects, Markdown negotiation and preview checks. Deploy the Worker and assets together with wrangler.jsonc. Set its PUBLIC_ORIGIN variable to the build origin. Other hosts receive noindex. Static file hosting alone omits the HTTP behavior.
 
-Cloudflare's existing GitHub integration publishes `main`; GitHub Actions does not deploy the website and needs no Cloudflare API secrets. Sanity edits require a Cloudflare rebuild through the existing provider integration. The optional `Editorial freshness` workflow only compares published content with live metadata. See [deployment and rollback](../../DEPLOYMENT.md) for the authoritative setup and trigger instructions.
+Cloudflare's existing GitHub integration publishes `main`; GitHub Actions does not deploy the website and needs no Cloudflare API secrets. Sanity edits require a Cloudflare rebuild through the existing provider integration. The optional `Editorial freshness` workflow only compares published content with live metadata. See [deployment setup](../../DEPLOYMENT.md) for the authoritative setup and trigger instructions.
 
 The website's GraphQL SDK and Subgraph are separate read-only modules under `sdk/` and `subgraph/`. `backend/` and `frontend/api/` contain a retained Sites-only server-mode prototype; they are not connected to the current Cloudflare Worker. See [backend status](backend/README.md) before changing that code.
 

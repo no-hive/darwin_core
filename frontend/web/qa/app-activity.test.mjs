@@ -7,8 +7,8 @@ import {parseHTML} from 'linkedom';
 import {PROTOTYPE} from '../src/content/prototype.mjs';
 import worker from '../src/worker.mjs';
 import {ASSETS} from './serve.mjs';
-await build({stdin:{contents:"export {createLocalRepository} from './../app/src/repository';export {feedEvents} from './../app/src/feed';",resolveDir:process.cwd(),loader:'tsx'},nodePaths:[path.resolve('node_modules')],bundle:true,platform:'node',format:'esm',packages:'external',jsx:'automatic',outfile:'.migration/qa-app-activity.mjs',logLevel:'silent'});
-const {createLocalRepository,feedEvents}=await import('../.migration/qa-app-activity.mjs');
+await build({stdin:{contents:"export {createLocalRepository} from './../app/src/repository';export {feedEvents} from './../app/src/feed';",resolveDir:process.cwd(),loader:'tsx'},nodePaths:[path.resolve('node_modules')],bundle:true,platform:'node',format:'esm',packages:'external',jsx:'automatic',outfile:'.build/qa-app-activity.mjs',logLevel:'silent'});
+const {createLocalRepository,feedEvents}=await import('../.build/qa-app-activity.mjs');
 
 test('app introduction redirects and navigation are consistent',async()=>{
  for(const route of ['/app/','/en/app/']){const response=await worker.fetch(new Request('https://example.test'+route),{ASSETS});assert.equal(response.status,302);assert.equal(new URL(response.headers.get('location')).pathname,'/en/app/intro/');}

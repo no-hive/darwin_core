@@ -4,7 +4,7 @@ import {adminDatabase,operatorFailure} from './operator.mjs';
 if(process.argv.length>3||process.argv[2]&&process.argv[2]!=='--apply')throw Error('Usage: npm run api:sync-articles [-- --apply]');
 if(process.argv[2]!=='--apply')console.log('Plan only: stage a confirmed published Sanity catalog in batches of 50; atomically activate it and enqueue reconciliation. No files or database were read.');
 else try{
- const filename=path.resolve(process.env.DWC_CONTENT_SNAPSHOT||'.migration/content/published.json');
+ const filename=path.resolve(process.env.DWC_CONTENT_SNAPSHOT||'.build/content/published.json');
  if((await stat(filename)).size>64*1024*1024)throw Error();
  const snapshot=JSON.parse(await readFile(filename,'utf8'));
  const release=process.env.DWC_SEARCH_RELEASE_ID;

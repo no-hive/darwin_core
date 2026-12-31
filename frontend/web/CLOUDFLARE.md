@@ -19,5 +19,5 @@ Sanity articles are fetched during the build. Changes in Sanity alone require a 
 
 To validate locally after building, run `npx wrangler deploy --dry-run`.
 No `.assetsignore` is needed for the current static output: it contains no Worker entry point.
-The optional examples under `cloudflare/` and `cms/delivery/` describe separate services
-and are not used by this static site deployment.
+The optional examples under `cloudflare/` describe separate services and are not
+used by this static site deployment.

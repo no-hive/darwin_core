@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {mkdir,readFile,writeFile,rm} from 'node:fs/promises';
 import path from 'node:path';
 
-const root=path.resolve(import.meta.dirname,'..'),out=path.join(root,'.migration/app');
+const root=path.resolve(import.meta.dirname,'..'),out=path.join(root,'.build/app');
 await mkdir(out,{recursive:true});
 const common={nodePaths:[path.join(root,'node_modules')],bundle:true,format:'esm',jsx:'automatic',target:'es2022',define:{'process.env.NODE_ENV':'"production"'},logLevel:'info'};
 await build({...common,entryPoints:[path.join(root,'../app/src/server.tsx')],outfile:path.join(out,'server.mjs'),platform:'node',packages:'external'});

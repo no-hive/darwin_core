@@ -5,7 +5,7 @@ from PIL import Image, __version__ as pillow_version
 
 request = json.load(sys.stdin)
 root = Path(request['root'])
-output = root / '.migration/media/files'
+output = root / '.build/media/files'
 output.mkdir(parents=True, exist_ok=True)
 manifest = {'schema': 1, 'images': {}}
 for filename in request['files']:
@@ -32,7 +32,7 @@ for filename in request['files']:
             variants.append({'src': '/assets/optimized/' + name, 'width': target_width, 'bytes': target.stat().st_size})
         # Keep the original as src: old clients and exact image provenance remain available.
         manifest['images'][filename] = {'src': '/assets/' + filename, 'width': width, 'height': height, 'variants': variants}
-manifest_file = root / '.migration/media/manifest.json'
+manifest_file = root / '.build/media/manifest.json'
 temporary = manifest_file.with_suffix('.tmp')
 temporary.write_text(json.dumps(manifest, ensure_ascii=False, sort_keys=True) + '\n')
 temporary.replace(manifest_file)

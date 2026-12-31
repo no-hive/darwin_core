@@ -3,14 +3,14 @@ import assert from "node:assert/strict";
 import { build } from "esbuild";
 await build({
   entryPoints: ["backend/src/validation.ts"],
-  outfile: ".migration/api/validation.mjs",
+  outfile: ".build/api/validation.mjs",
   bundle: true,
   format: "esm",
   platform: "node",
   logLevel: "silent",
 });
-const { jsonBody, command } = await import("../.migration/api/validation.mjs");
-const { handleApi } = await import("../.migration/api/worker.mjs");
+const { jsonBody, command } = await import("../.build/api/validation.mjs");
+const { handleApi } = await import("../.build/api/worker.mjs");
 test("retained API stays disabled without configuration and never trusts an anonymous request", async () => {
   const url = "https://example.test/api/v1/session";
   assert.equal((await handleApi(new Request(url), {})).status, 503);

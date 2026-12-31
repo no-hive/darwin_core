@@ -1,4 +1,4 @@
-// A single normalized catalog is shared by Astro and the legacy Blog assembler.
+// A single normalized catalog is shared by Astro and the Blog assembler.
 // local-provider adapts either local data or a server-prepared Sanity snapshot.
 // Sanity SDKs/tokens are confined to cms/scripts/fetch-content.mjs.
 export { localContentProvider as contentProvider } from './local-provider';
