@@ -26,5 +26,5 @@ export function nextVersion(current, changes) {
 }
 
 export function displayVersion(version) {
-  return version.split('.').map(part => part.padStart(2, '0')).join('.');
+  return version;
 }

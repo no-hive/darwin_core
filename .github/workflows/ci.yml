@@ -429,10 +429,51 @@ jobs:
           FOUNDRY_INVARIANT_DEPTH: ${{ github.event_name == 'schedule' && '64' || '32' }}
         run: forge test --match-test '^invariant_'
 
+  server-schema:
+    name: Server / initial schema
+    needs: changes
+    if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: darwin_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: ci-only
+      PGDATABASE: darwin_test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Initialize and exercise the v1 database
+        run: |
+          psql -v ON_ERROR_STOP=1 -f frontend/web/backend/schema.sql
+          psql -v ON_ERROR_STOP=1 -f frontend/web/backend/tests/schema.sql
+      - name: Refuse a second initialization without changing data
+        run: |
+          if psql -v ON_ERROR_STOP=1 -f frontend/web/backend/schema.sql; then
+            echo 'An existing schema must not be replaced.'
+            exit 1
+          fi
+          psql -v ON_ERROR_STOP=1 -f frontend/web/backend/tests/schema.sql
+
   result:
     name: CI result
     if: always()
-    needs: [changes, docs, web, app, tools, studio, data-access, contracts-unit, contracts-integration, contracts-fuzz]
+    needs: [changes, docs, web, app, tools, studio, data-access, contracts-unit, contracts-integration, contracts-fuzz, server-schema]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -459,6 +500,7 @@ jobs:
               'tools': manual or changed('tools'),
               'studio': manual or changed('studio'),
               'data-access': manual or changed('data_access'),
+              'server-schema': manual or changed('web'),
               'contracts-unit': full or any(changed(name) for name in ('main', 'score', 'module', 'agora', 'integration')),
               'contracts-integration': full or changed('integration'),
               'contracts-fuzz': full or any(changed(name) for name in ('score', 'agora', 'integration')),

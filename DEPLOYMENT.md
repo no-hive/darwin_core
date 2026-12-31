@@ -2,19 +2,19 @@
 
 ## Ownership
 
-Cloudflare's existing GitHub integration is the only production website publisher.
+Cloudflare's GitHub integration is the only production website publisher.
 Contributor branch or fork → PR to `staging` → reviewed PR to `main` → Cloudflare
 build and publish. GitHub Actions runs checks only; do not add a second Wrangler
 production deploy or require `CLOUDFLARE_API_TOKEN`/`CLOUDFLARE_ACCOUNT_ID` in Actions.
 Mintlify publishes `docs/` through its own GitHub integration.
 
-## Cloudflare configuration to retain
+## First website deployment
 
 - Production branch: `main`.
 - Website package: `frontend/web/`. Keep the monorepo available to the build;
   it imports `frontend/app/` and may prepare `contracts/integration/` artifacts.
 - Install: `npm ci` in the website package. Use Node 24 and Python with Pillow
-  13.0.0, matching CI. Preserve any current Foundry/group preparation settings.
+  13.0.0, matching CI. Configure group artifacts explicitly if needed.
 - Build: `npm run build` in `frontend/web/`. The generated assets are `dist/`;
   the Worker entry point and asset binding are in `frontend/web/wrangler.jsonc`.
 - Preserve the existing provider-managed deployment command and authorization.
@@ -41,7 +41,7 @@ comparison of Sanity with live `/publication.json`. A mismatch reports an error;
 it does not publish. A private Sanity dataset may require the existing read token.
 No Cloudflare API secrets are involved.
 
-## Verify and roll back
+## Verify the first deployment
 
 1. Before merge, require `CI result`. A green check confirms repository QA,
    not a Cloudflare deployment.
@@ -49,10 +49,16 @@ No Cloudflare API secrets are involved.
 3. Fetch `/build-info.json` on the live origin and compare `commit` to that SHA.
    `content` must be `sanity`, never `qa-snapshot`. Check the affected routes;
    `/publication.json` identifies the published article set.
-4. For a code rollback, revert the release with a reviewed scoped commit through
-   `staging` → `main`. Cloudflare publishes that revision automatically.
-5. For an urgent outage, use the existing project's last successful deployment
-   rollback, then reconcile the repository through a normal revert PR. Sanity
-   content is versioned separately: a code revert does not restore deleted posts.
-6. After each main/release merge, merge `main` back into `staging`. Do not force
-   push either branch. Delete merged temporary branches; retain both permanent ones.
+4. After a main/release merge, merge `main` back into `staging`. Do not force
+   push either branch. Retain both permanent branches.
+
+## First protocol and index deployment
+
+The repository does not assume deployed contracts or a public Subgraph endpoint.
+Deploy Score Storage, then the v1 registry and its configured dependencies using
+[the registry instructions](contracts/main-protocol/README.md). Record actual
+addresses and the registry deployment block in a public deployment manifest.
+Validate that manifest, configure and build the Subgraph, then deploy its index
+from the recorded start block. Verify event snapshots against transaction receipts
+before sharing the endpoint. Configure SDK clients with that endpoint and manifest.
+No website build or GitHub check deploys contracts or a Subgraph.

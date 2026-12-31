@@ -7,9 +7,7 @@ if (process.argv[2] === '--message-file') {
 } else {
   const [base,head='HEAD'] = process.argv.slice(2);
   if (!base) throw Error('Usage: node scripts/check-commits.mjs BASE [HEAD]');
-  // Validate newly introduced commits; old main history predates this policy.
-  const baseline = 'f678fff9468d73876d4a87fa5a95bd29cc796c71';
-  const commits = git('rev-list','--no-merges',`${base}..${head}`,'--not',baseline).split('\n').filter(Boolean);
+  const commits = git('rev-list','--no-merges',`${base}..${head}`).split('\n').filter(Boolean);
   for (const sha of commits) {
     try { validateMessage(git('show','-s','--format=%B',sha)); }
     catch (error) { throw Error(`${sha}: ${error.message}`); }

@@ -18,4 +18,4 @@
 
 ## Compatibility and release notes
 
-<!-- Describe migrations, configuration, CMS synchronization, deployment or rollback steps when relevant. -->
+<!-- Describe first-deployment configuration, CMS synchronization or setup steps when relevant. -->

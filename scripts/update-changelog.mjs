@@ -32,10 +32,10 @@ if (content.includes(marker)) {
   console.log(`Added ${module}/${version}.`);
 }
 
-// A backport or module release must not move the project badge backwards.
+// Keep the project source-version badge aligned with approved project releases.
 if (module === 'repo') {
   const readme = readFileSync('README.md', 'utf8');
-  const badge = /latest%20version-(\d+\.\d+\.\d+)-(lightgrey|blue|[a-f\d]{6})/i;
+  const badge = /source%20version-(\d+\.\d+\.\d+)-(lightgrey|blue|[a-f\d]{6})/i;
   const match = readme.match(badge);
   const current = match?.[1];
   if (!current) throw new Error('Missing project version badge');
@@ -43,7 +43,7 @@ if (module === 'repo') {
   const delta = [major, minor, patch].map((part, i) => BigInt(part) - previous[i]);
   if (delta.find(value => value !== 0n) > 0n) {
     const color = match[2].toLowerCase() === 'lightgrey' ? 'blue' : match[2];
-    const updated = readme.replace(badge, `latest%20version-${displayVersion(version.slice(1))}-${color}`);
+    const updated = readme.replace(badge, `source%20version-${displayVersion(version.slice(1))}-${color}`);
     writeFileSync('README.md', updated);
   }
 }
