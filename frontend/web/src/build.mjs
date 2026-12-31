@@ -42,6 +42,7 @@ function resolveURL(value,relative,lang){
 async function render(html,relative,lang,localized,description){
  const route=routeOf(relative),{document}=parseHTML(html);
  const app=route.startsWith('app/');
+ if(!app)document.body.classList.add('public-site');
  if(description && !document.querySelector('meta[name="description"]')){
    const meta=document.createElement('meta');meta.name='description';meta.content=description;document.head.append(meta);
  }
@@ -63,7 +64,10 @@ async function render(html,relative,lang,localized,description){
  });
  if(app)document.body.insertAdjacentHTML('beforeend','<script defer src="/app-shell.js"></script>');
  document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="/assets/redesign/fonts.css"><link rel="stylesheet" href="/assets/redesign/chrome.css">');
- if(!app)document.body.insertAdjacentHTML('beforeend','<script defer src="/assets/redesign/navigation.js"></script>');
+ if(!app){
+   document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="/assets/redesign/typography.css">');
+   document.body.insertAdjacentHTML('beforeend','<script defer src="/assets/redesign/navigation.js"></script>');
+ }
  localize(document,lang);preparePage(document,lang,route,localized);
  document.querySelector('.site-footer .footer-app-column')?.insertAdjacentHTML('afterend',newsletter(lang,'footer'));
  if(currentArticle)document.querySelector('.article-related')?.insertAdjacentHTML('beforebegin',newsletter(lang));

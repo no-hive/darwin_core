@@ -1,0 +1,205 @@
+/* Public-site typography. App documents deliberately do not opt into this scope.
+ * Keep page layout in its page stylesheet and shared type roles here.
+ * Scientific illustrations retain their Georgia and compact monospace labels.
+ */
+body.public-site {
+  --public-type-family: 'Work Sans', Arial, sans-serif;
+  --public-type-hero: clamp(32px, 4vw, 48px);
+  --public-type-title: clamp(36px, 4vw, 48px);
+  --public-type-section: clamp(28px, 3.3vw, 40px);
+  --public-type-card: clamp(20px, 2vw, 24px);
+  --public-type-body: 16px;
+  --public-type-reading: 18px;
+  --public-type-small: 14px;
+  --public-type-meta: 12px;
+  font: 400 var(--public-type-body)/1.6 var(--public-type-family);
+}
+
+body.public-site :where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--public-type-family);
+  font-weight: 600;
+}
+body.public-site main :where(button, input, select, textarea) { font: inherit; }
+body.public-site :where(strong, b) { font-weight: 600; }
+
+body.public-site main h1 {
+  font-size: var(--public-type-title);
+  line-height: 1.12;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+body.public-site .hero h1 {
+  max-width: 22ch;
+  font-size: var(--public-type-hero);
+}
+body.public-site main h2 {
+  font-size: var(--public-type-section);
+  line-height: 1.2;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+body.public-site main :is(h3, h4, h5, h6):not(:where(.story-visual *, .hero-frog *)) {
+  font-size: var(--public-type-card);
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+body.public-site main p:not(:where(.story-visual *, .hero-frog *)) {
+  font-size: var(--public-type-body);
+  line-height: 1.6;
+}
+
+/* Opening copy is body text; the title supplies its emphasis. */
+body.public-site .hero p,
+body.public-site .home .home-app-cta p,
+body.public-site .home .updates-content > p,
+body.public-site .vision-cta p,
+body.public-site .vision-paper p,
+body.public-site .about-sections p,
+body.public-site .developer-copy p {
+  font-size: var(--public-type-body);
+  line-height: 1.6;
+}
+body.public-site .vision-header > p:last-child {
+  font-size: var(--public-type-small);
+  line-height: 1.5;
+}
+body.public-site .vision-cta .vision-label,
+body.public-site .vision-section-number,
+body.public-site .about-role,
+body.public-site .about-sections section > span,
+body.public-site .story-number,
+body.public-site .step > span,
+body.public-site .step > b {
+  font-size: var(--public-type-meta);
+  font-weight: 600;
+  line-height: 1.4;
+}
+body.public-site .vision-section-number { letter-spacing: .06em; }
+body.public-site .vision-paper .vision-section-heading h2 {
+  font-size: var(--public-type-section);
+  line-height: 1.2;
+}
+body.public-site .shared-data-list li > span {
+  font-size: var(--public-type-meta);
+  line-height: 1.6;
+}
+body.public-site .home .shared-data-list p,
+body.public-site .home .whats-next .step p,
+body.public-site .home .story-slide p {
+  font-size: var(--public-type-body);
+  line-height: 1.6;
+}
+body.public-site .home .whats-next .step h3 {
+  font-size: var(--public-type-card);
+  line-height: 1.25;
+}
+body.public-site .story-heading {
+  font-size: var(--public-type-small);
+  line-height: 1.4;
+}
+
+/* One CTA heading role on Home and Vision. */
+body.public-site .home .updates-content h2,
+body.public-site .vision-cta h2 {
+  font-size: var(--public-type-section);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+}
+body.public-site .home-link,
+body.public-site .updates-project-link,
+body.public-site .observation-submit button {
+  font: 600 var(--public-type-small)/1.4 var(--public-type-family);
+}
+body.public-site .observation-field :is(input, select) {
+  font: 400 var(--public-type-body)/1.4 var(--public-type-family);
+}
+body.public-site .observation-field > span {
+  font-size: var(--public-type-small);
+  font-weight: 600;
+  line-height: 1.4;
+}
+body.public-site .observation-field small,
+body.public-site .home .observation-feedback,
+body.public-site .updates-actions .footer-form-message {
+  font-size: var(--public-type-meta);
+  line-height: 1.5;
+}
+
+/* Compact cards use a smaller heading role than editorial sections. */
+body.public-site .about-profile h3,
+body.public-site .blog-section > h2,
+body.public-site .featured-copy h2,
+body.public-site .related-copy h3,
+body.public-site .newsletter-card h2 {
+  font-size: var(--public-type-card);
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+body.public-site .about-profile > p:not(.about-role),
+body.public-site #preview-excerpt {
+  font-size: var(--public-type-small);
+  line-height: 1.6;
+}
+body.public-site .social-label { font-size: var(--public-type-meta); line-height: 1.4; }
+body.public-site .social-icon { font-size: 17px; }
+body.public-site .story-row { font: inherit; }
+body.public-site .story-row > span {
+  font-size: var(--public-type-body);
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+body.public-site .story-row > small,
+body.public-site .story-row > time,
+body.public-site #preview-tags,
+body.public-site .article-meta,
+body.public-site .article-type,
+body.public-site .related-kind {
+  font-size: var(--public-type-meta);
+  line-height: 1.4;
+  letter-spacing: .04em;
+}
+body.public-site #preview-tags,
+body.public-site .article-type,
+body.public-site .related-kind { font-weight: 600; }
+body.public-site .featured-arrow { font-size: 16px; }
+
+/* Long-form reading stays larger than UI copy. */
+body.public-site .article-body,
+body.public-site .article-body :where(p, li, td, th) {
+  font-size: var(--public-type-reading);
+  line-height: 1.75;
+}
+body.public-site .article-dek {
+  font-size: var(--public-type-reading);
+  line-height: 1.6;
+}
+body.public-site .article-body h2 { font-size: var(--public-type-section); line-height: 1.2; }
+body.public-site .article-body :is(h3, h4) { font-size: var(--public-type-card); line-height: 1.25; }
+body.public-site .article-main figcaption {
+  font-size: var(--public-type-meta);
+  line-height: 1.5;
+}
+body.public-site .article-body .sanity-pullquote { font-size: 1.5em; line-height: 1.5; }
+body.public-site .article-body :is(pre, code) { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+
+/* Donate and Developers no longer depend on generic heading overrides. */
+body.public-site .donation-currency strong { font-size: var(--public-type-body); font-weight: 600; line-height: 1.4; }
+body.public-site .donation-currency small { font-size: var(--public-type-meta); line-height: 1.4; }
+body.public-site .donation-address { font-size: var(--public-type-small); line-height: 1.6; }
+body.public-site .developer-links a {
+  font-size: var(--public-type-card);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+body.public-site .developer-arrow { font-size: 24px; font-weight: 400; line-height: 1; }
+body.public-site .home .vote-result { font-weight: 600; }
+
+/* Public chrome keeps its existing compact sizing, independent of page text. */
+body.public-site .redesign-footer .footer-bottom { line-height: 1.4; }
+
+@media (max-width: 600px) {
+  body.public-site { --public-type-reading: 16px; }
+}

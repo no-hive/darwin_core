@@ -17,7 +17,7 @@ const { blocks, body } = Astro.props;
 <style>
   .sanity-body :global(figure) {margin: 2rem 0;}
   .sanity-body :global(img) {display: block; width: 100%; height: auto;}
-  .sanity-body :global(figcaption) {margin-top: .5rem; font-size: .875rem;}
+  .sanity-body :global(figcaption) {margin-top: .5rem; font-size: var(--public-type-meta, .875rem); line-height: 1.5;}
   .sanity-body :global(.sanity-pullquote) {text-align: center; font-size: 1.5em;}
   .sanity-body :global(pre), .sanity-body :global(.sanity-table) {overflow-x: auto; max-width: 100%;}
   .sanity-body :global(pre) {padding: 1rem; border: 1px solid color-mix(in srgb,currentColor 28%,transparent); background: #0d1117; color: #e6edf3;}
