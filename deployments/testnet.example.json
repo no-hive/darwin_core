@@ -3,8 +3,8 @@
   "network": "<graph network name>",
   "contractAddress": "<main contract address>",
   "startBlock": "<deployment block>",
-  "contractVersion": "<contract version>",
-  "schemaVersion": "0.2.0",
-  "subgraphVersion": "0.2.0",
+  "contractVersion": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "subgraphVersion": "1.0.0",
   "subgraphEndpoint": "<public URL without secrets>"
 }

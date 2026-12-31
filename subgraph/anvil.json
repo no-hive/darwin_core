@@ -3,7 +3,7 @@
   "chainId": "31337",
   "contractAddress": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
   "startBlock": 1,
-  "contractVersion": "unreleased",
-  "schemaVersion": "0.2.0",
-  "subgraphVersion": "0.2.0"
+  "contractVersion": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "subgraphVersion": "1.0.0"
 }

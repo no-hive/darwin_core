@@ -1,4 +1,4 @@
-# Supported client query surface for schema 0.2.0. Entity fields come from schema.graphql.
+# Supported client query surface for schema 1.0.0. Entity fields come from schema.graphql.
 # This is a reviewed contract fixture, not a complete Graph Node introspection export.
 # Validate a deployed endpoint separately with `npm run schema:live` in sdk/.
 scalar BigInt
