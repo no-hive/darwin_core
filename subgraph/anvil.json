@@ -2,5 +2,8 @@
   "network": "anvil",
   "chainId": "31337",
   "contractAddress": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
-  "startBlock": 1
+  "startBlock": 1,
+  "contractVersion": "unreleased",
+  "schemaVersion": "0.2.0",
+  "subgraphVersion": "0.2.0"
 }

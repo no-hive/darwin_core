@@ -1,4 +1,4 @@
-# Darwin Core GraphQL API 0.1.0
+# Darwin Core GraphQL API 0.2.0
 
 The Subgraph indexes one DarwinCoreProtocol deployment. Graph Node supplies the read-only GraphQL endpoint. No hosted endpoint is bundled.
 
@@ -26,3 +26,15 @@ For another deployment, verify the ABI against its source revision (see abis/REA
 RecordUpdated creates version 1. RecordVerified and VerificationCancelled preserve all observation fields and append snapshots. A missing creation or journal mismatch stops indexing. Graph Node handles reorgs. See [the query guide](../docs/graphql.mdx) for queries and limitations.
 
 Use `journalEnabled` on both findings and versions to distinguish standalone records (false, zero ID) from DAO submissions (true). The ID alone cannot distinguish the modes. Submission does not imply verification. Coordinates use WGS 84 (EPSG:4326). `observedAt` is a decimal string of Unix seconds UTC, from zero through the creation block timestamp inclusive. Older deployments need their own ABI and time conventions. Latitude and longitude are E6 integers. The creation signature changed. Rebuild the index from the matching registry deployment block before switching SDK clients.
+
+Schema 0.2.0 adds `ObservationEvent` and snapshot `actor`. Creation records the
+owner, verification records the emitted verifier, and cancellation leaves actor
+null because its event does not include the executor. Do not infer it from
+transaction.from. A matching registry reindex is required; the contract ABI is unchanged.
+
+Deployment config is validated by `../sdk/deployment-config.mjs` (no SDK build or
+dependencies needed). Include contractVersion (or `unreleased`), schemaVersion
+and subgraphVersion. The committed Anvil values are a build fixture only.
+SDK queries and docs are checked against `query-contract.graphql` plus entity
+definitions. That fixture is not complete live introspection; use the SDK live
+schema check before sharing a real endpoint.

@@ -1,3 +1,4 @@
+import { FindingVersion } from "../generated/schema";
 import {
   Address,
   BigInt,
@@ -61,8 +62,13 @@ function eventAt(index: i32, author: string = owner): ethereum.Event {
   return e;
 }
 
-function create(author: string = owner, enabled: boolean = true): void {
+function create(
+  author: string = owner,
+  enabled: boolean = true,
+  registry: string = contract,
+): void {
   const e = changetype<RecordUpdated>(eventAt(0, author));
+  e.address = Address.fromString(registry);
   if (!enabled) {
     e.parameters[2] = new ethereum.EventParam(
       "journalId",
@@ -70,7 +76,10 @@ function create(author: string = owner, enabled: boolean = true): void {
     );
   }
   e.parameters = e.parameters.concat([
-    new ethereum.EventParam("journalEnabled", ethereum.Value.fromBoolean(enabled)),
+    new ethereum.EventParam(
+      "journalEnabled",
+      ethereum.Value.fromBoolean(enabled),
+    ),
     new ethereum.EventParam("name", ethereum.Value.fromString("Bombus")),
     new ethereum.EventParam("confidence", ethereum.Value.fromBoolean(true)),
     new ethereum.EventParam("recordType", ethereum.Value.fromI32(2)),
@@ -118,6 +127,12 @@ test("preserves history across verification and cancellation", () => {
       i == 1 ? "true" : "false",
     );
     assert.fieldEquals("FindingVersion", key, "journalEnabled", "true");
+    assert.fieldEquals(
+      "FindingVersion",
+      key,
+      "eventType",
+      i == 0 ? "CREATED" : i == 1 ? "VERIFIED" : "VERIFICATION_CANCELLED",
+    );
     assert.fieldEquals("FindingVersion", key, "name", "Bombus");
     assert.fieldEquals("FindingVersion", key, "latitudeE6", "-1234567");
     assert.fieldEquals(
@@ -143,7 +158,9 @@ test("separates owners and deployments", () => {
   create("0x1111111111111111111111111111111111111111");
   chain("1");
   create();
-  assert.entityCount("Finding", 3);
+  chain("31337");
+  create(owner, true, "0x2222222222222222222222222222222222222222");
+  assert.entityCount("Finding", 4);
 });
 
 test(
@@ -153,3 +170,74 @@ test(
   },
   true,
 );
+
+test(
+  "duplicate creation fails",
+  () => {
+    create();
+    create();
+  },
+  true,
+);
+test(
+  "journal mismatch fails",
+  () => {
+    create();
+    const e = changetype<RecordVerified>(eventAt(1));
+    e.parameters[2] = new ethereum.EventParam(
+      "journalId",
+      ethereum.Value.fromFixedBytes(Bytes.fromHexString("0x8877665544332211")),
+    );
+    e.parameters.push(
+      new ethereum.EventParam(
+        "verifier",
+        ethereum.Value.fromAddress(Address.fromString(owner)),
+      ),
+    );
+    handleRecordVerified(e);
+  },
+  true,
+);
+test(
+  "standalone verification fails",
+  () => {
+    create(owner, false);
+    const e = changetype<RecordVerified>(eventAt(1));
+    e.parameters.push(
+      new ethereum.EventParam(
+        "verifier",
+        ethereum.Value.fromAddress(Address.fromString(owner)),
+      ),
+    );
+    handleRecordVerified(e);
+  },
+  true,
+);
+test("verification actor and separate transaction snapshots are preserved", () => {
+  create();
+  const verifier = "0x1111111111111111111111111111111111111111";
+  const e = changetype<RecordVerified>(eventAt(1));
+  e.transaction.hash = Bytes.fromHexString("0x" + "11".repeat(32));
+  e.parameters.push(
+    new ethereum.EventParam(
+      "verifier",
+      ethereum.Value.fromAddress(Address.fromString(verifier)),
+    ),
+  );
+  handleRecordVerified(e);
+  const id = "dc:31337:" + contract + ":" + owner + ":1";
+  const key = id + ":" + e.transaction.hash.toHexString() + ":1";
+  assert.fieldEquals("FindingVersion", key, "actor", verifier);
+  assert.fieldEquals("FindingVersion", key, "eventType", "VERIFIED");
+  const cancel = changetype<VerificationCancelled>(eventAt(2));
+  handleVerificationCancelled(cancel);
+  const cancelled = id + ":" + cancel.transaction.hash.toHexString() + ":2";
+  assert.fieldEquals(
+    "FindingVersion",
+    cancelled,
+    "eventType",
+    "VERIFICATION_CANCELLED",
+  );
+  assert.assertTrue(!FindingVersion.load(cancelled)!.isSet("actor"));
+  assert.entityCount("FindingVersion", 3);
+});

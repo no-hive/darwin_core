@@ -1,22 +1,10 @@
 import { readFileSync, writeFileSync } from "node:fs";
+import { validateDeployment } from "../sdk/deployment-config.mjs";
 
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
-const { network, chainId, contractAddress, startBlock } = read(
-  process.argv[2] ?? "anvil.json",
+const { network, chainId, contractAddress, startBlock } = validateDeployment(
+  read(process.argv[2] ?? "anvil.json"),
 );
-const decimal = /^(0|[1-9][0-9]*)$/;
-if (
-  typeof network !== "string" ||
-  !/^[a-z0-9][a-z0-9-]*$/.test(network) ||
-  typeof chainId !== "string" ||
-  !decimal.test(chainId) ||
-  typeof contractAddress !== "string" ||
-  !/^0x[0-9a-fA-F]{40}$/.test(contractAddress) ||
-  !decimal.test(String(startBlock)) ||
-  !Number.isSafeInteger(Number(startBlock))
-) {
-  throw new Error("Invalid deployment configuration");
-}
 
 const abi = read("abis/DarwinCoreProtocol.json");
 const handlers = [
@@ -27,6 +15,8 @@ const handlers = [
   const event = abi.find(
     (entry) => entry.type === "event" && entry.name === name,
   );
+  if (!event || !Array.isArray(event.inputs))
+    throw Error("Missing indexed event: " + name);
   const args = event.inputs.map(
     (input) => (input.indexed ? "indexed " : "") + input.type,
   );

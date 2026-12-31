@@ -29,7 +29,13 @@ function findingId(
   );
 }
 
-function saveSnapshot(record: Finding, event: ethereum.Event): void {
+// Each event gets its own immutable snapshot. Reorgs are handled by Graph Node.
+function saveSnapshot(
+  record: Finding,
+  event: ethereum.Event,
+  eventType: string,
+  actor: Address | null,
+): void {
   const id =
     record.id +
     ":" +
@@ -38,6 +44,8 @@ function saveSnapshot(record: Finding, event: ethereum.Event): void {
     event.logIndex.toString();
   const snapshot = new FindingVersion(id);
   snapshot.finding = record.id;
+  snapshot.eventType = eventType;
+  if (actor !== null) snapshot.actor = actor;
   snapshot.version = record.version;
   snapshot.journalId = record.journalId;
   snapshot.journalEnabled = record.journalEnabled;
@@ -82,8 +90,18 @@ export function handleRecordUpdated(event: RecordUpdated): void {
   record.longitudeE6 = p.longitudeE6;
   record.quantity = p.quantity;
   record.method = p.method;
+  assert(!p.verified, "Creation must be unverified");
+  assert(
+    p.dateAndTime.le(event.block.timestamp),
+    "Observation time exceeds creation",
+  );
+  assert(
+    p.journalEnabled ||
+      p.journalId.equals(Bytes.fromHexString("0x0000000000000000")),
+    "Standalone journal ID",
+  );
   record.verified = p.verified;
-  saveSnapshot(record, event);
+  saveSnapshot(record, event, "CREATED", p.owner);
 }
 
 function changeVerification(
@@ -92,24 +110,31 @@ function changeVerification(
   ticker: BigInt,
   journal: Bytes,
   verified: boolean,
+  actor: Address | null,
 ): void {
   const record = Finding.load(findingId(event, owner, ticker));
   if (!record) throw new Error("Missing creation event. Check startBlock.");
   assert(record.journalEnabled, "Standalone verification");
   assert(record.journalId.equals(journal), "Unexpected journal");
+  assert(record.verified != verified, "Repeated verification state");
   record.verified = verified;
   record.version += 1;
-  saveSnapshot(record, event);
+  saveSnapshot(
+    record,
+    event,
+    verified ? "VERIFIED" : "VERIFICATION_CANCELLED",
+    actor,
+  );
 }
 
 export function handleRecordVerified(event: RecordVerified): void {
   const p = event.params;
-  changeVerification(event, p.owner, p.ticker, p.journalId, true);
+  changeVerification(event, p.owner, p.ticker, p.journalId, true, p.verifier);
 }
 
 export function handleVerificationCancelled(
   event: VerificationCancelled,
 ): void {
   const p = event.params;
-  changeVerification(event, p.owner, p.ticker, p.journalId, false);
+  changeVerification(event, p.owner, p.ticker, p.journalId, false, null); // Cancellation does not emit the executor; transaction.from can differ.
 }
