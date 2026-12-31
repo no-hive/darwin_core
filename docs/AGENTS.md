@@ -23,8 +23,9 @@ These instructions apply to changes in `docs/`, including its MDX pages, configu
   the reviewed fixture as a full deployed Graph Node introspection schema.
 - Run SDK tests after changing SDK/GraphQL examples. They validate GraphQL
   operations and compile the TypeScript guide against the exported SDK.
-- State schema/index compatibility and reindex requirements. Preserve existing
-  ABI and SDK names such as Finding/getFinding unless explicitly migrating them.
+- Describe the v1 source and first-deployment requirements. Do not add obsolete
+  URL aliases, earlier deployment assumptions or development-version history.
+  Use actual ABI and SDK identifiers such as Finding/getFinding in examples.
 
 ## Future documentation rules
 

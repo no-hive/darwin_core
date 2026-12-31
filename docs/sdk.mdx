@@ -5,13 +5,11 @@ description: "Read observations, preserve index metadata and cite event snapshot
 
 ## Build from source
 
-SDK source **0.2.0** reads a matching Subgraph **0.2.0**. The package is private;
+SDK source **1.0.0** reads a matching Subgraph **1.0.0**. The package is private;
 no npm publication or public endpoint is assumed. In `sdk/`, run `npm ci` and
 `npm test`, then install the local build with `npm install /absolute/path/to/sdk`.
-Use Node 24. Existing observation and method names remain stable.
+Use Node 24.
 
-Older indexes need a reindex from the registry deployment block: schema 0.2.0
-adds event type and actor fields. It does not change the registry ABI or IDs.
 See [API Reference](/api-reference) for fields and [GraphQL](/graphql) for setup.
 
 ## Read one consistent dataset
@@ -43,7 +41,7 @@ if (page.nextCursor) {
 }
 const first = page.data[0]
 if (first) {
-  const result = await client.getFindingWithMeta(first.id, { block })
+  const result = await client.getFinding(first.id, { block })
   const history = await client.getVersions(first.id, { block, limit: 5 })
   console.log(result.data?.version, result.meta.block)
   const entry = history.data[0]
@@ -61,11 +59,9 @@ a chain reorganization; operator retention and chain finality remain separate co
 | --- | --- |
 | `getStatus(options?)` | Index deployment, health and block metadata; reports an unhealthy flag without hiding it |
 | `getFindings(filters?)` | `{ data, nextCursor, meta }`, ascending canonical ID |
-| `getFinding(id, options?)` | Current `Finding`, or null at the selected indexed block |
-| `getFindingWithMeta(id, options?)` | `{ data: Finding or null, meta }` |
+| `getFinding(id, options?)` | `{ data: Finding or null, meta }` |
 | `getVersions(id, options?)` | `{ data, nextCursor, meta }`, ascending event sequence |
-| `getVersion(versionId, options?)` | One `FindingVersion`, or null |
-| `getVersionWithMeta(versionId, options?)` | `{ data: FindingVersion or null, meta }` |
+| `getVersion(versionId, options?)` | `{ data: FindingVersion or null, meta }` |
 | `getCitation(snapshot)` | Synchronous plain-text `{ id, text }`; no DOI is issued |
 
 Read options accept `block: { hash }` or `{ number }`, and a caller `AbortSignal`.

@@ -3,14 +3,14 @@ title: "GraphQL API"
 description: "Connect to an index and query current observations and their history."
 ---
 
-Use GraphQL from any HTTP client or the [TypeScript SDK](/sdk) from your application. Both read the same index of events from one DarwinCoreProtocol contract. Neither requires a wallet. The experimental 0.2.0 source includes a local build configuration. You need a running Subgraph to query records.
+Use GraphQL from any HTTP client or the [TypeScript SDK](/sdk) from your application. Both read the same index of events from one DarwinCoreProtocol contract. Neither requires a wallet. The experimental 1.0.0 source includes a local build configuration. You need a running Subgraph to query records.
 
 
-The [API Reference](/api-reference) lists fields, supported query arguments, filters and compatibility.
+The [API Reference](/api-reference) lists fields, supported query arguments, filters and index metadata.
 
 ## Which version should I use?
 
-For a map of currently verified sightings, use the latest observation. For a paper about the raven sighting, save the version ID and transaction details. If the team later cancels verification, the map can change while the cited version remains identifiable. Schema 0.2.0 records the event type and the emitted verification executor. Cancellation actor is null because the current cancellation event does not include it; transaction.from may differ from the executor.
+For a map of currently verified sightings, use the latest observation. For a paper about the raven sighting, save the version ID and transaction details. If the team later cancels verification, the map can change while the cited version remains identifiable. Schema 1.0.0 records the event type and the emitted verification executor. Cancellation actor is null because the current cancellation event does not include it; transaction.from may differ from the executor.
 
 ## Connect to an index
 
@@ -134,7 +134,7 @@ query Snapshot($id: ID!) {
 }
 ```
 
-The [entity schema](https://github.com/no-hive/darwin_core/blob/staging/subgraph/schema.graphql) defines stored fields. Inspect the deployed query schema in its playground for generated filters and ordering. Preserve Graph BigInt strings exactly. Coordinates use millionths of a degree. Block timestamps use Unix seconds. Coordinates use WGS 84 (EPSG:4326). `observedAt` is a decimal string of Unix seconds UTC, from zero through the creation block timestamp inclusive. Older deployments need their own ABI and time conventions.
+The [entity schema](https://github.com/no-hive/darwin_core/blob/staging/subgraph/schema.graphql) defines stored fields. Inspect the deployed query schema in its playground for generated filters and ordering. Preserve Graph BigInt strings exactly. Coordinates use millionths of a degree. Block timestamps use Unix seconds. Coordinates use WGS 84 (EPSG:4326). `observedAt` is a decimal string of Unix seconds UTC, from zero through the creation block timestamp inclusive.
 
 Use `journalEnabled` on both observations and versions to distinguish standalone records (false, zero ID) from DAO submissions (true). The ID alone cannot distinguish the modes. Submission does not imply verification.
 
@@ -174,13 +174,8 @@ Set `variables.block` to an object with the returned hash. Supply the exact
 The browser demo and retained REST prototype have separate models. Their local
 IDs, date-only values and evidence labels are not silently converted to onchain records.
 
-## Schema compatibility
+## Schema version
 
-SDK and Subgraph source 0.2.0 use schema 0.2.0. Add eventType and actor by reindexing
-from the matching registry deployment block before switching clients. Existing
-contract event signatures and canonical IDs are unchanged. Use the shared public
-manifest validator for chain, registry, start block and version settings.
-
-`sdk/scripts/schema.mjs` validates SDK queries and these examples against a reviewed
-client query contract plus the stored entity schema. For a real endpoint, run
-`npm run schema:live` in sdk/; this validates its actual introspection schema.
+SDK and Subgraph v1 use schema 1.0.0. Configure the registry address and its actual
+deployment block before indexing. Event type and actor describe the provenance
+of each indexed snapshot; cancellation has no emitted actor.
