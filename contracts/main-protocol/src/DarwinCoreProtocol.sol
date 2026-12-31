@@ -14,6 +14,7 @@ contract DarwinCoreProtocol {
     // EVENTS
     ///////////////////////////////////////////
 
+    /// @notice Creates a new personal ticker; despite its name this is not an edit event.
     event RecordUpdated(
         address indexed owner,
         uint256 ticker,
@@ -59,7 +60,7 @@ contract DarwinCoreProtocol {
     // RECORDS STORAGE
     ///////////////////////////////////////////
 
-    // The core struct to keep the data organized.
+    // Stored observation. ABI field names remain stable for indexers and existing clients.
     struct Record {
         // Owner
         address owner;
@@ -68,38 +69,38 @@ contract DarwinCoreProtocol {
         bytes8 journalId;
         bool journalEnabled;
 
-        // Observation date and time
+        // Unix seconds UTC, no later than the creation block timestamp.
         uint64 dateAndTime;
 
-        // Location # 1
+        // WGS 84 latitude in millionths of a degree, [-90_000_000, 90_000_000].
         int32 latitudeE6;
 
-        // Location # 2
+        // WGS 84 longitude in millionths of a degree, [-180_000_000, 180_000_000].
         int32 longitudeE6;
 
-        // Quantity
+        // Observer-supplied quantity; zero is accepted.
         uint16 quantity;
 
-        // Record type;
+        // Raw uint8 record type; no Darwin Core basisOfRecord enum is enforced.
         uint8 recordType;
 
-        // Method
+        // Raw observer-supplied method code; no vocabulary is enforced.
         uint8 method;
 
-        // Identification confidence
+        // Observer-supplied identification confidence; not scientific peer review.
         bool confidence;
 
-        // Verification checkbox
+        // Journal executor status; standalone observations remain unverified.
         bool verified;
 
         // Scientific name
         string name;
 
-        // Materials
+        // Untrusted evidence reference. No CID syntax or content validation is performed.
         string IPFSLink;
     }
 
-    // two mappings used to make tracked records personal.
+    // Observation identity is (registry deployment, author, personal ticker).
     mapping(address => mapping(uint256 => Record)) records;
     mapping(address => uint256) personalTicker;
 
