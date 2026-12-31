@@ -1,12 +1,12 @@
-export const SCHEMA_VERSION: "0.2.0";
+export const SCHEMA_VERSION: "1.0.0";
 export interface DeploymentManifest {
   chainId: string;
   network: string;
   contractAddress: string;
   startBlock: number;
   contractVersion: string;
-  schemaVersion: "0.2.0";
-  subgraphVersion: "0.2.0";
+  schemaVersion: "1.0.0";
+  subgraphVersion: "1.0.0";
   subgraphEndpoint?: string;
   subgraphDeployment?: string;
 }

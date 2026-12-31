@@ -18,13 +18,13 @@ async function smoke() {
   assert.ok(data.length, "Expected a populated test deployment");
   if (nextCursor) await client.getFindings({ limit: 1, cursor: nextCursor, block });
   const { id, author } = data[0];
-  const current = await client.getFinding(id, {block});
+  const {data:current} = await client.getFinding(id, {block});
   assert.ok(current);
   const filtered = await client.getFindings({ author, block });
   assert.ok(filtered.data.some((row) => row.id === id));
   const history = await client.getVersions(id, {block});
   assert.ok(history.data.length);
-  const snapshot = await client.getVersion(current.latestVersion.id, {block});
+  const {data:snapshot} = await client.getVersion(current.latestVersion.id, {block});
   assert.ok(snapshot);
   const query = `query Read($id: ID!, $block: Block_height) {
  findingVersion(id:$id, block:$block) { id name transactionHash blockHash journalEnabled journalId observedAt verified version }

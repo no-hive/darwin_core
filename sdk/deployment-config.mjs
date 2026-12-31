@@ -1,6 +1,6 @@
 /** Public deployment manifest validation shared by the SDK and Subgraph configurator.
  * This validates metadata, not the identity/finality of a running RPC or index. */
-export const SCHEMA_VERSION = "0.2.0";
+export const SCHEMA_VERSION = "1.0.0";
 export function validateDeployment(value) {
   const fail = (field) => {
     throw Error("Invalid public deployment field: " + field);

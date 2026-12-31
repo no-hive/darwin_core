@@ -1,7 +1,7 @@
 {
   "name": "darwin-core-sdk",
   "private": true,
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "Read-only TypeScript client for the Darwin Core Protocol Subgraph",
   "license": "MIT",
   "repository": {

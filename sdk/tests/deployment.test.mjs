@@ -7,8 +7,8 @@ const fixture = {
   contractAddress: "0x" + "a".repeat(40),
   startBlock: 1,
   contractVersion: "unreleased",
-  schemaVersion: "0.2.0",
-  subgraphVersion: "0.2.0",
+  schemaVersion: "1.0.0",
+  subgraphVersion: "1.0.0",
   subgraphEndpoint: "http://127.0.0.1:8000/subgraphs/name/darwin-core/local",
 };
 test("SDK and indexer share deployment version/identity validation", () => {
@@ -18,8 +18,8 @@ test("SDK and indexer share deployment version/identity validation", () => {
     { chainId: "01" },
     { chainId: "9".repeat(79) },
     { startBlock: -1 },
-    { schemaVersion: "0.1.0" },
-    { subgraphVersion: "0.1.0" },
+    { schemaVersion: "2.0.0" },
+    { subgraphVersion: "2.0.0" },
     { contractAddress: "0x" + "0".repeat(40) },
     { subgraphEndpoint: "https://private:secret@example.test/" },
     { subgraphEndpoint: "https://example.test/?key=secret" },

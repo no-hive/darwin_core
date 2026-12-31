@@ -145,11 +145,7 @@ export class DarwinCore {
     return (await this.#query(q.status, {}, options)).meta;
   }
   /** Read the current observation, or null when absent at the selected indexed block. */
-  async getFinding(id: string, options: ReadOptions = {}) {
-    return (await this.getFindingWithMeta(id, options)).data;
-  }
-  /** Retain the exact index block/deployment used for a single observation read. */
-  async getFindingWithMeta(
+  async getFinding(
     id: string,
     options: ReadOptions = {},
   ): Promise<ReadResult<Finding | null>> {
@@ -238,10 +234,7 @@ export class DarwinCore {
     );
   }
   /** Read an event snapshot by canonical version ID. Reorgs can remove snapshots. */
-  async getVersion(id: string, options: ReadOptions = {}) {
-    return (await this.getVersionWithMeta(id, options)).data;
-  }
-  async getVersionWithMeta(
+  async getVersion(
     id: string,
     options: ReadOptions = {},
   ): Promise<ReadResult<FindingVersion | null>> {

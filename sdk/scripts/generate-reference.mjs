@@ -10,10 +10,10 @@ export function renderReference() {
   );
   let out = `---
 title: "API Reference"
-description: "Supported GraphQL queries, entity fields, filters and index metadata for schema 0.2.0."
+description: "Supported GraphQL queries, entity fields, filters and index metadata for schema 1.0.0."
 ---
 
-This reference describes the supported read-only GraphQL surface for Subgraph schema **0.2.0**.
+This reference describes the supported read-only GraphQL surface for Subgraph schema **1.0.0**.
 It is generated from the stored entity schema and a reviewed query contract. It is not a full
 Graph Node introspection export. Additional generated filters depend on the deployed Graph Node;
 check that endpoint's schema before relying on them. See [GraphQL guide](/graphql) for setup
@@ -69,14 +69,13 @@ Creation has eventType CREATED and actor equal to the observer. Verification has
 the emitted executor address. Cancellation has VERIFICATION_CANCELLED and actor **null**:
 the current contract does not emit its executor, and transaction.from may be a different caller.
 
-## Errors and compatibility
+## Errors and index state
 
 GraphQL can return errors with HTTP 200 and partial data. Reject partial results and unhealthy
 indexes. HTTP authentication, throttling and limits depend on the endpoint operator.
 The SDK exposes stable error codes; see [SDK values and errors](/sdk#values-and-errors).
 
-SDK 0.2.0 requires schema/Subgraph 0.2.0 and a reindex from the matching registry deployment block.
-Older indexes lack eventType and actor. Existing contract events and observation IDs are unchanged.
+SDK 1.0.0 reads schema/Subgraph 1.0.0, indexed from the registry deployment block.
 Immutable snapshots describe indexed chain history; a reorganization can remove them.
 Neither indexing status nor a version ID establishes scientific validation or chain finality.
 `

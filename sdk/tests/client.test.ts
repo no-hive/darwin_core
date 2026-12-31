@@ -79,13 +79,13 @@ test("canonical IDs and deployment checks", async () => {
 });
 test("precision, coordinates, provenance and local citation", async () => {
   respond({ finding, findingVersion: snapshot });
-  const current = await client.getFinding(id);
+  const {data:current} = await client.getFinding(id);
   assert.equal(current.journalEnabled, true);
   assert.equal(current.latitude, -1.234567);
   assert.equal(current.observedAt, "1600000000");
   assert.equal(current.latestVersion.blockNumber, recordId);
   assert.equal(current.updatedAt, "2023-11-14T22:13:20.000Z");
-  const version = await client.getVersion(snapshot.id);
+  const {data:version} = await client.getVersion(snapshot.id);
   assert.equal(version.journalEnabled, true);
   globalThis.fetch = () => {
     throw Error();
@@ -165,7 +165,7 @@ test("numeric history cursor", async () => {
 });
 test("absence, partial data, malformed responses and index health", async () => {
   respond({ finding: null });
-  assert.equal(await client.getFinding(id), null);
+  assert.equal((await client.getFinding(id)).data, null);
   respond({ finding: null }, [{ message: "secret" }]);
   await assert.rejects(client.getFinding(id), {
     code: "GRAPHQL_ERROR",
@@ -242,7 +242,7 @@ test("metadata belongs to each read and pinned blocks are checked", async () => 
   const page = await client.getFindings({ block: { hash } });
   assert.equal(page.meta.block.hash, hash);
   assert.deepEqual(request.variables.block, { hash });
-  assert.equal((await client.getFindingWithMeta(id)).meta.deployment, "test");
+  assert.equal((await client.getFinding(id)).meta.deployment, "test");
   const mismatch = new DarwinCore({ ...config, expectedDeployment: "other" });
   await assert.rejects(mismatch.getStatus(), { code: "DEPLOYMENT_MISMATCH" });
   await assert.rejects(client.getStatus({ block: { number: 8 } }), {
