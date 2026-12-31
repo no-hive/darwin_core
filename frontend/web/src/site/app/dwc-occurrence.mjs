@@ -65,18 +65,12 @@ export const DWC_SECTIONS=[
 ];
 export const fieldLabel=(field,locale='en')=>field[locale]||field.en;
 export const blankOccurrence=()=>Object.fromEntries(OCCURRENCE_KEYS.map(key=>[key,'']));
-const scalar=value=>typeof value==='string'?value:typeof value?.original==='string'?value.original:typeof value?.en==='string'?value.en:typeof value?.es==='string'?value.es:'';
-/** Read-only compatibility projection: never infer the recorder, basis, media,
- * coordinates, taxonomic rank or verification from application metadata. */
+/** Select canonical Darwin Core fields and App metadata. */
 export function asOccurrence(record){
  const out=blankOccurrence();
  for(const key of OCCURRENCE_KEYS)if(typeof record[key]==='string')out[key]=record[key];
- for(const [old,key] of [['date','eventDate'],['location','locality'],['description','occurrenceRemarks']])if(!Object.hasOwn(record,key)&&Object.hasOwn(record,old))out[key]=scalar(record[old]);
- if(!out.occurrenceID&&record.id)out.occurrenceID='urn:darwin-core-protocol:occurrence:'+encodeURIComponent(record.id);
- const legacy={...(record.legacy||{})};
- for(const key of ['title','evidence'])if(typeof record[key]==='string')legacy[key]=record[key];
  const createdAt=typeof record.createdAt==='string'&&/^\d{4}-\d{2}-\d{2}T/.test(record.createdAt)&&Number.isFinite(Date.parse(record.createdAt))?record.createdAt:'';
- return {...out,...(record.isTest===true?{isTest:true}:{}),...(createdAt?{createdAt}:{}),id:record.id,authorId:record.authorId,groupIds:record.groupIds||[],researchIds:record.researchIds||[],status:record.status||'review',legacy};
+ return {...out,...(record.isTest===true?{isTest:true}:{}),...(createdAt?{createdAt}:{}),id:record.id,authorId:record.authorId,groupIds:record.groupIds||[],researchIds:record.researchIds||[],status:record.status||'review'};
 }
 export const occurrenceTitle=record=>record.scientificName||record.occurrenceID||'';
 export const occurrenceSummary=record=>[record.eventDate,record.locality,record.recordedBy].filter(Boolean).join(' · ');

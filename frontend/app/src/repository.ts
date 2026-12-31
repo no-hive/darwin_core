@@ -27,7 +27,7 @@ export interface AppRepository {
   updateProfile(profile:Parameters<Model['updateProfile']>[0]):void;
   reset():void;
 }
-/** In-memory mock interactions. Legacy browser data is read once, never erased. */
+/** In-memory interactions using the v1 App data model. */
 export function createLocalRepository(seed:Seed,locale:Locale):AppRepository {
   let version=0;
   const localMaterials=new Map<string,LocalMaterial[]>();

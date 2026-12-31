@@ -1,10 +1,9 @@
 import {shortFindingId,profileHandle} from './public-identifiers.mjs';
 import {asOccurrence,occurrenceErrors,occurrenceTitle,occurrenceSummary,OCCURRENCE_KEYS} from './dwc-occurrence.mjs';
 export const DEFAULT_GROUP_ID='darwin-core-protocol';
-export const STORAGE_KEY='dwc-connected-prototype-v1';
+export const STORAGE_KEY='dwc-app-v1';
 const types=['profiles','records','groups','research'];
-// Authored content is independent of interface language, including legacy seeds.
-// The optional second argument remains accepted by compatibility renderers.
+// Authored content is independent of interface language.
 export function text(value,_interfaceLocale='en'){
  if(typeof value==='string')return value;
  if(!value||typeof value!=='object')return '';
@@ -15,11 +14,6 @@ export function text(value,_interfaceLocale='en'){
 export const normalize=value=>String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 // Validate new Occurrence input without changing author-entered strings.
 export const validFindingFields=input=>occurrenceErrors(input).length===0;
-// Read compatibility only; older saved findings are never accepted as new input.
-function validLegacyFinding(input){
- for(const [key,max] of Object.entries({title:120,scientificName:120,description:3000,location:200,evidence:1000}))if(typeof input[key]!=='string'||!input[key].trim()||input[key].length>max)return false;
- return typeof input.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(input.date)&&Number.isFinite(Date.parse(input.date))&&new Date(input.date).toISOString().slice(0,10)===input.date;
-}
 /** @param {(state: unknown) => void} [persist] */
 export function createPrototype(seed,raw=null,persist=()=>{}){
  const clone=value=>JSON.parse(JSON.stringify(value));
@@ -31,13 +25,9 @@ export function createPrototype(seed,raw=null,persist=()=>{}){
   const ids=new Set(seed.records.map(r=>r.id));
   for(const record of Array.isArray(raw.records)?raw.records:[]){
    if(!record||!validId(record.id)||ids.has(record.id)||record.authorId!==seed.currentId)continue;
-   const legacy=Object.hasOwn(record,'date');
-   if(legacy&&!validLegacyFinding(record))continue;
    const candidate=asOccurrence(record);
-   if(!legacy&&occurrenceErrors(candidate,{requireMinimum:false}).length)continue;
+   if(occurrenceErrors(candidate).length)continue;
    const safe={...candidate,authorId:seed.currentId,status:'review',groupIds:(Array.isArray(record.groupIds)?record.groupIds:[]).filter(groupExists),researchIds:(Array.isArray(record.researchIds)?record.researchIds:[]).filter(id=>seed.research.some(r=>r.id===id))};
-   // Only legacy text fields are retained outside the Darwin Core field set.
-   safe.legacy=Object.fromEntries(Object.entries(safe.legacy).filter(([key,value])=>['title','evidence'].includes(key)&&typeof value==='string'&&value.length<=10000));
    ids.add(record.id);state.records.push(safe);
   }
   for(const [id,groups] of Object.entries(raw.attachments||{}))if(ids.has(id)&&Array.isArray(groups))state.attachments[id]=groups.filter(groupExists);
@@ -70,7 +60,7 @@ export function createPrototype(seed,raw=null,persist=()=>{}){
   if(records().some(record=>record.occurrenceID===occurrenceID))throw Error('dwc:occurrenceID');
   const fields=Object.fromEntries(OCCURRENCE_KEYS.map(key=>[key,input[key]??'']));
   // Alpha test mode is application metadata, separate from scientific evidence.
-  state.records.push({...fields,...(input.isTest===true?{isTest:true}:{}),recordedBy:profile(seed.currentId).name,occurrenceID,id,createdAt:new Date().toISOString(),authorId:seed.currentId,groupIds:groupId?[groupId]:[],researchIds:researchId?[researchId]:[],status:'review',legacy:{}});save();return id;
+  state.records.push({...fields,...(input.isTest===true?{isTest:true}:{}),recordedBy:profile(seed.currentId).name,occurrenceID,id,createdAt:new Date().toISOString(),authorId:seed.currentId,groupIds:groupId?[groupId]:[],researchIds:researchId?[researchId]:[],status:'review'});save();return id;
  }
  function vote(id,choice){const p=seed.proposals.find(p=>p.id===id);if(!p||p.status!=='active'||!member(p.groupId)||!['for','against','abstain'].includes(choice))throw Error('permission');state.votes[id]=choice;save();}
  const totals=p=>{const votes={...p.votes,...(state.votes[p.id]?{[seed.currentId]:state.votes[p.id]}:{})};return Object.entries(votes).reduce((out,[id,choice])=>{out[choice]+=1;return out;},{for:0,against:0,abstain:0});};
