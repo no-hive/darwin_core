@@ -1,0 +1,148 @@
+---
+title: "API Reference"
+description: "Supported GraphQL queries, entity fields, filters and index metadata for schema 0.2.0."
+---
+
+This reference describes the supported read-only GraphQL surface for Subgraph schema **0.2.0**.
+It is generated from the stored entity schema and a reviewed query contract. It is not a full
+Graph Node introspection export. Additional generated filters depend on the deployed Graph Node;
+check that endpoint's schema before relying on them. See [GraphQL guide](/graphql) for setup
+and runnable examples, or [SDK](/sdk) for typed reads. No public endpoint is bundled.
+
+## Queries
+
+Send HTTP POST with Content-Type application/json and an object containing query and variables.
+All queries support an optional block argument. Use the same block hash for related pages.
+Single-object queries return null when absent from that indexed state. Lists return empty arrays.
+
+| Query | Arguments | Result |
+| --- | --- | --- |
+| _meta | block: Block_height | _Meta_ |
+| finding | id: ID!, block: Block_height | Finding |
+| findings | first: Int, skip: Int, where: Finding_filter, orderBy: Finding_orderBy, orderDirection: OrderDirection, block: Block_height | [Finding!]! |
+| findingVersion | id: ID!, block: Block_height | FindingVersion |
+| findingVersions | first: Int, skip: Int, where: FindingVersion_filter, orderBy: FindingVersion_orderBy, orderDirection: OrderDirection, block: Block_height | [FindingVersion!]! |
+
+GraphQL list defaults are 100 rows in this supported contract. SDK pages instead default to 20 and allow 1–100, using one extra row internally. Raw server limits are operator-controlled.
+
+## Finding
+
+| Field | GraphQL type | Meaning |
+| --- | --- | --- |
+| id | ID! | Canonical observation or event snapshot ID; see the ID formats below. |
+| recordId | BigInt! | Personal onchain ticker, preserved as a decimal string. |
+| author | Bytes! | Observer wallet, lowercase 20-byte hex. |
+| journalId | Bytes! | 8-byte journal ID. Interpret together with journalEnabled. |
+| journalEnabled | Boolean! | False for standalone observations; true for group journal submissions. |
+| name | String! | Observer-supplied organism/scientific name; untrusted text. |
+| confidence | Boolean! | Observer-supplied identification confidence; not peer review. |
+| recordType | Int! | Raw uint8 code (0–255); no basisOfRecord vocabulary is enforced by the contract. |
+| ipfsLink | String! | Untrusted evidence reference. The protocol does not validate or fetch its content. |
+| observedAt | BigInt! | Unix seconds UTC as a decimal string, no later than creation time. |
+| latitudeE6 | Int! | WGS 84 latitude in millionths of a degree, −90000000 to 90000000. |
+| longitudeE6 | Int! | WGS 84 longitude in millionths of a degree, −180000000 to 180000000. |
+| quantity | Int! | Observer-supplied uint16 (0–65535); zero is accepted. |
+| method | Int! | Raw observer-supplied uint8 method code; no vocabulary is enforced. |
+| verified | Boolean! | Current journal executor verification flag; not scientific peer review. |
+| version | Int! | Per-observation event sequence, starting at 1. |
+| latestVersion | FindingVersion! | Most recent indexed event snapshot, including provenance. |
+| createdAt | BigInt! | Creation block time, Unix seconds UTC as a decimal string. |
+| updatedAt | BigInt! | Most recent event block time, Unix seconds UTC as a decimal string. |
+| versions | [FindingVersion!]! | History relation, ordered explicitly when queried. |
+
+## ObservationEvent
+
+`CREATED`, `VERIFIED`, `VERIFICATION_CANCELLED`.
+
+## FindingVersion
+
+| Field | GraphQL type | Meaning |
+| --- | --- | --- |
+| eventType | ObservationEvent! | Protocol event that produced this snapshot; immutable within the indexed chain history. |
+| actor | Bytes | Owner for creation, emitted verifier for verification, null for cancellation. |
+| id | ID! | Canonical observation or event snapshot ID; see the ID formats below. |
+| finding | Finding! | Parent observation identity. |
+| version | Int! | Per-observation event sequence, starting at 1. |
+| journalId | Bytes! | 8-byte journal ID. Interpret together with journalEnabled. |
+| journalEnabled | Boolean! | False for standalone observations; true for group journal submissions. |
+| name | String! | Observer-supplied organism/scientific name; untrusted text. |
+| confidence | Boolean! | Observer-supplied identification confidence; not peer review. |
+| recordType | Int! | Raw uint8 code (0–255); no basisOfRecord vocabulary is enforced by the contract. |
+| ipfsLink | String! | Untrusted evidence reference. The protocol does not validate or fetch its content. |
+| observedAt | BigInt! | Unix seconds UTC as a decimal string, no later than creation time. |
+| latitudeE6 | Int! | WGS 84 latitude in millionths of a degree, −90000000 to 90000000. |
+| longitudeE6 | Int! | WGS 84 longitude in millionths of a degree, −180000000 to 180000000. |
+| quantity | Int! | Observer-supplied uint16 (0–65535); zero is accepted. |
+| method | Int! | Raw observer-supplied uint8 method code; no vocabulary is enforced. |
+| verified | Boolean! | Current journal executor verification flag; not scientific peer review. |
+| transactionHash | Bytes! | 32-byte transaction hash. |
+| logIndex | BigInt! | Transaction log position as an exact decimal string. |
+| blockNumber | BigInt! | Event block number as an exact decimal string. |
+| blockHash | Bytes! | 32-byte event block hash; retain for reorg-aware references. |
+| timestamp | BigInt! | Event block time, Unix seconds UTC as a decimal string. |
+
+## Block_height
+
+| Field | Type |
+| --- | --- |
+| hash | Bytes |
+| number | Int |
+| number_gte | Int |
+
+## Finding_filter
+
+| Field | Type |
+| --- | --- |
+| id | ID |
+| id_gt | ID |
+| name_contains_nocase | String |
+| author | Bytes |
+| journalId | Bytes |
+| journalEnabled | Boolean |
+| recordType | Int |
+| verified | Boolean |
+
+## FindingVersion_filter
+
+| Field | Type |
+| --- | --- |
+| finding | String |
+| version_gt | Int |
+
+## _Block_
+
+| Field | Type |
+| --- | --- |
+| number | Int! |
+| hash | Bytes |
+| timestamp | Int |
+
+## _Meta_
+
+| Field | Type |
+| --- | --- |
+| deployment | String! |
+| hasIndexingErrors | Boolean! |
+| block | _Block_! |
+
+## IDs, units and verification provenance
+
+An observation ID is dc:chainId:contractAddress:author:ticker. A version appends
+:transactionHash:logIndex. Hex is lowercase with a 0x prefix; decimals have no leading zeros.
+Graph BigInt values remain strings. The SDK converts E6 coordinates to degrees and event block
+times to RFC 3339 UTC; observedAt stays a decimal string.
+
+Creation has eventType CREATED and actor equal to the observer. Verification has VERIFIED and
+the emitted executor address. Cancellation has VERIFICATION_CANCELLED and actor **null**:
+the current contract does not emit its executor, and transaction.from may be a different caller.
+
+## Errors and compatibility
+
+GraphQL can return errors with HTTP 200 and partial data. Reject partial results and unhealthy
+indexes. HTTP authentication, throttling and limits depend on the endpoint operator.
+The SDK exposes stable error codes; see [SDK values and errors](/sdk#values-and-errors).
+
+SDK 0.2.0 requires schema/Subgraph 0.2.0 and a reindex from the matching registry deployment block.
+Older indexes lack eventType and actor. Existing contract events and observation IDs are unchanged.
+Immutable snapshots describe indexed chain history; a reorganization can remove them.
+Neither indexing status nor a version ID establishes scientific validation or chain finality.

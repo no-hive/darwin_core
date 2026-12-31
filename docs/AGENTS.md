@@ -15,6 +15,17 @@ These instructions apply to changes in `docs/`, including its MDX pages, configu
 
 - Use **observation** for a recorded observation, **group** for the people organized around shared work, and **group journal** for observations submitted to that group. Use **standalone observation** and **journal observation** to distinguish submission modes. Explain DAO as the governance mechanism behind a group when relevant. Avoid “community journal” as a feature name. See `registry.mdx` for the full definitions.
 
+## API documentation
+
+- Keep `api-reference.mdx` generated with `npm run docs:generate` in `sdk/`; edit
+  entity descriptions in `subgraph/schema.graphql` and the reviewed supported
+  surface in `subgraph/query-contract.graphql`, then regenerate. Do not describe
+  the reviewed fixture as a full deployed Graph Node introspection schema.
+- Run SDK tests after changing SDK/GraphQL examples. They validate GraphQL
+  operations and compile the TypeScript guide against the exported SDK.
+- State schema/index compatibility and reindex requirements. Preserve existing
+  ABI and SDK names such as Finding/getFinding unless explicitly migrating them.
+
 ## Future documentation rules
 
 Add further guidance here as the project develops, grouped by topic. Keep instructions specific to documentation work and update them when the documentation's conventions change.

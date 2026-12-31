@@ -1,15 +1,24 @@
 ---
 title: "TypeScript SDK"
-description: "Build the ESM client, page through observations and cite a historical snapshot."
+description: "Read observations, preserve index metadata and cite event snapshots."
 ---
 
 ## Build from source
 
-Use Node 24. In the [SDK directory](https://github.com/no-hive/darwin_core/tree/staging/sdk), run `npm ci` and `npm test`. This creates ESM output and TypeScript declarations under `dist/`. In your application, install the local build with `npm install /absolute/path/to/sdk`. The name below refers to that local dependency.
+SDK source **0.2.0** reads a matching Subgraph **0.2.0**. The package is private;
+no npm publication or public endpoint is assumed. In `sdk/`, run `npm ci` and
+`npm test`, then install the local build with `npm install /absolute/path/to/sdk`.
+Use Node 24. Existing observation and method names remain stable.
 
-## Read and cite an observation
+Older indexes need a reindex from the registry deployment block: schema 0.2.0
+adds event type and actor fields. It does not change the registry ABI or IDs.
+See [API Reference](/api-reference) for fields and [GraphQL](/graphql) for setup.
 
-Set the three environment variables using the [deployment settings](/graphql). Keep credentials server-side.
+## Read one consistent dataset
+
+Supply the endpoint, decimal chain ID and lowercase registry address from the
+deployment operator. An optional expected deployment ID checks `_meta.deployment`.
+Keep endpoint credentials in server-side environment variables.
 
 ```ts
 import { DarwinCore } from "darwin-core-sdk"
@@ -18,61 +27,103 @@ const client = new DarwinCore({
   endpoint: process.env.DARWIN_GRAPH_URL!,
   chainId: process.env.DARWIN_CHAIN_ID!,
   contractAddress: process.env.DARWIN_CONTRACT_ADDRESS!,
-  timeoutMs: 10000
+  expectedDeployment: process.env.DARWIN_GRAPH_DEPLOYMENT,
+  timeoutMs: 10000,
+  maxResponseBytes: 2097152,
 })
-
 const status = await client.getStatus()
-if (status.hasIndexingErrors) throw new Error("Index needs attention")
-
-const filters = { name: "Bombus", limit: 20 }
+if (status.hasIndexingErrors || !status.block.hash) throw new Error("Index is not ready")
+const block = { hash: status.block.hash }
+const filters = { name: "Bombus", limit: 20, block }
 const page = await client.getFindings(filters)
+console.log(page.meta.deployment, page.meta.block)
 if (page.nextCursor) {
   const next = await client.getFindings({ ...filters, cursor: page.nextCursor })
   console.log(next.data.length)
 }
-
 const first = page.data[0]
 if (first) {
-  const current = await client.getFinding(first.id)
-  const history = await client.getVersions(first.id, { limit: 5 })
-  console.log(current?.version, history.data.map(item => item.id))
+  const result = await client.getFindingWithMeta(first.id, { block })
+  const history = await client.getVersions(first.id, { block, limit: 5 })
+  console.log(result.data?.version, result.meta.block)
   const entry = history.data[0]
-  if (entry) {
-    const snapshot = await client.getVersion(entry.id)
-    if (snapshot) console.log(client.getCitation(snapshot))
-  }
+  if (entry) console.log(client.getCitation(entry))
 }
 ```
+
+Keep the block hash, filters and parent observation unchanged across pages.
+Unpinned reads follow the advancing index. A pinned block can disappear during
+a chain reorganization; operator retention and chain finality remain separate concerns.
 
 ## Method reference
 
 | Method | Result |
 | --- | --- |
-| `getStatus()` | Deployment, indexing error flag and indexed block number, hash and UTC timestamp |
-| `getFindings(filters?)` | Page ordered by ID. Combine name fragment, author, journalEnabled, journalId, recordType and verified |
-| `getFinding(id)` | Current `Finding` with `latestVersion` provenance, or null |
-| `getVersions(id, options?)` | Page of FindingVersion snapshots in ascending sequence |
-| `getVersion(versionId)` | One snapshot with its parent ID and author, or null |
-| `getCitation(snapshot)` | Local, synchronous object with id and text. No DOI is issued |
+| `getStatus(options?)` | Index deployment, health and block metadata; reports an unhealthy flag without hiding it |
+| `getFindings(filters?)` | `{ data, nextCursor, meta }`, ascending canonical ID |
+| `getFinding(id, options?)` | Current `Finding`, or null at the selected indexed block |
+| `getFindingWithMeta(id, options?)` | `{ data: Finding or null, meta }` |
+| `getVersions(id, options?)` | `{ data, nextCursor, meta }`, ascending event sequence |
+| `getVersion(versionId, options?)` | One `FindingVersion`, or null |
+| `getVersionWithMeta(versionId, options?)` | `{ data: FindingVersion or null, meta }` |
+| `getCitation(snapshot)` | Synchronous plain-text `{ id, text }`; no DOI is issued |
 
-Both list methods return `{ data, nextCursor }`. Pass `limit` from 1 to 100 (default 20) and reuse the returned cursor with the same filters or parent. A null cursor ends the list. Pages follow the advancing index.
+Read options accept `block: { hash }` or `{ number }`, and a caller `AbortSignal`.
+List options add `limit` (1–100, default 20) and `cursor`. A null nextCursor ends
+the list. Duplicate, reversed or non-advancing responses are rejected.
+Finding filters accept a name fragment, author, journalId, journalEnabled,
+recordType and verified. Cursors are observation IDs or decimal version numbers.
 
-Use `findingId(context, author, recordId)` and `versionId(id, transactionHash, logIndex)` to build [canonical IDs](/graphql). Context contains chainId and contractAddress. Pass context as the optional second argument to `parseFindingId` or `parseVersionId` to reject IDs from another deployment.
+## Configuration and transport
+
+`Config` supports `headers`, an injected native-compatible `fetch`, timeoutMs
+and maxResponseBytes. Private authorization headers belong on the server.
+The injected transport must honor AbortSignal like native fetch. The client
+does not follow redirects, send ambient cookies, retry or fetch evidence links.
+
+Use `validateDeployment(manifest)` for the shared public manifest validation or
+`configFromDeployment(manifest)` to produce constructor settings. Add private
+headers separately. `subgraphDeployment` is optional but should be recorded once
+the operator has confirmed the index. Never put credential-bearing URLs in a public manifest.
 
 ## Values and errors
 
-Identifiers, record numbers, block numbers and log indexes use strings. The SDK divides E6 coordinates by one million and checks latitude and longitude ranges. Coordinates use WGS 84 (EPSG:4326). `observedAt` is a decimal string of Unix seconds UTC, from zero through the creation block timestamp inclusive. Older deployments need their own ABI and time conventions. Block times become RFC 3339 UTC strings. Use `journalEnabled` on both observations and versions to distinguish standalone records (false, zero ID) from DAO submissions (true). The ID alone cannot distinguish the modes. Submission does not imply verification. Method and record type remain numeric. IPFS links are returned without fetching content.
+IDs and large integer fields remain strings. GraphQL E6 coordinates become WGS 84
+degrees in the SDK. observedAt remains decimal Unix seconds UTC; createdAt,
+updatedAt and provenance timestamp become RFC 3339 UTC strings. The SDK rejects
+observations dated after their creation/event and inconsistent current timestamps.
 
-Catch `DarwinCoreError` and inspect its `code`. The client does not retry automatically.
+Use journalEnabled together with journalId: standalone observations have false,
+the zero journal ID and no verification. A group submission is not automatically
+verified. confidence and verified are protocol flags, not scientific peer review.
+recordType and method are raw uint8 codes, not enforced Darwin Core vocabularies.
+See [field mapping](/graphql#field-mapping) before translating app data.
+
+Snapshots expose eventType and actor. Cancellation actor is null because the
+current cancellation event does not record its executor. Reorganizations can
+remove snapshots even though their indexed entities are immutable.
+
+Catch `DarwinCoreError` and inspect code. Messages omit URLs, credentials and
+upstream payloads. HTTP_ERROR additionally provides status and a validated
+retryAfter header; there is no automatic retry.
 
 | Code | Meaning |
 | --- | --- |
-| INVALID_INPUT | Invalid configuration, ID, filter or page option |
+| INVALID_INPUT | Invalid configuration, ID, filter, block or page option |
 | NETWORK_ERROR | Transport failed |
-| TIMEOUT | Deadline exceeded, default 10 seconds |
+| TIMEOUT | Client deadline exceeded; default 10 seconds |
+| ABORTED | Caller cancelled the request |
 | HTTP_ERROR | Unsuccessful HTTP status |
-| GRAPHQL_ERROR | GraphQL reported errors, including partial results |
-| INVALID_RESPONSE | Invalid JSON, missing fields or inconsistent values |
+| GRAPHQL_ERROR | GraphQL errors, including partial results |
+| INVALID_RESPONSE | Malformed, inconsistent or non-advancing response |
 | INDEXING_ERROR | Indexing failure reported while reading data |
+| RESPONSE_TOO_LARGE | Response exceeds the configured byte limit |
+| DEPLOYMENT_MISMATCH | Metadata does not match expectedDeployment |
 
-For a populated deployment, run `npm run smoke` in the SDK directory with the environment variables exported. The example compares a snapshot with a direct [GraphQL query](/graphql).
+## Verify a deployment
+
+`npm test` checks the versioned query contract and documentation examples offline.
+It does not certify a live Graph Node. Run `npm run schema:live` with exported
+DARWIN_GRAPH_URL against the operator's introspection-enabled endpoint, then
+`npm run smoke` against a populated matching index. Optional private headers for
+the schema check use server-only DARWIN_GRAPH_HEADERS_JSON. No endpoint is bundled.
