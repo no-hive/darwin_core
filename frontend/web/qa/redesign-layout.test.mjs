@@ -37,7 +37,7 @@ test('developer navigation points to the corresponding documentation pages', asy
   const pages = new Set(docs.navigation.groups.flatMap(group => group.pages));
   const expected = new Map([
     ['TypeScript SDK', '/sdk'],
-    ['API Reference', '/graphql'],
+    ['API Reference', '/api-reference'],
     
     ['Full Documentation', '/'],
     ['Documentation', '/'],

@@ -33,7 +33,9 @@
     "qa:tools": "npm run build:tools && node --test qa/tools-regression.test.mjs",
     "qa:preservation": "node --test qa/redesign-layout.test.mjs qa/redesign-scope.test.mjs",
     "qa:browser:smoke": "playwright test --config qa/playwright.config.mjs ci-smoke.spec.mjs --project=desktop --project=mobile",
-    "qa:docs": "node ../../scripts/check-docs.mjs"
+    "qa:docs": "node ../../scripts/check-docs.mjs",
+    "api:check": "tsc -p backend/tsconfig.json",
+    "qa:api": "node --test qa/api-local.test.mjs"
   },
   "devDependencies": {
     "@mantine/core": "9.8.1",
