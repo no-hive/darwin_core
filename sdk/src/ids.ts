@@ -16,6 +16,7 @@ export function hex(value: unknown, bytes: number): value is string {
     /^0x[0-9a-f]+$/.test(value)
   );
 }
+/** Build a canonical observation ID without losing uint256 ticker precision. */
 export function findingId(
   context: Deployment,
   author: string,
@@ -31,6 +32,7 @@ export function findingId(
   );
   return ["dc", chainId, contractAddress, author, recordId].join(":");
 }
+/** Validate syntax and optional registry identity; this does not query existence or chain finality. */
 export function parseFindingId(id: string, context?: Deployment) {
   check(typeof id === "string", "INVALID_INPUT");
   const [, chainId, contractAddress, author, recordId] = id.split(":");
@@ -44,6 +46,7 @@ export function parseFindingId(id: string, context?: Deployment) {
   );
   return parts;
 }
+/** Append exact event transaction hash and log position to the observation ID. */
 export function versionId(
   id: string,
   transactionHash: string,
@@ -53,6 +56,7 @@ export function versionId(
   check(hex(transactionHash, 32) && decimal(logIndex), "INVALID_INPUT");
   return [id, transactionHash, logIndex].join(":");
 }
+/** Parse a snapshot identity; preserve all integer strings in downstream storage. */
 export function parseVersionId(id: string, context?: Deployment) {
   check(typeof id === "string", "INVALID_INPUT");
   const fields = id.split(":");

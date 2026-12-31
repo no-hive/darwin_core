@@ -1,27 +1,28 @@
-# Darwin Core SDK 0.1.0
+# Darwin Core SDK 0.2.0
 
-This experimental ESM client reads one DarwinCoreProtocol Subgraph with native fetch. Use Node 24 for development. No package publication or public endpoint is assumed.
+Experimental read-only ESM client for one matching DarwinCoreProtocol Subgraph.
+Use Node 24. No package publication or public endpoint is bundled.
 
-From this directory run `npm ci` and `npm test` to build declarations and run offline tests. Copy .env.example to .env and enter your endpoint, decimal chain ID and lowercase main contract address. Keep secret URLs on the server.
+Run `npm ci` and `npm test` here. Tests cover transport, normalization, pagination,
+deployment manifests, schema compatibility and TypeScript documentation examples.
+The GraphQL query fixture covers the supported client surface, not every Graph Node
+operator. `npm run schema:live` validates a real introspection-enabled endpoint.
 
-Save the following as first.mjs in this directory and run `node --env-file=.env first.mjs`:
+Copy `.env.example` to `.env`, supply your index settings, and run
+`node --env-file=.env example.mjs` against a populated index. Keep credentials on
+the server. `npm run smoke` uses already exported environment variables.
 
-```js
-import { DarwinCore } from "./dist/index.js"
+Build first, then consume with `npm install /absolute/path/to/sdk`, or run `npm pack`
+and install the resulting local archive. The package remains private. The prepack
+step runs tests. See [SDK guide](../docs/sdk.mdx) and [API Reference](../docs/api-reference.mdx).
 
-const client = new DarwinCore({
-  endpoint: process.env.DARWIN_GRAPH_URL,
-  chainId: process.env.DARWIN_CHAIN_ID,
-  contractAddress: process.env.DARWIN_CONTRACT_ADDRESS
-})
-const page = await client.getFindings({ name: "Bombus", limit: 10 })
-console.log(page.data.map(row => row.id))
-```
+Schema 0.2.0 adds eventType and actor. Reindex the matching registry deployment from
+its actual start block before switching clients. Existing contract ABI and canonical
+observation IDs are unchanged. Cancellation actor is null; its event does not emit it.
 
-Run `node --env-file=.env example.mjs` for a check against a populated deployment, or `npm run smoke` with exported variables. It checks status, filters, history, and a snapshot against raw GraphQL and prints a citation. For local consumption run `npm install /absolute/path/to/sdk` in the consuming application after building, then import from `darwin-core-sdk`.
+Existing getFinding/getVersion return shapes remain available. Lists now retain meta,
+and getFindingWithMeta/getVersionWithMeta retain per-read index metadata. Pin all pages
+to the same block hash for reproducible exports. Reorg/finality checks remain separate.
 
-See [the SDK guide](../docs/sdk.mdx) for the API, units and failure modes. The 0.x interface can change.
-
-Run `npm pack` to create a local archive; the prepack step builds and tests it. Install the resulting `.tgz` in a consumer with `npm install /absolute/path/to/darwin-core-sdk-0.1.0.tgz`. The package remains private until its npm name and ownership are confirmed.
-
-Use `journalEnabled` on both findings and versions to distinguish standalone records (false, zero ID) from DAO submissions (true). The ID alone cannot distinguish the modes. Submission does not imply verification. Filter with `client.getFindings({ journalEnabled: false })`. Use a matching reindexed Subgraph. Coordinates use WGS 84 (EPSG:4326). `observedAt` is a decimal string of Unix seconds UTC, from zero through the creation block timestamp inclusive. Older deployments need their own ABI and time conventions. The SDK converts E6 to degrees.
+The public `deployment-config.mjs` validator is shared with the Subgraph configurator.
+Use `configFromDeployment` for SDK settings and add private headers separately.

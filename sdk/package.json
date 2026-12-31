@@ -1,25 +1,37 @@
 {
   "name": "darwin-core-sdk",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Read-only TypeScript client for the Darwin Core Protocol Subgraph",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/no-hive/darwin_core.git", "directory": "sdk" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/no-hive/darwin_core.git",
+    "directory": "sdk"
+  },
   "homepage": "https://github.com/no-hive/darwin_core/tree/main/sdk",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "type": "module",
   "exports": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "deployment-config.mjs",
+    "deployment-config.d.mts"
   ],
   "scripts": {
     "build": "tsc",
-    "test": "npm run build && node tests/client.test.ts",
+    "test": "npm run build && node --test tests/*.test.ts tests/*.test.mjs",
     "smoke": "npm run build && node example.mjs",
-    "prepack": "npm test"
+    "prepack": "npm test",
+    "schema:check": "node tests/schema.test.mjs",
+    "schema:live": "node scripts/live-schema.mjs",
+    "docs:generate": "node scripts/generate-reference.mjs"
   },
   "devDependencies": {
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "graphql": "16.11.0"
   }
 }
