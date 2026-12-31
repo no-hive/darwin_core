@@ -23,10 +23,10 @@ jobs:
       DWC_PUBLIC_ORIGIN: ${{ vars.DWC_PUBLIC_ORIGIN || 'https://darwin-core.no-hive.workers.dev' }}
       SANITY_API_READ_TOKEN: ${{ secrets.SANITY_API_READ_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
