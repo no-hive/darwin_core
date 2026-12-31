@@ -4,7 +4,7 @@ test('public navigation, Discord and the mobile menu remain usable',async({page,
   await page.route('https://subscribe-forms.beehiiv.com/**',route=>route.abort());
   await page.goto('/en/');
   if(isMobile) await page.locator('.menu-toggle').click();
-  await page.getByRole('button',{name:'Community',exact:true}).click();
+  else await page.getByRole('button',{name:'Community',exact:true}).click();
   const discord=page.getByRole('link',{name:'Join Discord'});
   await expect(discord).toBeVisible();
   await expect(discord).toHaveAttribute('href','https://discord.gg/73Y4r2X7X');
