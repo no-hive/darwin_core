@@ -1,5 +1,11 @@
 name: CI
 
+# Website production deployment is managed by Cloudflare's GitHub integration.
+# Cloudflare automatically builds and publishes changes pushed or merged to main.
+# This workflow validates code only; do not add a duplicate production deploy job
+# or require CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID for this release flow.
+# A successful CI run does not confirm that Cloudflare has finished publishing.
+
 on:
   push:
   pull_request:
