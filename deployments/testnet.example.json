@@ -4,7 +4,7 @@
   "contractAddress": "<main contract address>",
   "startBlock": "<deployment block>",
   "contractVersion": "<contract version>",
-  "schemaVersion": "<schema version>",
-  "subgraphVersion": "<subgraph version>",
+  "schemaVersion": "0.2.0",
+  "subgraphVersion": "0.2.0",
   "subgraphEndpoint": "<public URL without secrets>"
 }

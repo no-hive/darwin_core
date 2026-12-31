@@ -111,6 +111,9 @@ jobs:
               - 'contracts/agora-governor-fork/**'
               - '.github/workflows/ci.yml'
             data_access:
+              - 'docs/sdk.mdx'
+              - 'docs/graphql.mdx'
+              - 'docs/api-reference.mdx'
               - 'subgraph/**'
               - 'sdk/**'
               - 'deployments/**'
@@ -185,6 +188,9 @@ jobs:
           path: frontend/web/dist/
           retention-days: 1
           if-no-files-found: error
+      - run: npm run api:check
+      - run: npm run api:build
+      - run: npm run qa:api
       - run: npm run verify
       - run: node --test qa/publication.test.mjs qa/home-hero-loading.test.mjs
       - run: npx playwright install --with-deps chromium
@@ -299,8 +305,8 @@ jobs:
         run: |
           npm ci
           npm test
-      - name: Validate public deployment template
-        run: python3 -m json.tool deployments/testnet.example.json > /dev/null
+      - name: Validate public deployment configurations and schema versions
+        run: node scripts/check-deployments.mjs
 
   contracts-unit:
     name: Contracts / unit and build

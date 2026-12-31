@@ -143,7 +143,14 @@ The old `qa/react-regression.test.mjs` documents the pre-redesign UI and is not 
 current acceptance suite; do not re-enable its old selectors without migration. `npm run qa:tools` tests the frozen tool-processing library without
 publishing the tools. For Studio, Subgraph, SDK and Foundry projects, consult
 their package scripts and applicable jobs in [CI](.github/workflows/ci.yml).
-Include integration checks when affected.
+Include integration checks when affected. SDK changes require `npm test` in `sdk/`;
+this also checks the versioned query contract and docs examples. Subgraph schema
+changes require codegen/build/tests and regenerating API Reference with
+`npm run docs:generate` in `sdk/`. Run `node scripts/check-deployments.mjs` after
+changing deployment metadata. A new schema may require a reindex; document it.
+The retained REST prototype is isolated from Cloudflare and GraphQL. For its
+changes run `api:check`, `api:build` and `qa:api` in `frontend/web`; never run
+database migration or deployment as part of a source-only check.
 
 Do not commit secrets, tokens, private keys, local environment files or
 generated site output. Review image and third-party asset licenses before
