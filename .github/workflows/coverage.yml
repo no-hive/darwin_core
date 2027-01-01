@@ -39,7 +39,7 @@ jobs:
     outputs:
       counts: ${{ steps.report.outputs.counts }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: foundry-rs/foundry-toolchain@v1
@@ -62,10 +62,10 @@ jobs:
       app: ${{ steps.report.outputs.app }}
       contracts: ${{ steps.report.outputs.contracts }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
@@ -74,7 +74,7 @@ jobs:
             frontend/studio/package-lock.json
             sdk/package-lock.json
             subgraph/package-lock.json
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: python3 ../../scripts/coverage-badge.test.py
@@ -107,7 +107,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Update the coverage-report tag
         env:
           PROJECT: ${{ needs.project.outputs.project }}
